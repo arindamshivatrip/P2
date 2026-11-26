@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValue, useReducedMotion } from "framer-motion";
+import { motion, useMotionValue } from "framer-motion";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
@@ -8,6 +8,7 @@ import { Eyebrow } from "@/components/typography/eyebrow";
 import { WorkFilters, workFilters } from "@/components/work/work-filters";
 import { WorkRowPreview } from "@/components/work/work-row-preview";
 import { transitions } from "@/lib/motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
 import type { ProjectLogoTile } from "@/types/project";
 
@@ -44,7 +45,7 @@ const matchesFilter = (item: WorkIndexItem, filter: string): boolean => {
 
 
 export function WorkIndex({ items }: WorkIndexProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const searchParams = useSearchParams();
   const [filter, setFilter] = useState(() => {
     const requested = searchParams.get("focus") ?? "all";

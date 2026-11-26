@@ -35,9 +35,9 @@ function ChromeWithChat({ children }: { children: ReactNode }) {
         )}
       >
         <SiteHeader />
-        <div className="flex-1" {...{ [SELECTION_ROOT_ATTR]: "" }}>
+        <main className="flex-1" {...{ [SELECTION_ROOT_ATTR]: "" }}>
           {children}
-        </div>
+        </main>
         <SiteFooter />
       </div>
       <SelectionAsk />

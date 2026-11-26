@@ -84,7 +84,7 @@ export function SiteHeader() {
         </Link>
         <nav
           aria-label="Primary"
-          className={cn("hidden shrink-0 gap-3.5 md:flex lg:gap-8", chatOpen && "lg:gap-3.5 xl:gap-8")}
+          className={cn("hidden shrink-0 gap-2.5 md:flex min-[850px]:gap-3.5 lg:gap-8", chatOpen && "lg:gap-3.5 xl:gap-8")}
         >
           {navItems.map((item) => {
             const isHome = item.href === "/";

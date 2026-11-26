@@ -96,6 +96,12 @@ export const aboutDomainReveals: Record<string, string> = {
     "interfaces that stay usable when attention, vision, confidence, or context changes"
 };
 
+export const aboutXrProject = {
+  href: "/work/agent-to-3dui",
+  label: "Agent-to-3DUI",
+  outcome: "My team won the Innovation Award at Android Dev Summit 2026 for"
+} as const;
+
 // One split-flap board object replaces three separate phrase buttons.
 export const aboutBehaviorBoard = [
   {

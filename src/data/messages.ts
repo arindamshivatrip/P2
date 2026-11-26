@@ -64,10 +64,10 @@ export const pinnedNotes: MessageNote[] = [
   {
     id: "pinned-aura",
     kind: "sticky",
-    text: "currently heads-down on Aura Desk. if you've tried smart glasses, tell me what bugged you.",
+    text: "we built an app that puts a chart on your floor. if you've tried smart glasses, tell me what you actually use them for.",
     name: "Ari",
     color: "sage",
-    createdAt: Date.UTC(2026, 9, 15),
+    createdAt: Date.UTC(2026, 10, 26),
     pinned: true
   }
 ];

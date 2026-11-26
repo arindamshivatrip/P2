@@ -7,6 +7,7 @@ export const navItems: NavItem[] = [
   { href: "/", label: "Home" },
   { href: "/work", label: "Work" },
   { href: "/experiments", label: "Experiments" },
+  { href: "/writing", label: "Writing" },
   { href: "/about", label: "About" },
   { href: "/messages", label: "Messages" },
   { href: "/contact", label: "Contact" },

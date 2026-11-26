@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
@@ -8,7 +9,8 @@ import {
   aboutDomainReveals,
   aboutGalleryItems,
   aboutJourney,
-  aboutPersonalReveals
+  aboutPersonalReveals,
+  aboutXrProject
 } from "@/data/about";
 import { interactionSounds, setSoundMuted } from "@/lib/interaction-sound";
 import { cn } from "@/lib/utils";
@@ -791,6 +793,14 @@ export function AboutBio() {
           "XR and spatial computing",
           <>
             {" "}
+            {aboutXrProject.outcome}{" "}
+            <Link
+              href={aboutXrProject.href}
+              className="text-foreground underline decoration-accent-strong/70 underline-offset-4 hover:decoration-accent-strong"
+            >
+              {aboutXrProject.label}
+            </Link>
+            .{" "}
             Project Aura details: <Redaction reduced={reduced} />
           </>
         )}

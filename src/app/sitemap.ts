@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteMeta } from "@/data/site";
+import { getWritingHref, writingEntries } from "@/data/writing";
 import {
   experimentProjects,
   getExperimentDetailHref,
@@ -15,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/",
     "/work",
     "/experiments",
+    "/writing",
     "/about",
     "/messages",
     "/contact",
@@ -24,7 +26,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const projectRoutes = [
     ...workProjects.map((project) => getWorkDetailHref(project.slug)),
-    ...experimentProjects.map((project) => getExperimentDetailHref(project.slug))
+    ...experimentProjects.map((project) => getExperimentDetailHref(project.slug)),
+    ...writingEntries.map((entry) => getWritingHref(entry.slug))
   ];
 
   return [...staticRoutes, ...projectRoutes].map((path) => ({

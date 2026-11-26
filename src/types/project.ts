@@ -159,6 +159,7 @@ export interface ProjectDetailSectionMedia {
   alt?: string;
   poster?: string;
   title?: string;
+  controls?: boolean;
   width?: number;
   height?: number;
 }
@@ -240,6 +241,7 @@ export interface Project {
   highlights?: string[];
   metrics?: ProjectMetric[];
   links?: ProjectLink[];
+  relatedLinks?: Pick<ProjectLink, "label" | "href">[];
 
   nda?: ProjectNDA;
 

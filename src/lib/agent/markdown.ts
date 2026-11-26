@@ -1,4 +1,4 @@
-import { aboutJourney, aboutDomainReveals } from "@/data/about";
+import { aboutJourney, aboutDomainReveals, aboutXrProject } from "@/data/about";
 import { contactContent } from "@/data/contact";
 import { cvPageContent, cvVersions } from "@/data/cv";
 import { footerContent, heroContent } from "@/data/home";
@@ -11,6 +11,7 @@ import {
   workProjects
 } from "@/data/projects";
 import { siteMeta } from "@/data/site";
+import { getWritingEntry, getWritingHref, writingEntries, writingIntro } from "@/data/writing";
 import type { Project, ProjectSection } from "@/types/project";
 
 /**
@@ -68,12 +69,26 @@ export function renderMarkdownForPath(pathname: string): MarkdownResult | null {
       return ok(renderProjectIndex("work"));
     case "/experiments":
       return ok(renderProjectIndex("experiments"));
+    case "/writing":
+      return ok(join("# Writing", writingIntro, writingEntries.map(writingLine).join("\n")));
     case "/about":
       return ok(renderAbout());
     case "/contact":
       return ok(renderContact());
     case "/cv":
       return ok(renderCv());
+  }
+
+  const article = /^\/writing\/([^/]+)$/.exec(path);
+  if (article) {
+    const entry = getWritingEntry(article[1]);
+    if (entry) {
+      return ok(join(
+        `# ${entry.title}`,
+        entry.dateLabel,
+        entry.body.replace(/\]\((\/(?!\/)[^)]+)\)/g, (_, href: string) => `](${abs(href)})`)
+      ));
+    }
   }
 
   const detail = /^\/(work|experiments)\/([^/]+)$/.exec(path);
@@ -103,6 +118,9 @@ export const projectUrl = (project: Project): string => abs(projectHref(project)
 const projectLine = (project: Project): string =>
   `- [${project.title}](${abs(projectHref(project))}): ${project.oneLiner}`;
 
+const writingLine = (entry: (typeof writingEntries)[number]): string =>
+  `- [${entry.title}](${abs(getWritingHref(entry.slug))}): ${entry.dateLabel}. ${entry.description}`;
+
 const contactBlock = join(
   "## Contact",
   [
@@ -125,6 +143,7 @@ export function renderHome(): string {
     [
       `- [All work](${abs("/work")})`,
       `- [Experiments](${abs("/experiments")})`,
+      `- [Writing](${abs("/writing")})`,
       `- [About](${abs("/about")})`,
       `- [CV](${abs("/cv")})`,
       `- [Contact](${abs("/contact")})`,
@@ -168,7 +187,10 @@ export function renderProject(project: Project): string {
     ).trimEnd()
   );
 
-  const externalLinks = (project.links ?? []).filter((link) => link.kind === "external");
+  const links = [
+    ...(project.links ?? []).filter((link) => link.kind === "external"),
+    ...(project.relatedLinks ?? [])
+  ];
 
   return join(
     `# ${project.title}`,
@@ -182,8 +204,8 @@ export function renderProject(project: Project): string {
     Boolean(project.metrics?.length) &&
       join("## Outcomes", project.metrics!.map((m) => `- ${m.label}: ${m.value}`).join("\n")).trimEnd(),
     ...sections,
-    externalLinks.length > 0 &&
-      join("## Links", externalLinks.map((link) => `- [${link.label}](${link.href})`).join("\n")).trimEnd(),
+    links.length > 0 &&
+      join("## Links", links.map((link) => `- [${link.label}](${abs(link.href)})`).join("\n")).trimEnd(),
     `Full case study with media: ${abs(projectHref(project))}`,
     contactBlock
   );
@@ -199,7 +221,7 @@ export function renderAbout(): string {
       .join("\n"),
     "## Focus areas",
     [
-      `- **XR and spatial computing:** ${aboutDomainReveals.xr}`,
+      `- **XR and spatial computing:** ${aboutDomainReveals.xr} ${aboutXrProject.outcome} [${aboutXrProject.label}](${abs(aboutXrProject.href)}).`,
       `- **Human-AI interaction:** ${aboutDomainReveals["human-ai"]}`,
       `- **Data-driven tools:** ${aboutDomainReveals["data-driven"]}`,
       `- **Accessibility:** ${aboutDomainReveals.accessibility}`
@@ -276,6 +298,11 @@ export function renderLlmsTxt(): string {
     ].join("\n"),
     "## Work",
     workProjects.map(projectLine).join("\n"),
+    "## Writing",
+    [
+      `- [Writing](${abs("/writing")}): ${writingIntro}`,
+      ...writingEntries.map(writingLine)
+    ].join("\n"),
     "## Profile",
     [
       `- [About](${abs("/about")}): background, path from computer engineering to HCI, focus areas`,

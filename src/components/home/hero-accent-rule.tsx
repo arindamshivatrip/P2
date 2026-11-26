@@ -1,8 +1,9 @@
 "use client";
 
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import type { PointerEvent } from "react";
 import { springs } from "@/lib/motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
 
 const REST_Y = 12;
@@ -16,7 +17,7 @@ function clamp(value: number, min: number, max: number) {
 // pointer can bend; it springs back and settles on its own. Touch and
 // reduced-motion get a plain static rule.
 export function HeroAccentRule({ className }: { className?: string }) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const bendX = useMotionValue(50);
   const bendY = useMotionValue(REST_Y);
   const bendYSpring = useSpring(bendY, springs.settle);

@@ -1,15 +1,25 @@
 // Starter chips for the empty chat, picked by the page the visitor is on.
 
-const GENERAL = ["What are you working on?", "What roles are you looking for?", "What's Aura Desk?"];
+const GENERAL = ["What are you working on?", "What roles are you looking for?", "What is Agent-to-3DUI?"];
 
 const PAGE_STARTERS: Record<string, string[]> = {
   "/about": ["Why did you move into HCI?", "What do you do outside work?", "What roles are you looking for?"],
   "/contact": ["What's the best way to reach you?", "When can you start?", "What roles are you looking for?"],
-  "/cv": ["Walk me through your experience.", "What are your strongest skills?", "What roles are you looking for?"]
+  "/cv": ["Walk me through your experience.", "What are your strongest skills?", "What roles are you looking for?"],
+  "/writing/android-dev-summit-2026": [
+    "What did you take away from Android Dev Summit?",
+    "How did the accessibility talk influence the demo?",
+    "What did you build at the hackathon?"
+  ]
 };
 
 // Keyed by project slug, for /work/<slug> and /experiments/<slug>.
 const PROJECT_STARTERS: Record<string, string[]> = {
+  "agent-to-3dui": [
+    "How does the palm-to-fist interaction work?",
+    "What did you personally build?",
+    "Why make the chart stand on the floor?"
+  ],
   "light-helmets-scan-to-fitment": [
     "How did the head scanning work?",
     "What was the hardest part of the helmet pipeline?",

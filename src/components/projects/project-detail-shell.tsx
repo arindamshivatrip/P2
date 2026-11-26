@@ -1,3 +1,6 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { ReactNode } from "react";
 import { BodyText } from "@/components/typography/body-text";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/container";
@@ -6,15 +9,16 @@ import { Section } from "@/components/layout/section";
 import { ExperimentBackLink } from "@/components/experiments/experiment-back-link";
 import { ExperimentStamp } from "@/components/experiments/experiment-stamp";
 import { getExperimentStamp } from "@/components/experiments/experiment-meta";
+import { ProjectCoverLoop } from "@/components/projects/project-cover-loop";
 import { getProjectCoverSrc } from "@/data/projects";
 import { getFallbackCoverImage } from "@/components/work/tile-media";
 import type { Project, ProjectDetailSection, ProjectDetailSectionInlineMedia } from "@/types/project";
-import Image from "next/image";
 
-type ExperimentDetailShellProps = {
+type ProjectDetailShellProps = {
   project: Project;
   hasCoverAsset?: boolean;
   hasVideoAsset?: boolean;
+  footer?: ReactNode;
 };
 
 function getProjectTypeLine(project: Project): string {
@@ -49,6 +53,63 @@ function getPrimaryExternalCta(project: Project) {
   return project.links?.find((link) => link.kind === "external");
 }
 
+export function ProjectRelatedLinks({ links }: { links: NonNullable<Project["relatedLinks"]> }) {
+  return (
+    <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-body text-caption">
+      {links.map((link) => (
+        <li key={link.href}>
+          <Link
+            href={link.href}
+            className="text-foreground underline decoration-accent underline-offset-[3px] hover:text-accent-strong"
+          >
+            {link.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function ProjectSectionIndex({
+  sections,
+  className
+}: {
+  sections: ProjectDetailSection[];
+  className?: string;
+}) {
+  return (
+    <nav className={className} aria-label="Section index">
+      <p className="font-body text-label uppercase text-foreground/72">Sections</p>
+      <ol className="mt-2.5 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-1">
+        {sections.map((section) => (
+          <li key={section.id}>
+            <a
+              href={`#${section.id}`}
+              className="font-body text-caption leading-snug text-text-muted transition-colors hover:text-foreground"
+            >
+              {section.title}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+function ProjectDemoVideo({ media }: { media: ProjectDetailSectionInlineMedia["media"] }) {
+  return (
+    <video
+      className="aspect-video w-full rounded-[0.85rem] bg-foreground object-contain"
+      src={media.src}
+      poster={media.poster}
+      aria-label={media.title}
+      controls
+      playsInline
+      preload="none"
+    />
+  );
+}
+
 function renderMediaBlock(section: ProjectDetailSection) {
   if (!section.media) {
     return (
@@ -59,6 +120,8 @@ function renderMediaBlock(section: ProjectDetailSection) {
   const media = section.media;
 
   if (media.kind === "video") {
+    if (media.controls) return <ProjectDemoVideo media={media} />;
+
     return (
       <div className="relative min-h-[220px] overflow-hidden rounded-[0.85rem] bg-background/70 md:min-h-[320px]">
         <video
@@ -126,6 +189,19 @@ function renderInlineMediaBlock(block: ProjectDetailSectionInlineMedia, key: str
   }
 
   if (block.media.kind === "video") {
+    if (block.media.controls) {
+      return (
+        <figure key={key} className={mediaTopSpacing}>
+          <ProjectDemoVideo media={block.media} />
+          {block.caption ? (
+            <figcaption className={`${captionTopSpacing} font-body text-xs leading-relaxed text-text-muted`}>
+              {block.caption}
+            </figcaption>
+          ) : null}
+        </figure>
+      );
+    }
+
     return (
       <div key={key} className={mediaTopSpacing}>
         <div className="relative min-h-[220px] overflow-hidden rounded-[0.85rem] bg-background/70 md:min-h-[320px]">
@@ -217,14 +293,22 @@ function renderSectionBody(lines: string[], inlineMedia?: ProjectDetailSectionIn
     <>
       {lines.map((line, index) => (
         <div key={index}>
-          <BodyText
-            tone="secondary"
-            className={
-              index > 0 ? (tightNextParagraphIndexes.has(index) ? "mt-2" : "mt-3") : ""
-            }
-          >
-            {renderLineWithLeadingEmphasis(line)}
-          </BodyText>
+          {line.startsWith("### ") ? (
+            <h3 className={`${index > 0 ? "mt-6 " : ""}font-display text-xl tracking-tight`}>
+              {line.slice(4)}
+            </h3>
+          ) : (
+            <BodyText
+              tone="secondary"
+              className={
+                index > 0
+                  ? (lines[index - 1].startsWith("### ") || tightNextParagraphIndexes.has(index) ? "mt-2" : "mt-3")
+                  : ""
+              }
+            >
+              {renderLineWithLeadingEmphasis(line)}
+            </BodyText>
+          )}
           {(blocksByParagraph.get(index + 1) ?? []).map((block, blockIndex) =>
             renderInlineMediaBlock(block, `${index + 1}-${blockIndex}`)
           )}
@@ -237,7 +321,7 @@ function renderSectionBody(lines: string[], inlineMedia?: ProjectDetailSectionIn
   );
 }
 
-function ExperimentDetailSectionBlock({ section }: { section: ProjectDetailSection }) {
+function ProjectDetailSectionBlock({ section }: { section: ProjectDetailSection }) {
   if (section.type === "text") {
     return (
       <section id={section.id} className="scroll-mt-24 border-t border-border/40 pt-8">
@@ -336,11 +420,12 @@ function ExperimentDetailSectionBlock({ section }: { section: ProjectDetailSecti
   );
 }
 
-export function ExperimentDetailShell({
+export function ProjectDetailShell({
   project,
   hasCoverAsset = false,
-  hasVideoAsset = false
-}: ExperimentDetailShellProps) {
+  hasVideoAsset = false,
+  footer
+}: ProjectDetailShellProps) {
   const subtitle = project.subtitle ?? project.oneLiner;
   const cover = getProjectCoverSrc(project);
   const fallbackCover = getFallbackCoverImage(project, "flagship");
@@ -350,6 +435,15 @@ export function ExperimentDetailShell({
   const primaryCta = getPrimaryExternalCta(project);
   const sections = project.detailSections ?? [];
   const hasStructuredSections = sections.length > 0;
+  const isWork = project.section === "work";
+  const workBackLink = (
+    <Link
+      href="/work"
+      className="font-body text-label-lg uppercase text-text-muted transition-colors hover:text-foreground"
+    >
+      ← All work
+    </Link>
+  );
 
   return (
     <Section spacing="compact" className="pt-0 pb-10 md:pb-14">
@@ -363,39 +457,24 @@ export function ExperimentDetailShell({
             }
           >
             {hasStructuredSections ? (
-              <aside className="hidden lg:-mt-1 lg:block">
-                <div className="sticky top-16 border-l border-border/45 pl-3">
-                  <ExperimentBackLink />
-                  <nav className="mt-6" aria-label="Section index">
-                    <p className="font-body text-label uppercase text-foreground/72">
-                      Sections
-                    </p>
-                    <ol className="mt-2.5 space-y-1.5">
-                      {sections.map((section) => (
-                        <li key={section.id}>
-                          <a
-                            href={`#${section.id}`}
-                            className="font-body text-caption leading-snug text-text-muted transition-colors hover:text-foreground"
-                          >
-                            {section.title}
-                          </a>
-                        </li>
-                      ))}
-                    </ol>
-                  </nav>
-                </div>
+              <aside className="hidden border-l border-border/45 pl-3 lg:sticky lg:top-24 lg:-mt-1 lg:block">
+                {isWork ? null : <ExperimentBackLink />}
+                <ProjectSectionIndex sections={sections} className={isWork ? undefined : "mt-6"} />
               </aside>
             ) : null}
 
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className={isWork
+                ? "flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1"
+                : "flex flex-wrap items-center justify-between gap-2"}>
+                {isWork ? workBackLink : null}
                 <p className="font-body text-label uppercase text-text-muted">
                   {getProjectTypeLine(project)}
                 </p>
-                <ExperimentStamp label={getExperimentStamp(project)} />
+                {isWork ? null : <ExperimentStamp label={getExperimentStamp(project)} />}
               </div>
 
-              <DisplayHeading as="h1" className="mt-3 text-display-md">
+              <DisplayHeading as="h1" className={isWork ? "mt-4 text-display-md" : "mt-3 text-display-md"}>
                 {project.title}
               </DisplayHeading>
 
@@ -416,10 +495,12 @@ export function ExperimentDetailShell({
               <div
                 className="relative mt-6 min-h-[280px] overflow-hidden rounded-[0.95rem] bg-cover bg-center md:min-h-[460px]"
                 style={{ backgroundImage: mediaBackground }}
-                aria-hidden="true"
+                aria-hidden={isWork ? undefined : true}
               >
                 {hasVideoAsset && project.video?.src ? (
-                  <>
+                  isWork ? (
+                    <ProjectCoverLoop video={project.video} />
+                  ) : (
                     <video
                       className="absolute inset-0 h-full w-full object-cover"
                       src={project.video.src}
@@ -432,64 +513,49 @@ export function ExperimentDetailShell({
                       tabIndex={-1}
                       title={project.video.title}
                     />
-                  </>
+                  )
                 ) : null}
               </div>
 
-              <dl className="mt-4 max-w-3xl border-t border-border/45 pt-3 font-body text-sm text-text-secondary">
-                <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
-                  <div>
-                    <dt className="text-label uppercase text-text-muted">Role</dt>
-                    <dd className="mt-1.5 text-foreground/88">{meta.role}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-label uppercase text-text-muted">Team</dt>
-                    <dd className="mt-1.5 text-foreground/88">{meta.team}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-label uppercase text-text-muted">Timeline</dt>
-                    <dd className="mt-1.5 text-foreground/88">{meta.timeline}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-label uppercase text-text-muted">Skills</dt>
-                    <dd className="mt-1.5">
-                      <ul className="space-y-1">
-                        {meta.skills.map((skill) => (
-                          <li key={skill} className="text-foreground/88">
-                            {skill}
-                          </li>
-                        ))}
-                      </ul>
-                    </dd>
-                  </div>
+              <dl className="mt-4 grid max-w-3xl gap-x-8 gap-y-4 border-t border-border/45 pt-3 font-body text-sm text-text-secondary sm:grid-cols-2">
+                <div>
+                  <dt className="text-label uppercase text-text-muted">Role</dt>
+                  <dd className="mt-1.5 text-foreground/88">{meta.role}</dd>
+                </div>
+                <div>
+                  <dt className="text-label uppercase text-text-muted">Team</dt>
+                  <dd className="mt-1.5 text-foreground/88">{meta.team}</dd>
+                </div>
+                <div>
+                  <dt className="text-label uppercase text-text-muted">Timeline</dt>
+                  <dd className="mt-1.5 text-foreground/88">{meta.timeline}</dd>
+                </div>
+                <div>
+                  <dt className="text-label uppercase text-text-muted">Skills</dt>
+                  <dd className="mt-1.5">
+                    <ul className="space-y-1">
+                      {meta.skills.map((skill) => (
+                        <li key={skill} className="text-foreground/88">
+                          {skill}
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
                 </div>
               </dl>
 
+              {project.relatedLinks?.length ? <ProjectRelatedLinks links={project.relatedLinks} /> : null}
+
               {hasStructuredSections ? (
                 <div className="mt-10 space-y-10">
-                <nav className="lg:hidden" aria-label="Section index">
-                    <p className="font-body text-label uppercase text-foreground/72">
-                      Sections
-                    </p>
-                    <ol className="mt-2.5 grid gap-1.5 sm:grid-cols-2">
-                      {sections.map((section) => (
-                        <li key={section.id}>
-                          <a
-                            href={`#${section.id}`}
-                            className="font-body text-caption leading-snug text-text-muted transition-colors hover:text-foreground"
-                          >
-                            {section.title}
-                          </a>
-                        </li>
-                      ))}
-                    </ol>
-                  </nav>
+                  <ProjectSectionIndex sections={sections} className="lg:hidden" />
 
                   {sections.map((section) => (
-                    <ExperimentDetailSectionBlock key={section.id} section={section} />
+                    <ProjectDetailSectionBlock key={section.id} section={section} />
                   ))}
                 </div>
               ) : null}
+              {footer}
             </div>
           </div>
         </div>

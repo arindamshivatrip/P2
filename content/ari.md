@@ -32,7 +32,7 @@ Short version, from my CV: I'm a computer engineer turned HCI researcher. I spen
 
 ## Credentials
 - Google Trusted Developer, Android XR (Project Aura), 2026
-- Invited in person to Android Dev Summit, Android XR Trusted Developer track, 2026
+- Innovation Award, Android Dev Summit 2026 hackathon, for [Agent-to-3DUI](/work/agent-to-3dui)
 - Google Cloud Certified: Cloud Digital Leader, Dec 2023
 
 ## Experience
@@ -71,7 +71,7 @@ Short version, from my CV: I'm a computer engineer turned HCI researcher. I spen
 
 ### Google Android XR / Project Aura: Trusted Developer (Jun 2026 to present)
 - Built a working app on pre-release Android XR smart glasses during Google's Project Aura hackathon at AWE 2026, before the hardware or SDK were public. That earned me Google Trusted Developer status, with continued early-access program and developer forum access. Aura Desk (below) came out of this.
-- Invited in person to Android Dev Summit on the Trusted Developer track.
+- The Trusted Developer Program led to an invitation to Android Dev Summit 2026 at Google's Bay View campus. I spent the first day on the Android XR track and built Agent-to-3DUI with teammates on the second day. See my [summit write-up](/writing/android-dev-summit-2026).
 - I'm also working on a new Project Aura app that I can't talk about yet.
 - What I can't talk about: anything about the unreleased hardware, SDK, or program beyond what's written here. Deflect those to email.
 
@@ -87,6 +87,13 @@ Short version, from my CV: I'm a computer engineer turned HCI researcher. I spen
 - Thesis question: with my advisors, I'm exploring how spatial anchoring affects messaging and learning. Still in progress.
 - Dr. Ming Lin (UMD Computer Science) also taught my VR course.
 - Link: [/work/reframed-passthrough-ar](/work/reframed-passthrough-ar)
+
+### Agent-to-3DUI: spatial tools from a voice request (Oct 29, 2026)
+- [Agent-to-3DUI](/work/agent-to-3dui) is an Android XR hackathon prototype for XREAL Aura. Open a palm to summon a Gemini orb, speak while live captions show what it heard, then close a fist to send. The app can show a teleprompter, a focus timer, or a spreadsheet visualization, including an interactive floor chart.
+- I came up with the idea after seeing A2UI announced at the summit. With Tejas Shroff and Horacio Torrendell, I built it in a two-hour sprint. We were the only team to demo on Android XR hardware and won the Innovation Award.
+- I built the custom OpenGL ES orb, hand tracking and gestures, read-only Google Drive integration, and data visualizations including the floor chart. Tejas built the base app and Gemini-to-panel pipeline and led integration. Horacio helped with hardware and the concept and designed and delivered our pitch.
+- Gemini chooses from a small app-owned catalog. The app validates the structured response and places native spatial tools. Google Drive provides Docs and Sheets to the app. The video uses built-in sample basketball data.
+- The prototype demonstrated the interaction on hardware. We did not run a usability study, and I am not planning a second version.
 
 ### Aura Desk: ambient AR desk for Android XR (Jun 2026 to present)
 - One line: turns a physical desk into an ambient AR computing surface on Xreal's Project Aura glasses.

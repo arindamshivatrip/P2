@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ExperimentDetailShell } from "@/components/experiments/experiment-detail-shell";
 import { ExperimentDetailLegacyShell } from "@/components/experiments/experiment-detail-legacy-shell";
+import { ProjectDetailShell } from "@/components/projects/project-detail-shell";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
   getExperimentDetailHref,
@@ -98,7 +98,7 @@ export default async function ExperimentDetailPage({ params }: ExperimentDetailP
     return (
       <>
         {breadcrumb}
-        <ExperimentDetailShell
+        <ProjectDetailShell
           project={project}
           hasCoverAsset={availability.coverImage}
           hasVideoAsset={availability.video}

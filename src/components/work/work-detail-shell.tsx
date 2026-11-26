@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BodyText } from "@/components/typography/body-text";
 import { Container } from "@/components/layout/container";
 import { DisplayHeading } from "@/components/typography/display-heading";
+import { ProjectRelatedLinks } from "@/components/projects/project-detail-shell";
 import { Section } from "@/components/layout/section";
 import { getProjectCoverSrc } from "@/data/projects";
 import { getFallbackCoverImage } from "@/components/work/tile-media";
@@ -15,6 +16,29 @@ type WorkDetailShellProps = {
   hasVideoAsset?: boolean;
   nextProject?: { title: string; href: string };
 };
+
+export function WorkDetailFooter({ nextProject }: Pick<WorkDetailShellProps, "nextProject">) {
+  return (
+    <footer className="mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-border/55 pt-6">
+      <Link
+        href="/contact"
+        className="font-body text-sm text-text-secondary transition-colors hover:text-foreground"
+      >
+        Questions about this project? <span className="text-foreground underline decoration-accent underline-offset-[3px]">Get in touch</span>
+      </Link>
+      {nextProject ? (
+        <Link href={nextProject.href} className="group text-right">
+          <span className="block font-body text-label uppercase text-text-muted">
+            Next project
+          </span>
+          <span className="mt-1 block font-display text-xl tracking-tight text-foreground transition-colors group-hover:text-accent-strong md:text-2xl">
+            {nextProject.title} →
+          </span>
+        </Link>
+      ) : null}
+    </footer>
+  );
+}
 
 function getProjectTypeLine(project: Project): string {
   if (project.projectTypeLine) {
@@ -220,6 +244,7 @@ export function WorkDetailShell({
                   </BodyText>
                 ) : null}
               </div>
+              {project.relatedLinks?.length ? <ProjectRelatedLinks links={project.relatedLinks} /> : null}
             </section>
 
             {figures.length > 0 ? (
@@ -274,24 +299,7 @@ export function WorkDetailShell({
               </section>
             ) : null}
 
-            <footer className="mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-border/55 pt-6">
-              <Link
-                href="/contact"
-                className="font-body text-sm text-text-secondary transition-colors hover:text-foreground"
-              >
-                Questions about this project? <span className="text-foreground underline decoration-accent underline-offset-[3px]">Get in touch</span>
-              </Link>
-              {nextProject ? (
-                <Link href={nextProject.href} className="group text-right">
-                  <span className="block font-body text-label uppercase text-text-muted">
-                    Next project
-                  </span>
-                  <span className="mt-1 block font-display text-xl tracking-tight text-foreground transition-colors group-hover:text-accent-strong md:text-2xl">
-                    {nextProject.title} →
-                  </span>
-                </Link>
-              ) : null}
-            </footer>
+            <WorkDetailFooter nextProject={nextProject} />
           </div>
         </div>
       </Container>

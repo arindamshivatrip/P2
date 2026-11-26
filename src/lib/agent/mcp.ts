@@ -4,6 +4,7 @@ import { aboutDomainReveals, aboutJourney } from "@/data/about";
 import { cvPageContent, cvVersions } from "@/data/cv";
 import { experimentProjects, getProjectBySlug, workProjects } from "@/data/projects";
 import { siteMeta } from "@/data/site";
+import { getWritingHref, writingEntries } from "@/data/writing";
 import type { Project, ProjectSection } from "@/types/project";
 import { projectUrl, renderAbout, renderContact, renderCv, renderProject } from "./markdown";
 
@@ -116,7 +117,17 @@ const pageDocs = (): { title: string; url: string; snippet: string; fields: [str
       [cvVersions.map((v) => `${v.title} ${v.description}`).join(" "), 2],
       [cvPageContent.primaryDescription, 1]
     ]
-  }
+  },
+  ...writingEntries.map((entry) => ({
+    title: entry.title,
+    url: `${base}${getWritingHref(entry.slug)}`,
+    snippet: entry.description,
+    fields: [
+      [entry.title, 5],
+      [entry.description, 3],
+      [entry.body, 1]
+    ] satisfies [string, number][]
+  }))
 ];
 
 const tokenize = (query: string): string[] =>
@@ -206,7 +217,7 @@ export function createMcpServer(): McpServer {
     {
       title: "Search the site",
       description:
-        "Keyword search across projects, About and the CV. Returns the best matches with URLs. Use it to check for specific skills or experience (e.g. \"diary study\", \"Android XR\").",
+        "Keyword search across projects, Writing, About, and the CV. Returns the best matches with URLs. Use it to check for specific skills or experience (e.g. \"diary study\", \"Android XR\").",
       inputSchema: {
         query: z.string().min(1).max(200),
         limit: z.number().int().min(1).max(10).optional()

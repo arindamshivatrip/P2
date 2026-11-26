@@ -4,6 +4,7 @@ import path from "node:path";
 import { test } from "node:test";
 import { NextRequest } from "next/server";
 import { workProjects } from "@/data/projects";
+import { writingEntries } from "@/data/writing";
 import { middleware } from "@/middleware";
 import {
   HTML_ONLY_ROUTES,
@@ -86,7 +87,10 @@ test("every app page has a Markdown view or is marked HTML-only", () => {
   walk(appDir, "");
 
   for (const route of routes) {
-    const sample = route.replace("[slug]", route.startsWith("/work") ? workProjects[0].slug : "x");
+    const sample = route.replace(
+      "[slug]",
+      route.startsWith("/writing") ? writingEntries[0].slug : workProjects[0].slug
+    );
     if (route.startsWith("/experiments/[slug]")) continue; // covered via project test data
     const result = renderMarkdownForPath(sample);
     assert.ok(result === null || result.status === 200, `${route} would 404 for Markdown agents`);

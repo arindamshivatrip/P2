@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/json-ld";
-import { WorkDetailShell } from "@/components/work/work-detail-shell";
+import { ProjectDetailShell } from "@/components/projects/project-detail-shell";
+import { WorkDetailFooter, WorkDetailShell } from "@/components/work/work-detail-shell";
 import {
   getProjectBySlug,
   getProjectsBySection,
@@ -63,6 +64,12 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
     currentIndex >= 0 && visibleWork.length > 1
       ? visibleWork[(currentIndex + 1) % visibleWork.length]
       : undefined;
+  const nextProject = next ? { title: next.title, href: getWorkDetailHref(next.slug) } : undefined;
+  const projectProps = {
+    project,
+    hasCoverAsset: availability.coverImage,
+    hasVideoAsset: availability.video
+  };
 
   return (
     <>
@@ -73,12 +80,11 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
           { name: project.title, path: getWorkDetailHref(project.slug) }
         ])}
       />
-      <WorkDetailShell
-        project={project}
-        hasCoverAsset={availability.coverImage}
-        hasVideoAsset={availability.video}
-        nextProject={next ? { title: next.title, href: getWorkDetailHref(next.slug) } : undefined}
-      />
+      {project.detailSections?.length ? (
+        <ProjectDetailShell {...projectProps} footer={<WorkDetailFooter nextProject={nextProject} />} />
+      ) : (
+        <WorkDetailShell {...projectProps} nextProject={nextProject} />
+      )}
     </>
   );
 }

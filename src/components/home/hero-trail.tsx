@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { heroTrailFragments } from "@/data/home";
 import type { HeroTrailFragment } from "@/data/home";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
 
 const SPAWN_DISTANCE = 90;
@@ -199,7 +200,7 @@ function zoneOpacity(x: number, y: number, hw: number, hh: number, zones: Zone[]
 // pointer-events-none and sits behind the copy. Fine-pointer desktop only;
 // mobile and reduced motion render nothing.
 export function HeroTrail() {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const layerRef = useRef<HTMLDivElement>(null);
   const cachePos = useRef<{ x: number; y: number } | null>(null);
   const lastSpawnPos = useRef<{ x: number; y: number } | null>(null);

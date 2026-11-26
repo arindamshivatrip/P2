@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { LogoTile } from "@/components/ui/logo-tile";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
 import type { ProjectLogoTile } from "@/types/project";
 
@@ -29,8 +30,8 @@ type HomeSelectedProjectsProps = {
 // Media for one project — mirrors the /work row preview so the two surfaces
 // read as siblings: real video/cover when it exists, otherwise the designed
 // themed gradient with a typographic overlay (never a broken/blank frame).
-function PreviewMedia({ item }: { item: SelectedWorkItem }) {
-  if (item.video) {
+function PreviewMedia({ item, playVideo }: { item: SelectedWorkItem; playVideo: boolean }) {
+  if (item.video && playVideo) {
     return (
       <video
         className="absolute inset-0 h-full w-full object-cover"
@@ -43,18 +44,20 @@ function PreviewMedia({ item }: { item: SelectedWorkItem }) {
         controls={false}
         preload="metadata"
         tabIndex={-1}
+        aria-hidden="true"
       />
     );
   }
 
-  if (item.cover) {
+  const still = item.poster ?? item.cover;
+  if (still) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
         className="absolute inset-0 h-full w-full object-cover"
-        src={item.cover}
+        src={still}
         alt=""
-        loading="eager"
+        loading="lazy"
         decoding="async"
       />
     );
@@ -98,8 +101,9 @@ function RowMeta({ item }: { item: SelectedWorkItem }) {
 // the row itself — the panel is a bonus, not the source of truth. Mobile stacks
 // each project with its own inline preview (no hover dependency).
 export function HomeSelectedProjects({ items }: HomeSelectedProjectsProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const [finePointer, setFinePointer] = useState(false);
+  const [previewMode, setPreviewMode] = useState<"desktop" | "mobile" | null>(null);
   const [activeId, setActiveId] = useState(items[0]?.id ?? "");
 
   useEffect(() => {
@@ -108,6 +112,16 @@ export function HomeSelectedProjects({ items }: HomeSelectedProjectsProps) {
     const onChange = (event: MediaQueryListEvent) => setFinePointer(event.matches);
     query.addEventListener("change", onChange);
     return () => query.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const updatePreviewMode = () => {
+      setPreviewMode(desktop.matches ? "desktop" : "mobile");
+    };
+    updatePreviewMode();
+    desktop.addEventListener("change", updatePreviewMode);
+    return () => desktop.removeEventListener("change", updatePreviewMode);
   }, []);
 
   if (items.length === 0) {
@@ -157,7 +171,7 @@ export function HomeSelectedProjects({ items }: HomeSelectedProjectsProps) {
                 exit={{ opacity: 0 }}
                 transition={{ duration: fade, ease: [0.22, 0.61, 0.36, 1] }}
               >
-                <PreviewMedia item={active} />
+                <PreviewMedia item={active} playVideo={prefersReducedMotion === false && previewMode === "desktop"} />
               </motion.div>
             </AnimatePresence>
           </div>
@@ -170,7 +184,7 @@ export function HomeSelectedProjects({ items }: HomeSelectedProjectsProps) {
           <li key={item.id} className="border-t border-border/60 py-6 first:border-t-0 first:pt-2">
             <Link href={item.href} className="block">
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[0.9rem] shadow-card">
-                <PreviewMedia item={item} />
+                <PreviewMedia item={item} playVideo={prefersReducedMotion === false && previewMode === "mobile"} />
               </div>
               <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h3 className="font-display text-2xl leading-tight tracking-tight">{item.title}</h3>

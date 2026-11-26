@@ -1,8 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 import { fadeUp } from "@/lib/motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
 
 type RevealProps = {
@@ -20,7 +21,7 @@ export function Reveal({
   once = true,
   amount = 0.25
 }: RevealProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;
@@ -28,7 +29,7 @@ export function Reveal({
 
   return (
     <motion.div
-      className={cn(className)}
+      className={cn(className, "motion-reduce:!transform-none motion-reduce:!opacity-100")}
       initial="hidden"
       whileInView="visible"
       viewport={{ once, amount }}
