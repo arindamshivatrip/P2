@@ -110,13 +110,33 @@ Short version, from my CV: I'm a computer engineer turned HCI researcher. I spen
 - Leading a 3-person team from concept to working Unity prototypes on Niantic's Spatial SDK (Unity, C#). I implemented the geospatial anchor logic and designed interaction around real-time environment mapping on mobile.
 - Link: [/work/niantic-spatial-ar](/work/niantic-spatial-ar)
 
-### Immersed the Bay 2026 (upcoming, November 2026)
-- I got accepted to Immersed the Bay, a Stanford XR hackathon, happening this November. It hasn't happened yet, so there's no project to talk about yet.
+### Piano Pal: AR piano teacher at Immerse the Bay 2026 (Nov 13 to 15, 2026, Stanford)
+- [Piano Pal](/work/piano-pal) is an AR piano teacher for XREAL Aura on a real Yamaha P71. It locks a virtual keyboard onto the real one, shows the next key and finger, checks what you play over USB MIDI, and gives spoken coaching between attempts. Guided Lesson and Free Play modes.
+- Team of four at Immerse the Bay, Stanford's XR hackathon: me, Jordan Muniz, Canady Mitchem and Nehemiah Oginni. The idea was mine.
+- What I built: the 88-key overlay and all the calibration (two pinches, then four pinches, then two printed ArUco markers with a 1.18 to 1.32 m span check and pinch fallback), hand occlusion so your real hand hides the guides, fingering cues, the hand-tracked wrist menu rebuild, onboarding, and the demo video scaffolding. One marker scan locked in about six seconds on the glasses; rescans moved 8 to 16 mm.
+- Jordan built MIDI, the real-time evaluator, the sheet display and the lesson flow. Canady built the voice coach, curriculum and Free Play. Nehemiah built the song database, MIDI import and the coach orb, plus the original radial menu.
+- At judging the second marker stalled because the demonstrator was shorter than me; I asked him to stand up, it locked, and the judges saw it end to end. We didn't win an award, and I don't have formal judging feedback.
+- Devpost: https://devpost.com/software/piano-pal
 
-### E-ink ambient reader / life assistant (personal hardware project, in progress)
-- Started as an always-on e-ink desk dashboard (calendar, tasks, transit, weather, music). It's my first standalone hardware build.
-- It no longer runs on a Raspberry Pi. It's now a hardware Kindle ambient reader that's grown into a digital planner and life assistant.
-- The AI-enabled part is a work in progress.
+### Daybook: self-hosted planner (fall 2026 to present)
+- [Daybook](/work/daybook) is the planner I built for myself, and the most important part of my home-server setup. It helps with starting work (first actions), coming back after interruptions (return notes), reminders, and an honest plan-versus-actual daily review.
+- The design is based on a research synthesis on adult ADHD and planning support: clinical trials of planning skills (Safren 2010, Solanto 2010), prospective memory and time cues, progress monitoring, and returning after tracking lapses. Each choice is labeled as direct evidence, transfer evidence or a design hypothesis. Only talk about it as the research it's based on; don't speculate about anyone's diagnosis.
+- I keep approval of the plan. ChatGPT and Claude connect through an OAuth MCP server I host and can read tasks and preview a plan, but only I adopt it, because my priorities and implicit deadlines are things only I know.
+- Python API, SQLite, browser and PWA, Google Calendar focus-block sync, runs on an $87 off-lease HP ProDesk mini PC behind Cloudflare Access. The Nov 24 release ran 212 Python tests and 31 JS checks plus a live Google Calendar create/move/cancel check.
+- A jailbroken Kindle Paperwhite on my desk shows Daybook's Now, Next and today's tasks plus Spotify controls, inspired by calm technology (Weiser and Brown). The Kindle never holds the API credential; the server maps taps to actions. I use it to keep the day in front of me and change songs without breaking flow.
+- Not done yet: a two-week diary study of Kindle glances vs phone pickups, and a seven-day Daybook trial. Don't claim results.
+
+### Trove: local-AI library of saved posts (fall 2026 to present)
+- [Trove](/work/trove) (formerly Knowledge Inbox) turns posts I save from Instagram and X into searchable Markdown notes with source links. Runs on the same mini PC as Daybook.
+- Capture is cloud-assisted: Muse extracts and summarizes Instagram posts; X is collected locally. Everything after that is local AI through Ollama: a Qwen 3 4B model categorizes notes twice a day with an evidence quote (30-note pilot: 26 of 30 primary topics agreed with reference labels), EmbeddingGemma Q8 embeddings power optional hybrid search with BM25 and reciprocal rank fusion, and AI highlights copy the saved wording exactly after server-side checks.
+- I compared Q8 and BF16 EmbeddingGemma on 1,621 notes: on eight development questions hybrid search took MRR from 0.917 to 1.000 at about 3.4 s median vs 0.027 s for keywords. Small dev set; a held-out evaluation is next. Q8 shipped Nov 20, keywords stay default.
+- Owner-only through Cloudflare Access since Nov 29.
+
+### Social Sprints: SVSD design competition (Oct 2026)
+- [Social Sprints](/work/social-sprints) is a storytelling companion for friend groups who only catch up every few months: save stories as face-down coasters, gather by bumping phones or sliding in on a call, a spinner picks whose turn it is, and that person chooses a coaster or passes.
+- Team of three: me, Ritvi Warrier and Ananya Sarangi. I built the playable three.js prototype (3D coasters, persona switching, deployment) and the landing page. Ritvi did the first information architecture and the spinner animation; Ananya built the story-detail layout and refined gather, reveal and selection.
+- We didn't win. Friends who saw it said they'd use it with our college group, but it was never tested with a real group.
+- Video: https://youtu.be/pW1PbZuD4zY . Prototype: https://socailsprints.vercel.app/app/
 
 ### SnaPT: ChatGPT context-management Chrome extension (Apr 2026)
 - Built over one weekend and shipped on the Chrome Web Store (270 installs by Sep 2026). Cuts a long ChatGPT thread's load time from 22s to 10s (2.2x faster in a recorded before/after) by trimming active context while keeping older turns recoverable.
@@ -196,7 +216,7 @@ Short version, from my CV: I'm a computer engineer turned HCI researcher. I spen
 - Design & tools: Figma, Qualtrics, MTurk, MATLAB, Google Cloud
 - Stuff I'm learning:
   - Applied AI, beyond using it: LLM APIs as the core of a product, retrieval (RAG), tool-calling agents, and evals. Also experimenting with TypeSafe's Jev model for real-time structured decisions.
-  - Hardware and physical computing, through my e-ink ambient reader project.
+  - Hardware and physical computing, through the jailbroken Kindle display for Daybook.
   - Android XR at the edge: extending Aura Desk with wireless laptop screen extension, which means learning low-latency display streaming onto Project Aura.
   - Data visualization: taking it as a grad course this semester (INST760).
   - Qualitative methods, sensemaking, and design ethics through research-heavy studio coursework.

@@ -23,7 +23,7 @@ Fix failures on the primary visitor path, put evidence on the flagship’s first
 
 - [ ] **Agent-to-3DUI first screen (D4).** The cover loop and walkthrough poster both lead with the project name. Lead with a real frame of the palm interaction or floor chart and put the contribution and award beside it. Keep the demo playable from the Overview.
 - [ ] **Homepage path to work (D1).** Add a quiet direct link from the hero to Selected Work or a flagship case study. Keep the orange rule and contact action. Make the first preview show the Agent-to-3DUI hand gesture or floor chart, with Reframed’s installation footage available as a fallback.
-- [ ] **Immersed the Bay status.** Verify the event and participation status. Correct the “upcoming” language in Ask Ari’s source and related notes in `content/ari.md`, `ARILLM.md`, and `ARILLM_PROGRESS.md`. Add project details when supplied.
+- [x] **Immerse the Bay status.** Piano Pal is published at /work/piano-pal and Ask Ari's source no longer calls the event upcoming. `ARILLM.md` and `ARILLM_PROGRESS.md` still mention it as upcoming.
 
 ### 3. Check the first batch
 
@@ -92,14 +92,13 @@ Start collecting inputs alongside P1. Bring cleared flagship visuals into the ne
 - [ ] **LIGHT Helmets hero and figures (D6).** Lead with a cleared before-and-after head/helmet mesh showing the change from 141 penetrating points to zero. Add a seven-stage pipeline diagram and an ARCore scanner screenshot if available. Use a typographic hero if the project assets cannot be published.
 - [ ] **Aura Desk: add real capture (D6).** Lead with a cleared image or short clip of a widget anchored to the desk. A photo of the glasses or a demo of an offline voice request can support it. Explain the device constraints and the limits on public material where applicable.
 - [ ] **Thesis.** Either its own case study or a major upgrade to Reframed. Current copy is a single line ("how spatial anchoring affects messaging and learning"). Needs: research question, method, study status, advisors (Prof. Ming Lin, Dr. Beth Bonsignore), and any results or exhibitions.
-- [ ] **Piano Pal.** Placement TBD: Work if it's XR or AI, otherwise Experiments.
 - [ ] **Kiki Wu's class work.** Probably Experiments, unless one piece is portfolio-grade. Need the course name.
-- [ ] **Social Sprints.** Placement TBD by scope.
-- [ ] **SVSD project.** Need what SVSD stands for, plus scope.
 
 For new projects, collect a pitch, date and context, team and role, technical decisions, outcome, public media, and links. The project content lives in `src/data/projects.ts` and the related About, CV, and Home data files.
 
 ## Completed
+
+- [x] **New case studies (Dec 2026).** Piano Pal, Daybook, Trove and Social Sprints are in Work, with Ask Ari starters and knowledge. Social Sprints is the SVSD entry. Daybook needs a real photo of the Kindle on the desk when one exists.
 
 - [x] **Mobile homepage first paint.** Chrome at 4× CPU confirmed the headline, intro, CTA, and Selected Work heading are visible with external scripts held. The previews keep their posters and start playback when nearly fully visible. Local production Lighthouse LCP improved from 3.7 s to 3.4 s with zero preview video requests at startup. [Before and after](audit/portfolio-2026-11-26/README.md#mobile-homepage-first-paint)
 - [x] **Mobile navigation (F3).** Escape closes the menu and returns focus to its toggle. Tab follows link order, and leaving the header closes the menu. Verified at 320 and 390 px. [Keyboard checks](audit/portfolio-2026-11-26/menu-hero-browser-verification.json) · [Hallmark rerun](audit/portfolio-2026-11-26/hallmark-menu-hero.txt)

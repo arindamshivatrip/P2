@@ -15,6 +15,26 @@ const PAGE_STARTERS: Record<string, string[]> = {
 
 // Keyed by project slug, for /work/<slug> and /experiments/<slug>.
 const PROJECT_STARTERS: Record<string, string[]> = {
+  "piano-pal": [
+    "How did the overlay lock onto the piano?",
+    "What did you build on the team?",
+    "What happened at judging?"
+  ],
+  daybook: [
+    "What research is Daybook based on?",
+    "Why do you approve the plan yourself?",
+    "What does the Kindle show?"
+  ],
+  trove: [
+    "What runs locally in Trove?",
+    "How did you pick the embedding model?",
+    "Why do highlights quote instead of summarize?"
+  ],
+  "social-sprints": [
+    "Why coasters?",
+    "Why does the spinner pick people, not topics?",
+    "What did you build for the prototype?"
+  ],
   "agent-to-3dui": [
     "How does the palm-to-fist interaction work?",
     "What did you personally build?",

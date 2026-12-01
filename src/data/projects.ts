@@ -1,4 +1,8 @@
 ﻿import { agentTo3dui } from "@/data/agent-to-3dui";
+import { daybook } from "@/data/daybook";
+import { pianoPal } from "@/data/piano-pal";
+import { socialSprints } from "@/data/social-sprints";
+import { trove } from "@/data/trove";
 import type { Project, ProjectCategory, ProjectSection } from "@/types/project";
 
 export const PROJECT_PLACEHOLDER_THUMBNAIL = "/images/projects/placeholder-thumbnail.png";
@@ -6,6 +10,10 @@ export const PROJECT_PLACEHOLDER_COVER = "/images/projects/placeholder-cover.png
 
 export const projects: Project[] = [
   agentTo3dui,
+  pianoPal,
+  daybook,
+  trove,
+  socialSprints,
   {
     id: "loreal-ml-planning-suite",
     slug: "loreal-ml-planning-suite",
@@ -37,7 +45,7 @@ export const projects: Project[] = [
     tech: ["ML", "Analytics Interfaces", "Dashboards", "Agile"],
     tags: ["Enterprise", "Decision Support"],
     featured: false,
-    priority: 5,
+    priority: 9,
     cardSize: "xl",
     status: "Case Study",
     caseStudyDepth: "light",
@@ -116,7 +124,7 @@ export const projects: Project[] = [
     ],
     tags: ["HCIM", "UX Research"],
     featured: false,
-    priority: 6,
+    priority: 10,
     cardSize: "xl",
     status: "Case Study",
     caseStudyDepth: "full",
@@ -187,7 +195,7 @@ export const projects: Project[] = [
     tech: ["Unity3D", "C#", "MQTT", "Vuforia"],
     tags: ["AR", "Multiplayer", "Physical Computing"],
     featured: false,
-    priority: 7,
+    priority: 11,
     cardSize: "lg",
     status: "Case Study",
     caseStudyDepth: "full",
@@ -249,7 +257,7 @@ export const projects: Project[] = [
     tech: ["Python", "React", "SpeechBrain", "Spleeter", "ASR"],
     tags: ["ML", "Audio", "Evaluation"],
     featured: false,
-    priority: 8,
+    priority: 12,
     cardSize: "lg",
     status: "Case Study",
     caseStudyDepth: "medium",
@@ -593,7 +601,7 @@ export const projects: Project[] = [
     tech: ["Figma", "User Interviews", "Usability Testing", "Prototyping"],
     tags: ["UX Research", "Mobile", "Prototyping"],
     featured: false,
-    priority: 9,
+    priority: 13,
     cardSize: "md",
     status: "Case Study",
     caseStudyDepth: "light",
@@ -651,7 +659,7 @@ export const projects: Project[] = [
     tech: ["Qualtrics", "MTurk", "MATLAB", "Statistical Analysis"],
     tags: ["Quantitative UX", "Experiment Design"],
     featured: false,
-    priority: 10,
+    priority: 14,
     cardSize: "md",
     status: "Case Study",
     caseStudyDepth: "medium",
@@ -723,7 +731,7 @@ export const projects: Project[] = [
     tech: ["Unity3D", "C#", "XR Interaction Toolkit", "Oculus"],
     tags: ["VR", "Education", "Interaction Design"],
     featured: false,
-    priority: 11,
+    priority: 15,
     cardSize: "md",
     status: "Case Study",
     caseStudyDepth: "medium",
@@ -779,7 +787,7 @@ export const projects: Project[] = [
     tech: ["Unity", "C#", "Niantic Spatial SDK"],
     tags: ["Location-aware AR", "Geospatial"],
     featured: false,
-    priority: 12,
+    priority: 16,
     cardSize: "md",
     status: "In Progress",
     caseStudyDepth: "light",
@@ -834,7 +842,7 @@ export const projects: Project[] = [
     tech: ["Power BI", "Power Platform", "Databases", "Information Architecture"],
     tags: ["Internal Tools"],
     featured: false,
-    priority: 13,
+    priority: 17,
     cardSize: "md",
     status: "Case Study",
     caseStudyDepth: "light",
@@ -900,7 +908,7 @@ export const projects: Project[] = [
     tech: ["React", "JavaScript", "Frontend Components", "QA"],
     tags: ["Production UI"],
     featured: false,
-    priority: 14,
+    priority: 18,
     cardSize: "md",
     status: "Case Study",
     caseStudyDepth: "light",
@@ -963,7 +971,7 @@ export const projects: Project[] = [
     tech: ["Python", "scikit-learn", "SBERT", "LDA", "Statistics"],
     tags: ["NLP", "Statistics", "FDR correction"],
     featured: false,
-    priority: 15,
+    priority: 19,
     cardSize: "md",
     status: "Completed",
     caseStudyDepth: "light",
@@ -1445,7 +1453,7 @@ export const projects: Project[] = [
     tech: ["Figma", "User Research", "Prototyping", "Usability Testing"],
     tags: ["UX", "Concept"],
     featured: false,
-    priority: 5,
+    priority: 9,
     cardSize: "sm",
     status: "Prototype",
     caseStudyDepth: "light",
