@@ -23,12 +23,13 @@ type SiteChromeProps = {
 };
 
 function ChromeWithChat({ children }: { children: ReactNode }) {
-  const { open, hasOpened } = useArillm();
+  const { open, hasOpened, backgroundRef } = useArillm();
 
   return (
     <>
       {/* On desktop the open drawer pushes the page left instead of covering it. */}
       <div
+        ref={backgroundRef}
         className={cn(
           "flex min-h-screen flex-col transition-[padding] duration-300 ease-out motion-reduce:transition-none",
           open && "lg:pr-[380px]"
@@ -39,8 +40,8 @@ function ChromeWithChat({ children }: { children: ReactNode }) {
           {children}
         </main>
         <SiteFooter />
+        <SelectionAsk />
       </div>
-      <SelectionAsk />
       {hasOpened ? <ChatPanel /> : null}
     </>
   );

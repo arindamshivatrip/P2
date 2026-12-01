@@ -1,0 +1,22 @@
+Hallmark homepage follow-up gate
+Date: 2026-11-26
+Source: official Nutlope/hallmark sloplint.mjs v2 in temporary clone
+
+Command, run from the temporary snapshot with HALLMARK_PUPPETEER and CHROME_PATH pointed to the temporary puppeteer-core runtime and installed Chrome:
+
+node C:\Users\Ari\AppData\Local\Temp\hallmark-audit-readonly\skills\hallmark\scripts\sloplint.mjs C:\Users\Ari\code\P2\src --scope app --url http://127.0.0.1:3151/ --json
+
+The live-worktree Next server returned HTTP 200. Hallmark saved five screenshots outside the portfolio workspace under C:\Users\Ari\AppData\Local\Temp\hallmark-portfolio-render\.hallmark\shots.
+
+Across 82 source files: 213 FAIL, 6 REFLEX, 8 WARN. Render ran.
+
+Rendered homepage findings
+- Gate 26a: 15 focus rings measured 1.93:1, below the 3:1 requirement, across visible navigation, launcher, and project links at 1440px.
+- Gate 49a: “Ask Ari” wraps at 320px, and “Start a conversation” wraps at 768px.
+- Gate 49b: “View all work” and the latest-writing link wrap at 320px.
+- Gate F25: 95 words shown at 1440px are absent at 375px. This corresponds to responsive desktop/mobile project presentations, so it needs judgment against the gate's intent.
+- Gate 40: existing warning remains, `.racePill` measures 2.85:1 against 4.5:1.
+
+Counts include repeat findings across rendered viewports. This is a gate summary, not a unique-component count. The previously completed seven-route run is documented in `hallmark-rendered.txt`.
+
+Gate 62 (content hidden until JavaScript) reported 0 findings in the source scan paired with this rendered run.

@@ -67,14 +67,14 @@ export async function HomeSelectedProjectsSection() {
   return (
     <Section className="bg-background pt-3 pb-8 md:pt-5 md:pb-10">
       <Container>
-        <div className="flex items-end justify-between gap-4">
+        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2 max-md:[&_[data-motion-reveal]]:!transform-none max-md:[&_[data-motion-reveal]]:!opacity-100">
           <Reveal>
             <DisplayHeading as="h2">{projectsContent.title}</DisplayHeading>
           </Reveal>
           <Reveal delay={0.04}>
             <Link
               href="/work"
-              className="pb-1 font-body text-label-lg uppercase text-text-muted transition-colors hover:text-foreground"
+              className="whitespace-nowrap pb-1 font-body text-label-lg uppercase text-text-muted transition-colors hover:text-foreground"
             >
               View all work
             </Link>

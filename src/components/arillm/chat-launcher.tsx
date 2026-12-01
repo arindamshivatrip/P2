@@ -26,9 +26,9 @@ export function ChatLauncher({ variant }: ChatLauncherProps) {
         aria-label={open ? "Close Ask Ari chat" : "Open Ask Ari chat"}
         aria-expanded={open}
         aria-controls="arillm-panel"
-        onClick={() => setOpen(!open)}
+        onClick={(event) => setOpen(!open, event.currentTarget)}
         className={cn(
-          "inline-flex h-10 items-center gap-1.5 rounded-md border border-border/65 px-3 font-body text-sm text-foreground/90 transition-colors hover:bg-surface md:hidden",
+          "inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-md border border-border/65 px-3 font-body text-sm text-foreground/90 transition-colors hover:bg-surface md:hidden",
           open && "border-accent/60 bg-surface"
         )}
       >
@@ -45,7 +45,7 @@ export function ChatLauncher({ variant }: ChatLauncherProps) {
       aria-controls="arillm-panel"
       aria-keyshortcuts="/ Control+K Meta+K"
       title="Chat with an AI version of Ari (press /)"
-      onClick={() => setOpen(!open)}
+      onClick={(event) => setOpen(!open, event.currentTarget)}
       className={cn(
         "group relative inline-flex items-center gap-1.5 whitespace-nowrap pb-1 font-body text-[0.9375rem] text-foreground/80 lg:text-base hover:text-foreground",
         // On desktop the open drawer's own "Ask Ari" header sits right beside this, so step aside.

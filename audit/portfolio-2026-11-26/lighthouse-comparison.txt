@@ -1,0 +1,41 @@
+Lighthouse baseline and final comparison
+Date: 2026-11-26
+
+Method
+One mobile Lighthouse performance run per production build, using Lighthouse 13.6.0, Chrome at C:\Program Files\Google\Chrome\Application\chrome.exe, 390x844 viewport, DPR 1, simulated throttling, performance category only. Both builds used the same package lock, Next 15.5.27, Google font fetch, and production start mode. Baseline source was copied before subsequent edits to C:\Users\Ari\AppData\Local\Temp\portfolio-lighthouse-baseline. Final source was built in C:\Users\Ari\AppData\Local\Temp\portfolio-lighthouse-after.
+
+Metrics
+                         Baseline     Final     Change
+Performance score           89          92       +3
+FCP                         0.9s        0.9s      no change
+LCP                         3.7s        3.4s      -0.3s
+TBT                         20ms        10ms      -10ms
+
+LCP evidence
+Baseline LCP was the first Selected Work video (`thumbnail-loop.mp4`) at y=686, 358x224px. Final LCP is its poster image (`thumbnail-poster.jpg`) at the same location.
+
+Baseline phases: TTFB 7.5ms, resource delay 97.4ms, resource duration 8.3ms, element render delay 322.8ms.
+Final phases: TTFB 8.4ms, resource delay 66.9ms, resource duration 5.9ms, element render delay 82.6ms.
+
+Baseline main-thread long tasks: unattributable 100ms, document 81ms, shared JavaScript chunk `9909-e332843967939ad2.js` 67ms.
+Final main-thread long tasks: document 68ms, shared JavaScript chunk `9909-e332843967939ad2.js` 64ms. No final task exceeded 68ms.
+
+Startup media requests
+Baseline requested the Agent-to-3DUI loop video at 1,151,383 transferred bytes and the Reframed loop video at 3,098,403 bytes. The final initial load requested neither loop video. Both poster requests remained, at 44,420 and 87,325 bytes.
+
+Interim poster-first run
+The earlier two-file poster-first patch kept the video as LCP and measured 89 score, 0.9s FCP, 3.8s LCP, and 30ms TBT. It is retained only as a clearly labeled interim trace in the temporary trace directory.
+
+Official Hallmark final homepage run
+Command: `node C:\Users\Ari\AppData\Local\Temp\hallmark-audit-readonly\skills\hallmark\scripts\sloplint.mjs C:\Users\Ari\code\P2\src --scope app --url http://127.0.0.1:3156/ --json`
+Results across 82 source files: 196 FAIL, 4 REFLEX, 8 WARN. Target gates 26a, 38, 49a, 49b, 62, and 65 had zero findings. No rendered horizontal scroll or spill finding. One static gate 34 finding remains at `src/app/globals.css:1`, requiring `overflow-x: clip` on both `html` and `body`. Hallmark saved five screenshots in the isolated after snapshot.
+
+Reports and traces
+Baseline Lighthouse report: audit/portfolio-2026-11-26/lighthouse-baseline.report.json
+Baseline full trace and DevTools log: C:\Users\Ari\AppData\Local\Temp\portfolio-lighthouse-traces\lighthouse-baseline.trace.json and lighthouse-baseline.devtoolslog.json
+Final full report, trace, and DevTools log: C:\Users\Ari\AppData\Local\Temp\portfolio-lighthouse-traces\lighthouse-after-final.report.json, lighthouse-after-final.trace.json, and lighthouse-after-final.devtoolslog.json
+Interim files carry the `lighthouse-after-interim` prefix in the same temporary directory.
+
+Measurement note: these are single Lighthouse samples per build. The FCP result was unchanged while LCP and TBT improved in the final run.
+
+The final Lighthouse JSON report is also copied beside the baseline report at udit/portfolio-2026-11-26/lighthouse-after-final.report.json.

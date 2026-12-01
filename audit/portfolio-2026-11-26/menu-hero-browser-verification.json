@@ -1,0 +1,103 @@
+{
+  "engine": "Chrome via Puppeteer",
+  "results": [
+    "320px: first Tab reaches Home in the menu",
+    "320px: next Tab reaches Work",
+    "320px: Escape closes, releases scroll and refocuses toggle",
+    "320px: closing animation leaves no menu link in Tab order",
+    "320px: Escape also closes from the toggle",
+    "390px: first Tab reaches Home in the menu",
+    "390px: next Tab reaches Work",
+    "390px: Escape closes, releases scroll and refocuses toggle",
+    "390px: closing animation leaves no menu link in Tab order",
+    "390px: Escape also closes from the toggle",
+    "Tab traverses all eight links in order and leaving the header dismisses the disclosure",
+    "Pointer backdrop still dismisses and returns focus",
+    "Resizing an open menu to 768px releases body scroll",
+    "Keyboard navigation still opens the selected Work route"
+  ],
+  "hero": [
+    {
+      "width": 390,
+      "heading": "I'm Arindam.\nI design and build\nsystems for people.",
+      "baseFont": "neueRegrade, \"neueRegrade Fallback\", serif",
+      "background": "rgb(245, 244, 237)",
+      "words": [
+        {
+          "text": "design",
+          "font": "\"Instrument Serif\", \"Instrument Serif Fallback\", serif",
+          "style": "italic",
+          "size": "41.6px",
+          "color": "rgb(200, 95, 0)",
+          "synthesis": "weight style small-caps"
+        },
+        {
+          "text": "build",
+          "font": "\"Instrument Serif\", \"Instrument Serif Fallback\", serif",
+          "style": "italic",
+          "size": "41.6px",
+          "color": "rgb(200, 95, 0)",
+          "synthesis": "weight style small-caps"
+        }
+      ],
+      "serifFaces": [
+        {
+          "family": "Instrument Serif",
+          "style": "normal",
+          "status": "unloaded"
+        },
+        {
+          "family": "Instrument Serif",
+          "style": "normal",
+          "status": "loaded"
+        },
+        {
+          "family": "Instrument Serif Fallback",
+          "style": "normal",
+          "status": "loaded"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "heading": "I'm Arindam.\nI design and build\nsystems for people.",
+      "baseFont": "neueRegrade, \"neueRegrade Fallback\", serif",
+      "background": "rgb(245, 244, 237)",
+      "words": [
+        {
+          "text": "design",
+          "font": "\"Instrument Serif\", \"Instrument Serif Fallback\", serif",
+          "style": "italic",
+          "size": "124px",
+          "color": "rgb(200, 95, 0)",
+          "synthesis": "weight style small-caps"
+        },
+        {
+          "text": "build",
+          "font": "\"Instrument Serif\", \"Instrument Serif Fallback\", serif",
+          "style": "italic",
+          "size": "124px",
+          "color": "rgb(200, 95, 0)",
+          "synthesis": "weight style small-caps"
+        }
+      ],
+      "serifFaces": [
+        {
+          "family": "Instrument Serif",
+          "style": "normal",
+          "status": "unloaded"
+        },
+        {
+          "family": "Instrument Serif",
+          "style": "normal",
+          "status": "loaded"
+        },
+        {
+          "family": "Instrument Serif Fallback",
+          "style": "normal",
+          "status": "loaded"
+        }
+      ]
+    }
+  ]
+}

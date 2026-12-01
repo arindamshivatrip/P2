@@ -29,6 +29,7 @@ export function Reveal({
 
   return (
     <motion.div
+      data-motion-reveal=""
       className={cn(className, "motion-reduce:!transform-none motion-reduce:!opacity-100")}
       initial="hidden"
       whileInView="visible"

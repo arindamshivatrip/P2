@@ -1,0 +1,17 @@
+Hallmark focus and label gate rerun
+Date: 2026-11-26
+Official repository: Nutlope/hallmark, temporary v2 clone
+
+Command, run from C:\Users\Ari\AppData\Local\Temp\hallmark-portfolio-render with HALLMARK_PUPPETEER=C:\Users\Ari\AppData\Local\Temp\hallmark-audit-readonly\.runtime and CHROME_PATH=C:\Program Files\Google\Chrome\Application\chrome.exe:
+
+node C:\Users\Ari\AppData\Local\Temp\hallmark-audit-readonly\skills\hallmark\scripts\sloplint.mjs C:\Users\Ari\code\P2\src --scope app --url http://127.0.0.1:3152/ --json
+
+Hallmark captured five homepage screenshots at 1280x800, 1440x900, 1920x1080, 1440 full page, and 375 full page. Screenshots remain outside the portfolio workspace at C:\Users\Ari\AppData\Local\Temp\hallmark-portfolio-render\.hallmark\shots.
+
+Targeted gate outcomes
+- 26a keyboard focus ring contrast: 0 findings.
+- 49a primary button and navigation label wrapping: 0 findings.
+- 49b footer and auxiliary link wrapping: 0 findings.
+- 62 content hidden until JavaScript: 0 findings.
+
+Overall run across 82 files: 196 FAIL, 4 REFLEX, 8 WARN. The command exits 1 due to remaining baseline findings outside the targeted gates. The largest remaining groups are gate 48 color literals outside tokens (151 FAIL) and gate 67 uppercase/tracked label styling (16 FAIL). Other existing findings include gate 19 punctuation (5), gate 20 missing Hallmark CSS stamps (5), gate 10a transition-all (4), gate 28b video without posters (4 REFLEX), and gate 63 arrow/meta text (4). These counts are rule findings, not distinct component counts.

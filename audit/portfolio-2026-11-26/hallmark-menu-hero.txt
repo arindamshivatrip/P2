@@ -1,0 +1,35 @@
+Hallmark menu fix and homepage gate
+Date: 2026-11-26
+Official source: Nutlope/hallmark, temporary v2 clone
+
+Command, run from C:\Users\Ari\AppData\Local\Temp\hallmark-portfolio-render with HALLMARK_PUPPETEER=C:\Users\Ari\AppData\Local\Temp\hallmark-audit-readonly\.runtime and CHROME_PATH=C:\Program Files\Google\Chrome\Application\chrome.exe:
+
+node C:\Users\Ari\AppData\Local\Temp\hallmark-audit-readonly\skills\hallmark\scripts\sloplint.mjs C:\Users\Ari\code\P2\src --scope app --url http://127.0.0.1:3154/ --json
+
+Overall: 196 FAIL, 4 REFLEX, 8 WARN across 82 source files. Render ran and saved five homepage screenshots in the temporary audit directory. The command exits 1 due to findings outside the targeted menu and hero checks.
+
+Targeted outcomes
+- Gate 38: 0 findings.
+- Gate 65: 0 findings.
+- Gate 26a: 0 focus-ring findings.
+- Gate 49a: 0 primary button/navigation wrapping findings.
+- Gate 49b: 0 auxiliary-link wrapping findings.
+- Gate 62: 0 JavaScript-dependent hidden-content findings.
+- Overflow/scroll: no rendered horizontal-scroll or spill finding. One static gate 34 finding at `src/app/globals.css:1` requires `overflow-x: clip` on both `html` and `body`.
+
+Other emitted gate counts
+- 48 color literals outside tokens: 151 FAIL.
+- 67 uppercase/tracked labels: 16 FAIL.
+- 19 punctuation: 5 FAIL.
+- 20 missing Hallmark CSS stamps: 5 FAIL.
+- 10a transition-all: 4 FAIL.
+- 28b video without poster: 4 REFLEX.
+- 63 arrows or joined metadata: 4 FAIL.
+- 29 glass/blur surfaces: 3 WARN.
+- 2a gradients: 3 FAIL.
+- 33 SVG accessible names: 3 FAIL.
+- 7a pure black/white literals: 2 FAIL.
+- 28a lazy-loaded likely LCP image, 40 contrast, 54 unlabeled heading, 30a emoji icon, 4 nested card, F16 unthemed browser surface, and F25 phone-hidden content: 1 finding each at their emitted grades.
+
+Coverage boundary
+This official run renders the default closed-menu homepage state. Hallmark's render sweep evaluates 320, 375, 414, 768, 1024, 1280, 1440, and 1920px widths. It does not open the menu or exercise keyboard navigation; those interactions were checked separately by the primary agent.

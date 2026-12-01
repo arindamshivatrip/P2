@@ -91,7 +91,7 @@ export function ContactMethods() {
                         type="button"
                         onClick={handleCopyPrimaryEmail}
                         aria-label="Copy primary email"
-                        className={`-mt-px ml-0.5 inline-flex h-6 w-6 items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ${
+                        className={`-mt-px ml-0.5 inline-flex h-6 w-6 items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus ${
                           copied
                             ? "text-foreground/80"
                             : "text-text-muted hover:bg-surface hover:text-foreground/75"

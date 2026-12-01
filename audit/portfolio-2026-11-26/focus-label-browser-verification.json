@@ -1,0 +1,75 @@
+{
+  "engine": "Chrome via Puppeteer",
+  "labels": [
+    {
+      "name": "Ask Ari",
+      "viewport": 320,
+      "lines": 1,
+      "fits": true,
+      "overflow": false
+    },
+    {
+      "name": "View all work",
+      "viewport": 320,
+      "lines": 1,
+      "fits": true,
+      "overflow": false
+    },
+    {
+      "name": "Latest writing",
+      "viewport": 320,
+      "lines": 1,
+      "fits": true,
+      "overflow": false
+    },
+    {
+      "name": "Start a conversation",
+      "viewport": 768,
+      "lines": 1,
+      "fits": true,
+      "overflow": false
+    }
+  ],
+  "contrast": [
+    {
+      "target": "header nav a",
+      "theme": "light",
+      "color": "rgb(200, 95, 0)",
+      "width": "2px",
+      "style": "solid",
+      "visible": true,
+      "background": 3.74,
+      "surface": 3.435
+    },
+    {
+      "target": "[data-hero-protect=\"cta\"] a",
+      "theme": "light",
+      "color": "rgb(200, 95, 0)",
+      "width": "2px",
+      "style": "solid",
+      "visible": true,
+      "background": 3.74,
+      "surface": 3.435
+    },
+    {
+      "target": "header nav a",
+      "theme": "dark",
+      "color": "rgb(200, 95, 0)",
+      "width": "2px",
+      "style": "solid",
+      "visible": true,
+      "background": 4.589,
+      "surface": 3.548
+    },
+    {
+      "target": "[data-hero-protect=\"cta\"] a",
+      "theme": "dark",
+      "color": "rgb(200, 95, 0)",
+      "width": "2px",
+      "style": "solid",
+      "visible": true,
+      "background": 4.589,
+      "surface": 3.548
+    }
+  ]
+}

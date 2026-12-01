@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type Ref } from "react";
 import { LogoTile } from "@/components/ui/logo-tile";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
@@ -27,26 +27,41 @@ type HomeSelectedProjectsProps = {
   items: SelectedWorkItem[];
 };
 
+function PreviewVideo({
+  src,
+  poster,
+  autoPlay = true,
+  videoRef
+}: {
+  src: string;
+  poster?: string;
+  autoPlay?: boolean;
+  videoRef?: Ref<HTMLVideoElement>;
+}) {
+  return (
+    <video
+      ref={videoRef}
+      className="absolute inset-0 h-full w-full object-cover"
+      src={src}
+      poster={poster}
+      autoPlay={autoPlay}
+      loop
+      muted
+      playsInline
+      controls={false}
+      preload="metadata"
+      tabIndex={-1}
+      aria-hidden="true"
+    />
+  );
+}
+
 // Media for one project — mirrors the /work row preview so the two surfaces
 // read as siblings: real video/cover when it exists, otherwise the designed
 // themed gradient with a typographic overlay (never a broken/blank frame).
 function PreviewMedia({ item, playVideo }: { item: SelectedWorkItem; playVideo: boolean }) {
   if (item.video && playVideo) {
-    return (
-      <video
-        className="absolute inset-0 h-full w-full object-cover"
-        src={item.video}
-        poster={item.poster}
-        autoPlay
-        loop
-        muted
-        playsInline
-        controls={false}
-        preload="metadata"
-        tabIndex={-1}
-        aria-hidden="true"
-      />
-    );
+    return <PreviewVideo src={item.video} poster={item.poster} />;
   }
 
   const still = item.poster ?? item.cover;
@@ -78,6 +93,45 @@ function PreviewMedia({ item, playVideo }: { item: SelectedWorkItem; playVideo: 
           {item.title}
         </span>
       </div>
+    </div>
+  );
+}
+
+const mobilePlaybackThreshold = 0.9;
+
+function MobilePreviewVideo({ src, poster }: { src: string; poster?: string }) {
+  const previewRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playback, setPlayback] = useState<"waiting" | "playing" | "paused">("waiting");
+
+  useEffect(() => {
+    const preview = previewRef.current;
+    if (!preview || typeof IntersectionObserver === "undefined") return;
+
+    // The first card can peek into the initial viewport without loading video.
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio >= mobilePlaybackThreshold) {
+        setPlayback("playing");
+      } else if (!entry.isIntersecting) {
+        setPlayback((current) => current === "playing" ? "paused" : current);
+      }
+    }, { threshold: [0, mobilePlaybackThreshold] });
+    observer.observe(preview);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (playback === "playing") void video.play().catch(() => {});
+    else video.pause();
+  }, [playback]);
+
+  return (
+    <div ref={previewRef} className="pointer-events-none absolute inset-0" aria-hidden="true">
+      {playback !== "waiting" ? (
+        <PreviewVideo src={src} poster={poster} videoRef={videoRef} autoPlay={false} />
+      ) : null}
     </div>
   );
 }
@@ -162,7 +216,7 @@ export function HomeSelectedProjects({ items }: HomeSelectedProjectsProps) {
 
         <div className="sticky top-24">
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1rem] shadow-card">
-            <AnimatePresence>
+            <AnimatePresence initial={false}>
               <motion.div
                 key={active.id}
                 className="absolute inset-0"
@@ -184,7 +238,10 @@ export function HomeSelectedProjects({ items }: HomeSelectedProjectsProps) {
           <li key={item.id} className="border-t border-border/60 py-6 first:border-t-0 first:pt-2">
             <Link href={item.href} className="block">
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[0.9rem] shadow-card">
-                <PreviewMedia item={item} playVideo={prefersReducedMotion === false && previewMode === "mobile"} />
+                <PreviewMedia item={item} playVideo={false} />
+                {item.video && prefersReducedMotion === false && previewMode === "mobile" ? (
+                  <MobilePreviewVideo src={item.video} poster={item.poster ?? item.cover} />
+                ) : null}
               </div>
               <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h3 className="font-display text-2xl leading-tight tracking-tight">{item.title}</h3>

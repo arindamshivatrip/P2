@@ -34,7 +34,7 @@ type NoteComposerProps = {
 };
 
 const fieldClass =
-  "w-full border-0 border-b border-border bg-transparent px-0 py-2 font-body text-body-sm text-foreground placeholder:text-text-muted focus:border-accent focus:outline-none focus:ring-0";
+  "w-full border-0 border-b border-border bg-transparent px-0 py-2 font-body text-body-sm text-foreground placeholder:text-text-muted focus:border-focus";
 
 function ToolButton({
   pressed,
@@ -54,7 +54,7 @@ function ToolButton({
       aria-pressed={pressed}
       onClick={onClick}
       className={cn(
-        "inline-flex h-8 min-w-8 items-center justify-center rounded-full border px-2 font-body text-xs text-text-secondary transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60",
+        "inline-flex h-8 min-w-8 items-center justify-center rounded-full border px-2 font-body text-xs text-text-secondary transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus",
         pressed ? "border-foreground/70 text-foreground" : "border-border"
       )}
     >
@@ -207,7 +207,7 @@ export function NoteComposer({ kind, onClose, onPosted }: NoteComposerProps) {
                 maxLength={textLimit}
                 onChange={(event) => setText(event.target.value)}
                 placeholder="Say hi, or say what you really think of the work."
-                className="h-full w-full resize-none border-0 bg-transparent p-0 font-body text-body-sm leading-snug text-[#1f1f1f] placeholder:text-[#1f1f1f]/45 focus:outline-none focus:ring-0"
+                className="h-full w-full resize-none border-0 bg-transparent p-0 font-body text-body-sm leading-snug text-[#1f1f1f] placeholder:text-[#1f1f1f]/45"
               />
             </div>
             <div className="mx-auto mt-4 flex max-w-[16rem] items-center justify-between">
@@ -221,7 +221,7 @@ export function NoteComposer({ kind, onClose, onPosted }: NoteComposerProps) {
                     onClick={() => setColor(option)}
                     className={cn(
                       styles[option],
-                      "h-6 w-6 rounded-full border transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60",
+                      "h-6 w-6 rounded-full border transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus",
                       color === option ? "scale-110 border-foreground/70" : "border-black/10"
                     )}
                   />
@@ -246,7 +246,7 @@ export function NoteComposer({ kind, onClose, onPosted }: NoteComposerProps) {
                 maxLength={textLimit}
                 onChange={(event) => setText(event.target.value)}
                 placeholder="write a caption"
-                className="mt-2 w-full border-0 bg-transparent px-1 py-0 font-serif text-[1.1rem] italic text-[#1f1f1f] placeholder:text-[#1f1f1f]/40 focus:outline-none focus:ring-0"
+                className="mt-2 w-full border-0 bg-transparent px-1 py-0 font-serif text-[1.1rem] italic text-[#1f1f1f] placeholder:text-[#1f1f1f]/40"
               />
             </div>
             <div className="mx-auto mt-4 flex max-w-[16rem] flex-wrap items-center justify-between gap-y-2">

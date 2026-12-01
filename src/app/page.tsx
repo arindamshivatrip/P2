@@ -32,7 +32,7 @@ export default function HomePage() {
               <span className="text-label-lg uppercase text-text-muted">Latest writing</span>
               <Link
                 href={getWritingHref(latestWriting.slug)}
-                className="text-body underline decoration-accent underline-offset-4 hover:decoration-foreground"
+                className="text-body underline decoration-accent underline-offset-4 hover:decoration-foreground max-[360px]:text-caption"
               >
                 {latestWriting.title} <span aria-hidden="true">→</span>
               </Link>

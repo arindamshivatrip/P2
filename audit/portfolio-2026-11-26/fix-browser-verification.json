@@ -1,0 +1,30 @@
+{
+  "engine": "Chrome via Puppeteer",
+  "results": [
+    "HTTP 200 at 390px, JavaScript disabled",
+    "No-JS 390px title visible",
+    "No-JS 390px description visible",
+    "No-JS 390px selected visible",
+    "No-JS 390px contact visible",
+    "No-JS 390px preview visible",
+    "No-JS contact CTA navigates",
+    "HTTP 200 at 1280px, JavaScript disabled",
+    "No-JS 1280px title visible",
+    "No-JS 1280px description visible",
+    "No-JS 1280px selected visible",
+    "No-JS 1280px contact visible",
+    "No-JS 1280px preview visible",
+    "HTTP 200 at 390px, JavaScript enabled",
+    "Mobile sheet opens from keyboard as a modal with textarea focus and inert background",
+    "Mobile Tab cycles inside the sheet",
+    "Mobile Shift+Tab cycles inside the sheet",
+    "Background rejects programmatic focus while modal is open",
+    "Escape restores launcher focus and releases background",
+    "Mobile close button restores launcher focus",
+    "Mobile backdrop restores launcher focus",
+    "At 1023px the sheet is modal",
+    "At 1024px the desktop drawer leaves page links available",
+    "Resizing an open desktop drawer to mobile returns focus to the sheet",
+    "Closing after resize restores the visible launcher"
+  ]
+}

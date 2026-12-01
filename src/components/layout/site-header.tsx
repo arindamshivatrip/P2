@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ChatLauncher } from "@/components/arillm/chat-launcher";
 import { useArillm } from "@/components/arillm/chat-provider";
 import { Container } from "@/components/layout/container";
@@ -45,12 +45,35 @@ export function SiteHeader() {
   const pathname = usePathname();
   const prefersReducedMotion = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
   const { open: chatOpen } = useArillm();
   const menuDuration = prefersReducedMotion ? 0.01 : 0.3;
+
+  const dismissMenu = useCallback(() => {
+    setMenuOpen(false);
+    menuToggleRef.current?.focus({ preventScroll: true });
+  }, []);
 
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen || chatOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      event.preventDefault();
+      dismissMenu();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [chatOpen, dismissMenu, menuOpen]);
+
+  // The menu stays mounted briefly during its exit animation.
+  useLayoutEffect(() => {
+    if (mobileMenuRef.current) mobileMenuRef.current.inert = !menuOpen;
+  }, [menuOpen]);
 
   // The open menu sits over the page, so stop the page behind it scrolling.
   // Widening past md hides the menu, so close it then too or the lock sticks.
@@ -69,84 +92,101 @@ export function SiteHeader() {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border/70 bg-background/80 backdrop-blur">
-      {/* The open chat drawer takes 380px from the page column on desktop, so below xl
-          the header tightens: smaller wordmark, closer nav, and no Home (the wordmark links there). */}
-      <Container className="flex h-[4.4rem] items-center justify-between gap-6 md:h-[4.8rem] md:gap-4">
-        <Link
-          href="/"
-          className={cn(
-            "min-w-0 max-w-[60%] truncate font-display text-sm tracking-tight sm:text-base md:max-w-none lg:text-lg",
-            chatOpen && "lg:text-base xl:text-lg"
-          )}
-        >
-          {homeHeader.wordmark}
-        </Link>
-        <nav
-          aria-label="Primary"
-          className={cn("hidden shrink-0 gap-2.5 md:flex min-[850px]:gap-3.5 lg:gap-8", chatOpen && "lg:gap-3.5 xl:gap-8")}
-        >
-          {navItems.map((item) => {
-            const isHome = item.href === "/";
-            const isActive = isHome ? pathname === "/" : pathname.startsWith(item.href);
-
-            return (
-              <HeaderNavLink
-                key={item.href}
-                href={item.href}
-                label={item.label}
-                isActive={isActive}
-                className={isHome && chatOpen ? "lg:hidden xl:block" : undefined}
-              />
-            );
-          })}
-          <ChatLauncher variant="desktop" />
-        </nav>
-        <div className="flex items-center gap-2 md:hidden">
-          <ChatLauncher variant="mobile" />
-          <button
-            type="button"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border/65 text-foreground/90 transition-colors hover:bg-surface md:hidden"
-            onClick={() => setMenuOpen((previous) => !previous)}
+    <>
+      {/* A sibling stays viewport-fixed outside the blurred header. */}
+      {menuOpen ? (
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-hidden="true"
+          aria-label="Close mobile menu"
+          className="fixed inset-0 top-[4.4rem] z-20 bg-transparent md:hidden"
+          onPointerDown={(event) => event.preventDefault()}
+          onClick={dismissMenu}
+        />
+      ) : null}
+      <header
+        className="sticky top-0 z-30 border-b border-border/70 bg-background/80 backdrop-blur"
+        onBlur={(event) => {
+          if (menuOpen && !chatOpen && !event.currentTarget.contains(event.relatedTarget)) {
+            setMenuOpen(false);
+          }
+        }}
+      >
+        {/* The open chat drawer takes 380px from the page column on desktop, so below xl
+            the header tightens: smaller wordmark, closer nav, and no Home (the wordmark links there). */}
+        <Container className="flex h-[4.4rem] items-center justify-between gap-4 sm:max-md:gap-6 md:h-[4.8rem] md:max-[850px]:px-4">
+          <Link
+            href="/"
+            className={cn(
+              "min-w-0 max-w-[60%] truncate font-display text-sm tracking-tight sm:text-base md:max-w-none lg:text-lg",
+              chatOpen && "lg:text-base xl:text-lg"
+            )}
           >
-            <span className="sr-only">{menuOpen ? "Close menu" : "Open menu"}</span>
-            <span className="relative block h-4 w-4">
-              <span
-                className={cn(
-                  "absolute left-0 top-[3px] h-px w-4 bg-current transition-transform duration-200",
-                  menuOpen && "translate-y-[4px] rotate-45"
-                )}
-              />
-              <span
-                className={cn(
-                  "absolute left-0 top-[7px] h-px w-4 bg-current transition-opacity duration-200",
-                  menuOpen && "opacity-0"
-                )}
-              />
-              <span
-                className={cn(
-                  "absolute left-0 top-[11px] h-px w-4 bg-current transition-transform duration-200",
-                  menuOpen && "-translate-y-[4px] -rotate-45"
-                )}
-              />
-            </span>
-          </button>
+            {homeHeader.wordmark}
+          </Link>
+          <nav
+            aria-label="Primary"
+            className={cn("hidden shrink-0 gap-2.5 md:flex min-[850px]:gap-3.5 lg:gap-8", chatOpen && "lg:gap-3.5 xl:gap-8")}
+          >
+            {navItems.map((item) => {
+              const isHome = item.href === "/";
+              const isActive = isHome ? pathname === "/" : pathname.startsWith(item.href);
+
+              return (
+                <HeaderNavLink
+                  key={item.href}
+                  href={item.href}
+                  label={item.label}
+                  isActive={isActive}
+                  className={isHome && chatOpen ? "lg:hidden xl:block" : undefined}
+                />
+              );
+            })}
+            <ChatLauncher variant="desktop" />
+          </nav>
+          <div className="flex shrink-0 items-center gap-2 md:hidden">
+              <ChatLauncher variant="mobile" />
+              <button
+                ref={menuToggleRef}
+                type="button"
+                aria-label={menuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={menuOpen}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border/65 text-foreground/90 transition-colors hover:bg-surface md:hidden"
+                onClick={(event) => {
+                  event.currentTarget.focus({ preventScroll: true });
+                  setMenuOpen((previous) => !previous);
+                }}
+              >
+                <span className="sr-only">{menuOpen ? "Close menu" : "Open menu"}</span>
+                <span className="relative block h-4 w-4">
+                  <span
+                    className={cn(
+                      "absolute left-0 top-[3px] h-px w-4 bg-current transition-transform duration-200",
+                      menuOpen && "translate-y-[4px] rotate-45"
+                    )}
+                  />
+                  <span
+                    className={cn(
+                      "absolute left-0 top-[7px] h-px w-4 bg-current transition-opacity duration-200",
+                      menuOpen && "opacity-0"
+                    )}
+                  />
+                  <span
+                    className={cn(
+                      "absolute left-0 top-[11px] h-px w-4 bg-current transition-transform duration-200",
+                      menuOpen && "-translate-y-[4px] -rotate-45"
+                    )}
+                  />
+                </span>
+              </button>
           </div>
         </Container>
-        {menuOpen ? (
-          <button
-            type="button"
-            aria-label="Close mobile menu"
-            className="fixed inset-0 top-[4.4rem] z-20 bg-transparent md:hidden"
-            onClick={() => setMenuOpen(false)}
-          />
-        ) : null}
         <AnimatePresence initial={false}>
           {menuOpen ? (
             <motion.div
               key="mobile-menu"
+              ref={mobileMenuRef}
               className="relative z-30 overflow-hidden border-t border-border/60 bg-background md:hidden"
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
@@ -165,7 +205,7 @@ export function SiteHeader() {
                   {navItems.map((item) => {
                     const isHome = item.href === "/";
                     const isActive = isHome ? pathname === "/" : pathname.startsWith(item.href);
-  
+
                     return (
                       <Link
                         key={item.href}
@@ -187,5 +227,6 @@ export function SiteHeader() {
           ) : null}
         </AnimatePresence>
       </header>
-    );
-  }
+    </>
+  );
+}

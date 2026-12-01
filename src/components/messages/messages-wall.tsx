@@ -80,7 +80,7 @@ export function MessagesWall({ initialNotes }: { initialNotes: MessageNote[] }) 
               <button
                 type="button"
                 onClick={() => setComposer("sticky")}
-                className="flex aspect-square w-full rotate-1 flex-col items-center justify-center gap-2 border border-dashed border-text-muted/50 font-body text-sm text-text-muted transition-colors hover:border-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
+                className="flex aspect-square w-full rotate-1 flex-col items-center justify-center gap-2 border border-dashed border-text-muted/50 font-body text-sm text-text-muted transition-colors hover:border-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
               >
                 <span aria-hidden="true" className="text-2xl leading-none">+</span>
                 Add yours
@@ -100,7 +100,7 @@ export function MessagesWall({ initialNotes }: { initialNotes: MessageNote[] }) 
               <button
                 type="button"
                 onClick={() => setComposer("sticky")}
-                className="inline-flex items-center gap-2 rounded-full px-4 py-2 font-body text-sm transition-colors hover:bg-background/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="inline-flex items-center gap-2 rounded-full px-4 py-2 font-body text-sm transition-colors hover:bg-background/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
               >
                 <StickyIcon />
                 Sticky
@@ -109,7 +109,7 @@ export function MessagesWall({ initialNotes }: { initialNotes: MessageNote[] }) 
               <button
                 type="button"
                 onClick={() => setComposer("polaroid")}
-                className="inline-flex items-center gap-2 rounded-full px-4 py-2 font-body text-sm transition-colors hover:bg-background/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="inline-flex items-center gap-2 rounded-full px-4 py-2 font-body text-sm transition-colors hover:bg-background/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
               >
                 <PolaroidIcon />
                 Polaroid

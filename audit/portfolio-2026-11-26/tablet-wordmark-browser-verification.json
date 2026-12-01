@@ -1,0 +1,284 @@
+{
+  "engine": "Chrome via Puppeteer",
+  "route": "/",
+  "observations": [
+    {
+      "width": 320,
+      "wordmark": "Arindam Shiva Tripathi",
+      "paintedTextWidth": 127.84,
+      "availableWordmarkWidth": 127.84,
+      "nameFits": true,
+      "insideViewport": true,
+      "navFits": true,
+      "inlineNavigation": false,
+      "mobileMenu": true,
+      "controls": [
+        "Ask Ari",
+        "Open menu"
+      ],
+      "horizontalOverflow": false
+    },
+    {
+      "width": 390,
+      "wordmark": "Arindam Shiva Tripathi",
+      "paintedTextWidth": 127.84,
+      "availableWordmarkWidth": 127.84,
+      "nameFits": true,
+      "insideViewport": true,
+      "navFits": true,
+      "inlineNavigation": false,
+      "mobileMenu": true,
+      "controls": [
+        "Ask Ari",
+        "Open menu"
+      ],
+      "horizontalOverflow": false
+    },
+    {
+      "width": 767,
+      "wordmark": "Arindam Shiva Tripathi",
+      "paintedTextWidth": 146.11,
+      "availableWordmarkWidth": 146.11,
+      "nameFits": true,
+      "insideViewport": true,
+      "navFits": true,
+      "inlineNavigation": false,
+      "mobileMenu": true,
+      "controls": [
+        "Ask Ari",
+        "Open menu"
+      ],
+      "horizontalOverflow": false
+    },
+    {
+      "width": 768,
+      "wordmark": "Arindam Shiva Tripathi",
+      "paintedTextWidth": 146.11,
+      "availableWordmarkWidth": 146.11,
+      "nameFits": true,
+      "insideViewport": true,
+      "navFits": true,
+      "inlineNavigation": true,
+      "mobileMenu": false,
+      "controls": [
+        "Home",
+        "Work",
+        "Experiments",
+        "Writing",
+        "About",
+        "Messages",
+        "Contact",
+        "CV",
+        "Ask Ari"
+      ],
+      "horizontalOverflow": false
+    },
+    {
+      "width": 769,
+      "wordmark": "Arindam Shiva Tripathi",
+      "paintedTextWidth": 146.11,
+      "availableWordmarkWidth": 146.11,
+      "nameFits": true,
+      "insideViewport": true,
+      "navFits": true,
+      "inlineNavigation": true,
+      "mobileMenu": false,
+      "controls": [
+        "Home",
+        "Work",
+        "Experiments",
+        "Writing",
+        "About",
+        "Messages",
+        "Contact",
+        "CV",
+        "Ask Ari"
+      ],
+      "horizontalOverflow": false
+    },
+    {
+      "width": 780,
+      "wordmark": "Arindam Shiva Tripathi",
+      "paintedTextWidth": 146.11,
+      "availableWordmarkWidth": 146.11,
+      "nameFits": true,
+      "insideViewport": true,
+      "navFits": true,
+      "inlineNavigation": true,
+      "mobileMenu": false,
+      "controls": [
+        "Home",
+        "Work",
+        "Experiments",
+        "Writing",
+        "About",
+        "Messages",
+        "Contact",
+        "CV",
+        "Ask Ari"
+      ],
+      "horizontalOverflow": false
+    },
+    {
+      "width": 800,
+      "wordmark": "Arindam Shiva Tripathi",
+      "paintedTextWidth": 146.11,
+      "availableWordmarkWidth": 146.11,
+      "nameFits": true,
+      "insideViewport": true,
+      "navFits": true,
+      "inlineNavigation": true,
+      "mobileMenu": false,
+      "controls": [
+        "Home",
+        "Work",
+        "Experiments",
+        "Writing",
+        "About",
+        "Messages",
+        "Contact",
+        "CV",
+        "Ask Ari"
+      ],
+      "horizontalOverflow": false
+    },
+    {
+      "width": 820,
+      "wordmark": "Arindam Shiva Tripathi",
+      "paintedTextWidth": 146.11,
+      "availableWordmarkWidth": 146.11,
+      "nameFits": true,
+      "insideViewport": true,
+      "navFits": true,
+      "inlineNavigation": true,
+      "mobileMenu": false,
+      "controls": [
+        "Home",
+        "Work",
+        "Experiments",
+        "Writing",
+        "About",
+        "Messages",
+        "Contact",
+        "CV",
+        "Ask Ari"
+      ],
+      "horizontalOverflow": false
+    },
+    {
+      "width": 849,
+      "wordmark": "Arindam Shiva Tripathi",
+      "paintedTextWidth": 146.11,
+      "availableWordmarkWidth": 146.11,
+      "nameFits": true,
+      "insideViewport": true,
+      "navFits": true,
+      "inlineNavigation": true,
+      "mobileMenu": false,
+      "controls": [
+        "Home",
+        "Work",
+        "Experiments",
+        "Writing",
+        "About",
+        "Messages",
+        "Contact",
+        "CV",
+        "Ask Ari"
+      ],
+      "horizontalOverflow": false
+    },
+    {
+      "width": 850,
+      "wordmark": "Arindam Shiva Tripathi",
+      "paintedTextWidth": 146.11,
+      "availableWordmarkWidth": 146.11,
+      "nameFits": true,
+      "insideViewport": true,
+      "navFits": true,
+      "inlineNavigation": true,
+      "mobileMenu": false,
+      "controls": [
+        "Home",
+        "Work",
+        "Experiments",
+        "Writing",
+        "About",
+        "Messages",
+        "Contact",
+        "CV",
+        "Ask Ari"
+      ],
+      "horizontalOverflow": false
+    },
+    {
+      "width": 900,
+      "wordmark": "Arindam Shiva Tripathi",
+      "paintedTextWidth": 146.11,
+      "availableWordmarkWidth": 146.11,
+      "nameFits": true,
+      "insideViewport": true,
+      "navFits": true,
+      "inlineNavigation": true,
+      "mobileMenu": false,
+      "controls": [
+        "Home",
+        "Work",
+        "Experiments",
+        "Writing",
+        "About",
+        "Messages",
+        "Contact",
+        "CV",
+        "Ask Ari"
+      ],
+      "horizontalOverflow": false
+    },
+    {
+      "width": 1024,
+      "wordmark": "Arindam Shiva Tripathi",
+      "paintedTextWidth": 164.36,
+      "availableWordmarkWidth": 164.36,
+      "nameFits": true,
+      "insideViewport": true,
+      "navFits": true,
+      "inlineNavigation": true,
+      "mobileMenu": false,
+      "controls": [
+        "Home",
+        "Work",
+        "Experiments",
+        "Writing",
+        "About",
+        "Messages",
+        "Contact",
+        "CV",
+        "Ask Ari"
+      ],
+      "horizontalOverflow": false
+    },
+    {
+      "width": 1440,
+      "wordmark": "Arindam Shiva Tripathi",
+      "paintedTextWidth": 164.36,
+      "availableWordmarkWidth": 164.36,
+      "nameFits": true,
+      "insideViewport": true,
+      "navFits": true,
+      "inlineNavigation": true,
+      "mobileMenu": false,
+      "controls": [
+        "Home",
+        "Work",
+        "Experiments",
+        "Writing",
+        "About",
+        "Messages",
+        "Contact",
+        "CV",
+        "Ask Ari"
+      ],
+      "horizontalOverflow": false
+    }
+  ]
+}

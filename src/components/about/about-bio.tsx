@@ -24,7 +24,7 @@ type PersonalId = keyof typeof aboutPersonalReveals;
 /* ------------------------------ soft phrases ------------------------------ */
 
 const PHRASE_BASE =
-  "rounded-[0.3rem] px-[0.3em] py-[0.02em] align-baseline text-foreground underline underline-offset-[0.22em] [-webkit-box-decoration-break:clone] [box-decoration-break:clone] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/45 focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "rounded-[0.3rem] px-[0.3em] py-[0.02em] align-baseline text-foreground underline underline-offset-[0.22em] [-webkit-box-decoration-break:clone] [box-decoration-break:clone] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 const DOMAIN_CLOSED =
   "bg-foreground/5 decoration-dotted decoration-1 decoration-foreground/30 hover:bg-foreground/10 hover:decoration-accent/70";
 const DOMAIN_OPEN = "bg-foreground/10 decoration-solid decoration-[1.5px] decoration-accent";
@@ -215,7 +215,7 @@ function ChapterBlank({
         aria-controls={`bio-ch-${chapter.id}`}
         onClick={onToggle}
         className={cn(
-          "align-baseline text-[0.94em] text-foreground/90 underline decoration-dashed underline-offset-[0.2em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/45 focus-visible:ring-offset-1 focus-visible:ring-offset-background",
+          "align-baseline text-[0.94em] text-foreground/90 underline decoration-dashed underline-offset-[0.2em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1 focus-visible:ring-offset-background",
           open ? "decoration-[1.5px] decoration-accent" : "decoration-accent/40 hover:decoration-accent/80"
         )}
       >
@@ -325,7 +325,7 @@ function BehaviorBoard({ reduced }: { reduced: boolean }) {
         aria-expanded={open}
         aria-controls="bio-board-detail"
         onClick={handleClick}
-        className="mx-[0.1em] inline-flex min-w-[12.5em] items-center justify-center rounded-[0.28rem] bg-foreground px-[0.55em] py-[0.14em] align-[0.08em] font-body text-[max(11px,0.62em)] uppercase tracking-[0.1em] text-background transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/45 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        className="mx-[0.1em] inline-flex min-w-[12.5em] items-center justify-center rounded-[0.28rem] bg-foreground px-[0.55em] py-[0.14em] align-[0.08em] font-body text-[max(11px,0.62em)] uppercase tracking-[0.1em] text-background transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         <span className="sr-only">{state.phrase}</span>
         <span aria-hidden="true" className="overflow-hidden [perspective:400px]">
@@ -398,7 +398,7 @@ function TerminalObject({ reduced }: { reduced: boolean }) {
       type="button"
       aria-label="build command"
       onClick={run}
-      className="mx-[0.12em] inline-block rounded-[0.25rem] bg-foreground px-[0.5em] py-[0.05em] align-[0.06em] font-mono text-[max(11px,0.6em)] leading-snug text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/45 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      className="mx-[0.12em] inline-block rounded-[0.25rem] bg-foreground px-[0.5em] py-[0.05em] align-[0.06em] font-mono text-[max(11px,0.6em)] leading-snug text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
       <span aria-hidden="true" className="text-accent">
         ${" "}
@@ -436,7 +436,7 @@ function CrossroadsWord({ reduced }: { reduced: boolean }) {
         aria-label="where — paths meeting"
         onClick={handleClick}
         className={cn(
-          "border-b border-dashed align-baseline text-foreground transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/45 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "border-b border-dashed align-baseline text-foreground transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           open ? "border-accent" : "border-accent/50 hover:border-accent"
         )}
       >
@@ -840,7 +840,7 @@ export function AboutBio() {
               return !value;
             })
           }
-          className="underline decoration-dotted underline-offset-2 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/45"
+          className="underline decoration-dotted underline-offset-2 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
         >
           sound: {soundOn ? "on" : "off"}
         </button>

@@ -32,6 +32,7 @@ export function TextReveal({ lines, className, delay = 0 }: TextRevealProps) {
         // pb/-mb keeps descenders inside the overflow mask at tight leading
         <span key={index} className="-mb-[0.14em] block overflow-hidden pb-[0.14em]">
           <motion.span
+            data-motion-reveal=""
             className="block will-change-transform motion-reduce:!transform-none"
             initial={{ y: "110%" }}
             animate={{ y: "0%" }}

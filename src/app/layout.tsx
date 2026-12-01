@@ -52,6 +52,9 @@ export default function RootLayout({
       className={`${neueRegrade.variable} ${instrumentSerif.variable} ${excon.variable}`}
     >
       <body className="min-h-screen bg-background text-foreground">
+        <noscript>
+          <style>{`[data-motion-reveal] { opacity: 1 !important; transform: none !important; }`}</style>
+        </noscript>
         <SiteChrome projectLinks={getProjectLinks()}>{children}</SiteChrome>
         <Analytics />
       </body>

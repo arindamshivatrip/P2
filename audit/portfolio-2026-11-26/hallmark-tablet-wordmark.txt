@@ -1,0 +1,17 @@
+Hallmark tablet wordmark rerun
+Date: 2026-11-26
+Official source: Nutlope/hallmark, temporary v2 clone
+
+Command, run from C:\Users\Ari\AppData\Local\Temp\hallmark-portfolio-render with HALLMARK_PUPPETEER=C:\Users\Ari\AppData\Local\Temp\hallmark-audit-readonly\.runtime and CHROME_PATH=C:\Program Files\Google\Chrome\Application\chrome.exe:
+
+node C:\Users\Ari\AppData\Local\Temp\hallmark-audit-readonly\skills\hallmark\scripts\sloplint.mjs C:\Users\Ari\code\P2\src --scope app --url http://127.0.0.1:3153/ --json
+
+Results across 82 source files: 196 FAIL, 4 REFLEX, 8 WARN. Render ran and saved five screenshots outside the workspace. Targeted gates: 26a focus ring contrast 0, 49a button/nav wrapping 0, 49b footer/auxiliary-link wrapping 0, and 62 JavaScript-dependent hidden content 0.
+
+Overflow: gate 34 reported one static finding at `src/app/globals.css:1`, missing `overflow-x: clip` on both `html` and `body`. The rendered run reported no viewport horizontal-scroll or clipped-element overflow finding.
+
+Coverage boundary: Hallmark's renderer evaluates widths 320, 375, 414, 768, 1024, 1280, 1440, and 1920. It captures five screenshots at 375 full page, 1440 full page, and the 1280x800, 1440x900, and 1920x1080 folds. Its overflow gate checks page scroll width and elements spilling past the viewport. It does not inspect the wordmark's actual ellipsis/truncation state and does not save a 768px screenshot.
+
+The focused Chromium check owned by the primary agent passed 13 widths, including 768, 769, 849, and 850. At 768px, all eight links and Ask Ari fit beside the full 146.11px wordmark. A separate focused screenshot was saved by the primary agent.
+
+Remaining gate baseline is outside this tablet change, primarily gate 48 color literals (151 FAIL) and gate 67 uppercase/tracked labels (16 FAIL). The overall exit code is 1 due to those existing findings.

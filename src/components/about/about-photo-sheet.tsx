@@ -56,7 +56,7 @@ function Polaroid({ item, rotation }: { item: AboutGalleryItem; rotation: number
             onFocus={finePointer ? () => setFocused(true) : undefined}
             onBlur={finePointer ? () => setFocused(false) : undefined}
             onClick={finePointer ? undefined : () => setTapped((value) => !value)}
-            className="relative block aspect-square w-full rounded-[0.3rem] [perspective:900px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/45 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+            className="relative block aspect-square w-full rounded-[0.3rem] [perspective:900px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
           >
             <div
               className={cn(

@@ -119,6 +119,8 @@ export function ChatPanel() {
   const {
     open,
     setOpen,
+    backgroundRef,
+    returnFocusTo,
     messages,
     sendMessage,
     status,
@@ -134,37 +136,97 @@ export function ChatPanel() {
   const isDesktop = useIsDesktop();
   const reducedMotion = useReducedMotion();
   const [input, setInput] = useState("");
+  const panelRef = useRef<HTMLElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const stickToBottom = useRef(true);
-  const returnFocusTo = useRef<HTMLElement | null>(null);
+  const wasOpen = useRef(false);
   const busy = status === "submitted" || status === "streaming";
 
-  // Focus the input on open; hand focus back to whatever opened us on close.
-  useEffect(() => {
-    if (open) {
-      returnFocusTo.current = document.activeElement as HTMLElement | null;
-      stickToBottom.current = true;
-      const id = window.setTimeout(() => inputRef.current?.focus(), 50);
-      return () => window.clearTimeout(id);
-    }
-    returnFocusTo.current?.focus?.();
-  }, [open]);
+  const focusPanel = useCallback(() => {
+    const input = inputRef.current;
+    const target = input && !input.disabled ? input : panelRef.current;
+    target?.focus({ preventScroll: true });
+  }, []);
 
-  useEffect(() => {
+  // The mobile sheet covers the page, so isolate the background until it closes.
+  useLayoutEffect(() => {
+    const background = backgroundRef.current;
+    if (!open || isDesktop || !background) return;
+    background.inert = true;
+    const unlock = lockBodyScroll();
+    return () => {
+      background.inert = false;
+      unlock();
+    };
+  }, [backgroundRef, isDesktop, open]);
+
+  useLayoutEffect(() => {
+    if (panelRef.current) panelRef.current.inert = !open;
+    if (open) {
+      wasOpen.current = true;
+      stickToBottom.current = true;
+      focusPanel();
+    } else if (wasOpen.current) {
+      wasOpen.current = false;
+      const opener = returnFocusTo.current;
+      opener?.focus({ preventScroll: true });
+      if (!opener || document.activeElement !== opener) {
+        // A shortcut can open from the page body, and resize can hide the original launcher.
+        const launchers = backgroundRef.current?.querySelectorAll<HTMLButtonElement>(
+          'button[aria-controls="arillm-panel"]'
+        );
+        Array.from(launchers ?? [])
+          .find((launcher) => launcher.getClientRects().length > 0)
+          ?.focus({ preventScroll: true });
+      }
+    }
+  }, [backgroundRef, focusPanel, open, returnFocusTo]);
+
+  useLayoutEffect(() => {
     if (!open) return;
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, setOpen]);
+      if (event.key === "Escape") {
+        if (!isDesktop) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        setOpen(false);
+        return;
+      }
 
-  // The mobile sheet covers the page, so stop the page behind it scrolling.
-  useEffect(() => {
-    if (!open || isDesktop) return;
-    return lockBodyScroll();
-  }, [open, isDesktop]);
+      const panel = panelRef.current;
+      if (isDesktop || event.key !== "Tab" || !panel) return;
+      const controls = Array.from(
+        panel.querySelectorAll<HTMLElement>("button, textarea, a[href], [tabindex]")
+      ).filter(
+        (control) => control.tabIndex >= 0 && !control.matches(":disabled") && control.getClientRects().length > 0
+      );
+      const first = controls[0];
+      const last = controls.at(-1);
+      const current = document.activeElement;
+      const outside = current === panel || !panel.contains(current);
+      if (outside || current === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last ?? panel : first ?? panel).focus({ preventScroll: true });
+      }
+    };
+    const containFocus = () => {
+      if (!isDesktop && !panelRef.current?.contains(document.activeElement)) focusPanel();
+    };
+    window.addEventListener("keydown", onKeyDown, !isDesktop);
+    document.addEventListener("focusin", containFocus);
+    containFocus();
+    return () => {
+      window.removeEventListener("keydown", onKeyDown, !isDesktop);
+      document.removeEventListener("focusin", containFocus);
+    };
+  }, [focusPanel, isDesktop, open, setOpen]);
+
+  // Sending or resetting can replace the currently focused control.
+  useLayoutEffect(() => {
+    if (open && !isDesktop && !panelRef.current?.contains(document.activeElement)) focusPanel();
+  }, [busy, focusPanel, isDesktop, messages, open]);
 
   // Follow the stream unless the visitor has scrolled up to reread.
   useLayoutEffect(() => {
@@ -234,6 +296,8 @@ export function ChatPanel() {
               key="arillm-backdrop"
               type="button"
               aria-label="Close Ask Ari chat"
+              aria-hidden="true"
+              tabIndex={-1}
               className="fixed inset-0 z-40 bg-foreground/25 lg:hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -243,8 +307,12 @@ export function ChatPanel() {
           ) : null}
           <motion.aside
             key="arillm-panel"
+            ref={panelRef}
             id="arillm-panel"
             aria-label="Ask Ari chat"
+            role={isDesktop ? undefined : "dialog"}
+            aria-modal={isDesktop ? undefined : true}
+            tabIndex={-1}
             {...panelMotion}
             transition={{ duration: reducedMotion ? 0.12 : 0.3, ease: [0.22, 0.61, 0.36, 1] }}
             className={cn(
@@ -377,7 +445,7 @@ export function ChatPanel() {
               onSubmit={submit}
               className="border-t border-border/70 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3"
             >
-              <div className="flex items-end gap-2 rounded-card border border-border bg-background px-3 py-2 focus-within:border-accent/70">
+              <div className="flex items-end gap-2 rounded-card border border-border bg-background px-3 py-2 focus-within:border-focus has-[textarea:focus-visible]:ring-1 has-[textarea:focus-visible]:ring-focus">
                 <textarea
                   ref={inputRef}
                   rows={1}

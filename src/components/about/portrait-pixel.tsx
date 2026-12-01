@@ -175,7 +175,7 @@ export function PortraitPixel({ src, alt }: PortraitPixelProps) {
       onBlur={handleBlur}
       onClick={handleClick}
       style={{ ["--x" as string]: "50%", ["--y" as string]: "42%" }}
-      className={`group ${FRAME_CLASS} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background`}
+      className={`group ${FRAME_CLASS} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background`}
     >
       <Image
         src={src}

@@ -35,7 +35,7 @@ export function ProjectCard({
     <article
       className={cn(
         "group rounded-card p-4 transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-card-hover",
-        interactive && "cursor-pointer focus-within:ring-2 focus-within:ring-accent/40",
+        interactive && "cursor-pointer focus-within:ring-2 focus-within:ring-focus",
         toneStyles[tone],
         className
       )}

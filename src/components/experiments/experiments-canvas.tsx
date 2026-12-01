@@ -67,7 +67,7 @@ function FoldedNote({
       onClick={() => setOpen((value) => !value)}
       className={cn(
         "rounded-[0.5rem] border border-border/60 bg-[#f6efdd] p-3 text-left shadow-card transition-[width] duration-300",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus",
         open ? "w-60" : "w-40",
         className
       )}
@@ -383,7 +383,7 @@ function LabCanvas({ items }: { items: LabItem[] }) {
         role="region"
         aria-label="Experiments lab bench. A draggable canvas — use arrow keys to pan. All experiments are also listed below the canvas."
         onKeyDown={handleKeyDown}
-        className="relative mt-3 h-[min(72svh,44rem)] min-h-[30rem] overflow-hidden rounded-[1rem] border border-border/60 bg-surface/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
+        className="relative mt-3 h-[min(72svh,44rem)] min-h-[30rem] overflow-hidden rounded-[1rem] border border-border/60 bg-surface/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
       >
         <motion.div
           ref={surfaceRef}
@@ -512,7 +512,7 @@ function LabCanvas({ items }: { items: LabItem[] }) {
               type="button"
               onClick={pressStamp}
               whileTap={{ scale: 0.85, y: 4 }}
-              className="relative block h-14 w-14 rounded-[0.5rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
+              className="relative block h-14 w-14 rounded-[0.5rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
               aria-label="Press the stamp — it leaves a mark right where it sits"
             >
               <span className="absolute left-1/2 top-0 h-5 w-3.5 -translate-x-1/2 rounded-t-full bg-foreground/85" />
@@ -588,7 +588,7 @@ function LabShelf({ items }: { items: LabItem[] }) {
         <button
           type="button"
           onClick={() => setStampCount((count) => Math.min(count + 1, 8))}
-          className="rounded-[0.5rem] border border-border/70 bg-surface px-3 py-2 font-body text-label-lg uppercase text-foreground shadow-card transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 motion-safe:active:scale-95"
+          className="rounded-[0.5rem] border border-border/70 bg-surface px-3 py-2 font-body text-label-lg uppercase text-foreground shadow-card transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus motion-safe:active:scale-95"
         >
           press the stamp
         </button>

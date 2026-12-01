@@ -1,0 +1,3040 @@
+{
+  "home-1440": {
+    "url": "http://127.0.0.1:3148/",
+    "title": "I'm Arindam.I design and buildsystems for people.",
+    "viewport": 1430,
+    "pageWidth": 1430,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        196
+      ],
+      [
+        "Home",
+        679
+      ],
+      [
+        "Work",
+        752
+      ],
+      [
+        "Experiments",
+        878
+      ],
+      [
+        "Writing",
+        967
+      ],
+      [
+        "About",
+        1046
+      ],
+      [
+        "Messages",
+        1152
+      ],
+      [
+        "Contact",
+        1242
+      ],
+      [
+        "CV",
+        1295
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/experiments",
+      "/writing",
+      "/about",
+      "/messages",
+      "/contact",
+      "/cv",
+      "/work/agent-to-3dui",
+      "/work/reframed-passthrough-ar",
+      "/work/aura-desk-android-xr",
+      "/work/light-helmets-scan-to-fitment",
+      "/writing/android-dev-summit-2026",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "124px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/"
+      ]
+    ]
+  },
+  "work-1440": {
+    "url": "http://127.0.0.1:3148/work",
+    "title": "Work",
+    "viewport": 1430,
+    "pageWidth": 1430,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        196
+      ],
+      [
+        "Home",
+        679
+      ],
+      [
+        "Work",
+        752
+      ],
+      [
+        "Experiments",
+        878
+      ],
+      [
+        "Writing",
+        967
+      ],
+      [
+        "About",
+        1046
+      ],
+      [
+        "Messages",
+        1152
+      ],
+      [
+        "Contact",
+        1242
+      ],
+      [
+        "CV",
+        1295
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/experiments",
+      "/writing",
+      "/about",
+      "/messages",
+      "/contact",
+      "/cv",
+      "/work/agent-to-3dui",
+      "/work/reframed-passthrough-ar",
+      "/work/aura-desk-android-xr",
+      "/work/light-helmets-scan-to-fitment",
+      "/work/loreal-ml-planning-suite",
+      "/work/smartphone-use-mental-wellbeing",
+      "/work/shoot-it-ar-laser-tag-system",
+      "/work/music-lyrics-transcription-system",
+      "/work/trailtogether-group-hiking-app",
+      "/work/revamping-shopeepay",
+      "/work/vr-heatstroke-education-simulator",
+      "/work/niantic-spatial-ar",
+      "/work/loreal-analytics-storefront",
+      "/work/sp-digital-utility-platform",
+      "/work/media-framing-sentiment-pipeline",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "104px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/work"
+      ]
+    ]
+  },
+  "agent-1440": {
+    "url": "http://127.0.0.1:3148/work/agent-to-3dui",
+    "title": "Agent-to-3DUI",
+    "viewport": 1430,
+    "pageWidth": 1430,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        196
+      ],
+      [
+        "Home",
+        679
+      ],
+      [
+        "Work",
+        752
+      ],
+      [
+        "Experiments",
+        878
+      ],
+      [
+        "Writing",
+        967
+      ],
+      [
+        "About",
+        1046
+      ],
+      [
+        "Messages",
+        1152
+      ],
+      [
+        "Contact",
+        1242
+      ],
+      [
+        "CV",
+        1295
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/experiments",
+      "/writing",
+      "/about",
+      "/messages",
+      "/contact",
+      "/cv",
+      "#overview",
+      "#problem-and-motivation",
+      "#the-two-hour-hackathon",
+      "#design-decisions",
+      "#how-it-works",
+      "#reflection",
+      "/writing/android-dev-summit-2026",
+      "/work/reframed-passthrough-ar",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "63.36px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/work/agent-to-3dui"
+      ]
+    ]
+  },
+  "reframed-1440": {
+    "url": "http://127.0.0.1:3148/work/reframed-passthrough-ar",
+    "title": "Reframed",
+    "viewport": 1430,
+    "pageWidth": 1430,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        196
+      ],
+      [
+        "Home",
+        679
+      ],
+      [
+        "Work",
+        752
+      ],
+      [
+        "Experiments",
+        878
+      ],
+      [
+        "Writing",
+        967
+      ],
+      [
+        "About",
+        1046
+      ],
+      [
+        "Messages",
+        1152
+      ],
+      [
+        "Contact",
+        1242
+      ],
+      [
+        "CV",
+        1295
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/experiments",
+      "/writing",
+      "/about",
+      "/messages",
+      "/contact",
+      "/cv",
+      "/work/aura-desk-android-xr",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "63.36px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/work/reframed-passthrough-ar"
+      ]
+    ]
+  },
+  "aura-1440": {
+    "url": "http://127.0.0.1:3148/work/aura-desk-android-xr",
+    "title": "Aura Desk",
+    "viewport": 1430,
+    "pageWidth": 1430,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        196
+      ],
+      [
+        "Home",
+        679
+      ],
+      [
+        "Work",
+        752
+      ],
+      [
+        "Experiments",
+        878
+      ],
+      [
+        "Writing",
+        967
+      ],
+      [
+        "About",
+        1046
+      ],
+      [
+        "Messages",
+        1152
+      ],
+      [
+        "Contact",
+        1242
+      ],
+      [
+        "CV",
+        1295
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/experiments",
+      "/writing",
+      "/about",
+      "/messages",
+      "/contact",
+      "/cv",
+      "/work/agent-to-3dui",
+      "/work/light-helmets-scan-to-fitment",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "63.36px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/work/aura-desk-android-xr"
+      ]
+    ]
+  },
+  "helmet-1440": {
+    "url": "http://127.0.0.1:3148/work/light-helmets-scan-to-fitment",
+    "title": "Helmet Scan-to-Fitment Pipeline",
+    "viewport": 1430,
+    "pageWidth": 1430,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        196
+      ],
+      [
+        "Home",
+        679
+      ],
+      [
+        "Work",
+        752
+      ],
+      [
+        "Experiments",
+        878
+      ],
+      [
+        "Writing",
+        967
+      ],
+      [
+        "About",
+        1046
+      ],
+      [
+        "Messages",
+        1152
+      ],
+      [
+        "Contact",
+        1242
+      ],
+      [
+        "CV",
+        1295
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/experiments",
+      "/writing",
+      "/about",
+      "/messages",
+      "/contact",
+      "/cv",
+      "/work/loreal-ml-planning-suite",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "63.36px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/work/light-helmets-scan-to-fitment"
+      ]
+    ]
+  },
+  "writing-1440": {
+    "url": "http://127.0.0.1:3148/writing",
+    "title": "Writing",
+    "viewport": 1440,
+    "pageWidth": 1440,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        196
+      ],
+      [
+        "Home",
+        689
+      ],
+      [
+        "Work",
+        762
+      ],
+      [
+        "Experiments",
+        888
+      ],
+      [
+        "Writing",
+        977
+      ],
+      [
+        "About",
+        1056
+      ],
+      [
+        "Messages",
+        1162
+      ],
+      [
+        "Contact",
+        1252
+      ],
+      [
+        "CV",
+        1305
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/experiments",
+      "/writing",
+      "/about",
+      "/messages",
+      "/contact",
+      "/cv",
+      "/writing/android-dev-summit-2026",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "104px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/writing"
+      ]
+    ]
+  },
+  "article-1440": {
+    "url": "http://127.0.0.1:3148/writing/android-dev-summit-2026",
+    "title": "Two Days at Android Dev Summit 2026",
+    "viewport": 1430,
+    "pageWidth": 1430,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        196
+      ],
+      [
+        "Home",
+        679
+      ],
+      [
+        "Work",
+        752
+      ],
+      [
+        "Experiments",
+        878
+      ],
+      [
+        "Writing",
+        967
+      ],
+      [
+        "About",
+        1046
+      ],
+      [
+        "Messages",
+        1152
+      ],
+      [
+        "Contact",
+        1242
+      ],
+      [
+        "CV",
+        1295
+      ],
+      [
+        "← Writing",
+        389
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/experiments",
+      "/writing",
+      "/about",
+      "/messages",
+      "/contact",
+      "/cv",
+      "/work/reframed-passthrough-ar",
+      "https://www.apple.com/newsroom/2026/09/apple-unveils-iphone-duo/",
+      "https://developer.android.com/blog/posts/build-it-your-way-a-next-era-of-android-development",
+      "/work/agent-to-3dui",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "63.36px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/writing/android-dev-summit-2026"
+      ]
+    ]
+  },
+  "experiments-1440": {
+    "url": "http://127.0.0.1:3148/experiments",
+    "title": "Experimentsongoing",
+    "viewport": 1430,
+    "pageWidth": 1430,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        196
+      ],
+      [
+        "Home",
+        679
+      ],
+      [
+        "Work",
+        752
+      ],
+      [
+        "Experiments",
+        878
+      ],
+      [
+        "Writing",
+        967
+      ],
+      [
+        "About",
+        1046
+      ],
+      [
+        "Messages",
+        1152
+      ],
+      [
+        "Contact",
+        1242
+      ],
+      [
+        "CV",
+        1295
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/experiments",
+      "/writing",
+      "/about",
+      "/messages",
+      "/contact",
+      "/cv",
+      "/experiments/snapt",
+      "/experiments/ai-assisted-portfolio-platform",
+      "/experiments/trailtales-local-discovery-app",
+      "/experiments/pico-game-jam-vr-flight-game",
+      "/experiments/intronus-interaction-design-project",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "104px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/experiments"
+      ]
+    ]
+  },
+  "about-1440": {
+    "url": "http://127.0.0.1:3148/about",
+    "title": "Making it work is one thing.Making it matter is harder.",
+    "viewport": 1430,
+    "pageWidth": 1430,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        196
+      ],
+      [
+        "Home",
+        679
+      ],
+      [
+        "Work",
+        752
+      ],
+      [
+        "Experiments",
+        878
+      ],
+      [
+        "Writing",
+        967
+      ],
+      [
+        "About",
+        1046
+      ],
+      [
+        "Messages",
+        1152
+      ],
+      [
+        "Contact",
+        1242
+      ],
+      [
+        "CV",
+        1295
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/experiments",
+      "/writing",
+      "/about",
+      "/messages",
+      "/contact",
+      "/cv",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "63.36px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/about"
+      ]
+    ]
+  },
+  "contact-1440": {
+    "url": "http://127.0.0.1:3148/contact",
+    "title": "Open to thoughtful collaboration.",
+    "viewport": 1430,
+    "pageWidth": 1430,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        196
+      ],
+      [
+        "Home",
+        679
+      ],
+      [
+        "Work",
+        752
+      ],
+      [
+        "Experiments",
+        878
+      ],
+      [
+        "Writing",
+        967
+      ],
+      [
+        "About",
+        1046
+      ],
+      [
+        "Messages",
+        1152
+      ],
+      [
+        "Contact",
+        1242
+      ],
+      [
+        "CV",
+        1295
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/experiments",
+      "/writing",
+      "/about",
+      "/messages",
+      "/contact",
+      "/cv",
+      "mailto:aritrip@umd.edu",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "63.36px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/contact"
+      ]
+    ]
+  },
+  "cv-1440": {
+    "url": "http://127.0.0.1:3148/cv",
+    "title": "CV",
+    "viewport": 1430,
+    "pageWidth": 1430,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        196
+      ],
+      [
+        "Home",
+        679
+      ],
+      [
+        "Work",
+        752
+      ],
+      [
+        "Experiments",
+        878
+      ],
+      [
+        "Writing",
+        967
+      ],
+      [
+        "About",
+        1046
+      ],
+      [
+        "Messages",
+        1152
+      ],
+      [
+        "Contact",
+        1242
+      ],
+      [
+        "CV",
+        1295
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/experiments",
+      "/writing",
+      "/about",
+      "/messages",
+      "/contact",
+      "/cv",
+      "/files/arindam-tripathi-main-cv.pdf",
+      "/files/arindam-tripathi-applied-ai-cv.pdf",
+      "/files/arindam-tripathi-ux-research-cv.pdf",
+      "/files/arindam-tripathi-software-product-engineering-cv.pdf",
+      "/files/arindam-tripathi-product-management-cv.pdf",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "63.36px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/cv"
+      ]
+    ]
+  },
+  "messages-1440": {
+    "url": "http://127.0.0.1:3148/messages",
+    "title": "Leave a note, or draw one.",
+    "viewport": 1430,
+    "pageWidth": 1430,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        196
+      ],
+      [
+        "Home",
+        679
+      ],
+      [
+        "Work",
+        752
+      ],
+      [
+        "Experiments",
+        878
+      ],
+      [
+        "Writing",
+        967
+      ],
+      [
+        "About",
+        1046
+      ],
+      [
+        "Messages",
+        1152
+      ],
+      [
+        "Contact",
+        1242
+      ],
+      [
+        "CV",
+        1295
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/experiments",
+      "/writing",
+      "/about",
+      "/messages",
+      "/contact",
+      "/cv",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "63.36px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/messages"
+      ]
+    ]
+  },
+  "home-768": {
+    "url": "http://127.0.0.1:3148/",
+    "title": "I'm Arindam.I design and buildsystems for people.",
+    "viewport": 758,
+    "pageWidth": 758,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        153
+      ],
+      [
+        "Home",
+        212
+      ],
+      [
+        "Work",
+        260
+      ],
+      [
+        "Experiments",
+        358
+      ],
+      [
+        "Writing",
+        422
+      ],
+      [
+        "About",
+        476
+      ],
+      [
+        "Messages",
+        555
+      ],
+      [
+        "Contact",
+        620
+      ],
+      [
+        "CV",
+        649
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/experiments",
+      "/writing",
+      "/about",
+      "/messages",
+      "/contact",
+      "/cv",
+      "/work/agent-to-3dui",
+      "/work/reframed-passthrough-ar",
+      "/work/aura-desk-android-xr",
+      "/work/light-helmets-scan-to-fitment",
+      "/writing/android-dev-summit-2026",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "67.584px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/"
+      ]
+    ]
+  },
+  "work-768": {
+    "url": "http://127.0.0.1:3148/work",
+    "title": "Work",
+    "viewport": 758,
+    "pageWidth": 758,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        153
+      ],
+      [
+        "Home",
+        212
+      ],
+      [
+        "Work",
+        260
+      ],
+      [
+        "Experiments",
+        358
+      ],
+      [
+        "Writing",
+        422
+      ],
+      [
+        "About",
+        476
+      ],
+      [
+        "Messages",
+        555
+      ],
+      [
+        "Contact",
+        620
+      ],
+      [
+        "CV",
+        649
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/experiments",
+      "/writing",
+      "/about",
+      "/messages",
+      "/contact",
+      "/cv",
+      "/work/agent-to-3dui",
+      "/work/reframed-passthrough-ar",
+      "/work/aura-desk-android-xr",
+      "/work/light-helmets-scan-to-fitment",
+      "/work/loreal-ml-planning-suite",
+      "/work/smartphone-use-mental-wellbeing",
+      "/work/shoot-it-ar-laser-tag-system",
+      "/work/music-lyrics-transcription-system",
+      "/work/trailtogether-group-hiking-app",
+      "/work/revamping-shopeepay",
+      "/work/vr-heatstroke-education-simulator",
+      "/work/niantic-spatial-ar",
+      "/work/loreal-analytics-storefront",
+      "/work/sp-digital-utility-platform",
+      "/work/media-framing-sentiment-pipeline",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "57.6px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/work"
+      ]
+    ]
+  },
+  "agent-768": {
+    "url": "http://127.0.0.1:3148/work/agent-to-3dui",
+    "title": "Agent-to-3DUI",
+    "viewport": 758,
+    "pageWidth": 758,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        153
+      ],
+      [
+        "Home",
+        212
+      ],
+      [
+        "Work",
+        260
+      ],
+      [
+        "Experiments",
+        358
+      ],
+      [
+        "Writing",
+        422
+      ],
+      [
+        "About",
+        476
+      ],
+      [
+        "Messages",
+        555
+      ],
+      [
+        "Contact",
+        620
+      ],
+      [
+        "CV",
+        649
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/experiments",
+      "/writing",
+      "/about",
+      "/messages",
+      "/contact",
+      "/cv",
+      "/writing/android-dev-summit-2026",
+      "#overview",
+      "#problem-and-motivation",
+      "#the-two-hour-hackathon",
+      "#design-decisions",
+      "#how-it-works",
+      "#reflection",
+      "/work/reframed-passthrough-ar",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "38.4px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/work/agent-to-3dui"
+      ]
+    ]
+  },
+  "reframed-768": {
+    "url": "http://127.0.0.1:3148/work/reframed-passthrough-ar",
+    "title": "Reframed",
+    "viewport": 758,
+    "pageWidth": 758,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        153
+      ],
+      [
+        "Home",
+        212
+      ],
+      [
+        "Work",
+        260
+      ],
+      [
+        "Experiments",
+        358
+      ],
+      [
+        "Writing",
+        422
+      ],
+      [
+        "About",
+        476
+      ],
+      [
+        "Messages",
+        555
+      ],
+      [
+        "Contact",
+        620
+      ],
+      [
+        "CV",
+        649
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/experiments",
+      "/writing",
+      "/about",
+      "/messages",
+      "/contact",
+      "/cv",
+      "/work/aura-desk-android-xr",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "38.4px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/work/reframed-passthrough-ar"
+      ]
+    ]
+  },
+  "aura-768": {
+    "url": "http://127.0.0.1:3148/work/aura-desk-android-xr",
+    "title": "Aura Desk",
+    "viewport": 758,
+    "pageWidth": 758,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        153
+      ],
+      [
+        "Home",
+        212
+      ],
+      [
+        "Work",
+        260
+      ],
+      [
+        "Experiments",
+        358
+      ],
+      [
+        "Writing",
+        422
+      ],
+      [
+        "About",
+        476
+      ],
+      [
+        "Messages",
+        555
+      ],
+      [
+        "Contact",
+        620
+      ],
+      [
+        "CV",
+        649
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/experiments",
+      "/writing",
+      "/about",
+      "/messages",
+      "/contact",
+      "/cv",
+      "/work/agent-to-3dui",
+      "/work/light-helmets-scan-to-fitment",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "38.4px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/work/aura-desk-android-xr"
+      ]
+    ]
+  },
+  "helmet-768": {
+    "url": "http://127.0.0.1:3148/work/light-helmets-scan-to-fitment",
+    "title": "Helmet Scan-to-Fitment Pipeline",
+    "viewport": 758,
+    "pageWidth": 758,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        153
+      ],
+      [
+        "Home",
+        212
+      ],
+      [
+        "Work",
+        260
+      ],
+      [
+        "Experiments",
+        358
+      ],
+      [
+        "Writing",
+        422
+      ],
+      [
+        "About",
+        476
+      ],
+      [
+        "Messages",
+        555
+      ],
+      [
+        "Contact",
+        620
+      ],
+      [
+        "CV",
+        649
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/experiments",
+      "/writing",
+      "/about",
+      "/messages",
+      "/contact",
+      "/cv",
+      "/work/loreal-ml-planning-suite",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "38.4px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/work/light-helmets-scan-to-fitment"
+      ]
+    ]
+  },
+  "writing-768": {
+    "url": "http://127.0.0.1:3148/writing",
+    "title": "Writing",
+    "viewport": 768,
+    "pageWidth": 768,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        163
+      ],
+      [
+        "Home",
+        222
+      ],
+      [
+        "Work",
+        270
+      ],
+      [
+        "Experiments",
+        368
+      ],
+      [
+        "Writing",
+        432
+      ],
+      [
+        "About",
+        486
+      ],
+      [
+        "Messages",
+        565
+      ],
+      [
+        "Contact",
+        630
+      ],
+      [
+        "CV",
+        659
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/experiments",
+      "/writing",
+      "/about",
+      "/messages",
+      "/contact",
+      "/cv",
+      "/writing/android-dev-summit-2026",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "57.6px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/writing"
+      ]
+    ]
+  },
+  "article-768": {
+    "url": "http://127.0.0.1:3148/writing/android-dev-summit-2026",
+    "title": "Two Days at Android Dev Summit 2026",
+    "viewport": 758,
+    "pageWidth": 758,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        153
+      ],
+      [
+        "Home",
+        212
+      ],
+      [
+        "Work",
+        260
+      ],
+      [
+        "Experiments",
+        358
+      ],
+      [
+        "Writing",
+        422
+      ],
+      [
+        "About",
+        476
+      ],
+      [
+        "Messages",
+        555
+      ],
+      [
+        "Contact",
+        620
+      ],
+      [
+        "CV",
+        649
+      ],
+      [
+        "← Writing",
+        120
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/experiments",
+      "/writing",
+      "/about",
+      "/messages",
+      "/contact",
+      "/cv",
+      "/work/reframed-passthrough-ar",
+      "https://www.apple.com/newsroom/2026/09/apple-unveils-iphone-duo/",
+      "https://developer.android.com/blog/posts/build-it-your-way-a-next-era-of-android-development",
+      "/work/agent-to-3dui",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "38.4px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/writing/android-dev-summit-2026"
+      ]
+    ]
+  },
+  "experiments-768": {
+    "url": "http://127.0.0.1:3148/experiments",
+    "title": "Experimentsongoing",
+    "viewport": 758,
+    "pageWidth": 758,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        153
+      ],
+      [
+        "Home",
+        212
+      ],
+      [
+        "Work",
+        260
+      ],
+      [
+        "Experiments",
+        358
+      ],
+      [
+        "Writing",
+        422
+      ],
+      [
+        "About",
+        476
+      ],
+      [
+        "Messages",
+        555
+      ],
+      [
+        "Contact",
+        620
+      ],
+      [
+        "CV",
+        649
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/experiments",
+      "/writing",
+      "/about",
+      "/messages",
+      "/contact",
+      "/cv",
+      "/experiments/snapt",
+      "/experiments/ai-assisted-portfolio-platform",
+      "/experiments/trailtales-local-discovery-app",
+      "/experiments/pico-game-jam-vr-flight-game",
+      "/experiments/intronus-interaction-design-project",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "57.6px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/experiments"
+      ]
+    ]
+  },
+  "about-768": {
+    "url": "http://127.0.0.1:3148/about",
+    "title": "Making it work is one thing.Making it matter is harder.",
+    "viewport": 758,
+    "pageWidth": 758,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        153
+      ],
+      [
+        "Home",
+        212
+      ],
+      [
+        "Work",
+        260
+      ],
+      [
+        "Experiments",
+        358
+      ],
+      [
+        "Writing",
+        422
+      ],
+      [
+        "About",
+        476
+      ],
+      [
+        "Messages",
+        555
+      ],
+      [
+        "Contact",
+        620
+      ],
+      [
+        "CV",
+        649
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/experiments",
+      "/writing",
+      "/about",
+      "/messages",
+      "/contact",
+      "/cv",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "38.4px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/about"
+      ]
+    ]
+  },
+  "contact-768": {
+    "url": "http://127.0.0.1:3148/contact",
+    "title": "Open to thoughtful collaboration.",
+    "viewport": 758,
+    "pageWidth": 758,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        153
+      ],
+      [
+        "Home",
+        212
+      ],
+      [
+        "Work",
+        260
+      ],
+      [
+        "Experiments",
+        358
+      ],
+      [
+        "Writing",
+        422
+      ],
+      [
+        "About",
+        476
+      ],
+      [
+        "Messages",
+        555
+      ],
+      [
+        "Contact",
+        620
+      ],
+      [
+        "CV",
+        649
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/experiments",
+      "/writing",
+      "/about",
+      "/messages",
+      "/contact",
+      "/cv",
+      "mailto:aritrip@umd.edu",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "38.4px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/contact"
+      ]
+    ]
+  },
+  "cv-768": {
+    "url": "http://127.0.0.1:3148/cv",
+    "title": "CV",
+    "viewport": 758,
+    "pageWidth": 758,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        153
+      ],
+      [
+        "Home",
+        212
+      ],
+      [
+        "Work",
+        260
+      ],
+      [
+        "Experiments",
+        358
+      ],
+      [
+        "Writing",
+        422
+      ],
+      [
+        "About",
+        476
+      ],
+      [
+        "Messages",
+        555
+      ],
+      [
+        "Contact",
+        620
+      ],
+      [
+        "CV",
+        649
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/experiments",
+      "/writing",
+      "/about",
+      "/messages",
+      "/contact",
+      "/cv",
+      "/files/arindam-tripathi-main-cv.pdf",
+      "/files/arindam-tripathi-applied-ai-cv.pdf",
+      "/files/arindam-tripathi-ux-research-cv.pdf",
+      "/files/arindam-tripathi-software-product-engineering-cv.pdf",
+      "/files/arindam-tripathi-product-management-cv.pdf",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "38.4px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/cv"
+      ]
+    ]
+  },
+  "messages-768": {
+    "url": "http://127.0.0.1:3148/messages",
+    "title": "Leave a note, or draw one.",
+    "viewport": 758,
+    "pageWidth": 758,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        153
+      ],
+      [
+        "Home",
+        212
+      ],
+      [
+        "Work",
+        260
+      ],
+      [
+        "Experiments",
+        358
+      ],
+      [
+        "Writing",
+        422
+      ],
+      [
+        "About",
+        476
+      ],
+      [
+        "Messages",
+        555
+      ],
+      [
+        "Contact",
+        620
+      ],
+      [
+        "CV",
+        649
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/experiments",
+      "/writing",
+      "/about",
+      "/messages",
+      "/contact",
+      "/cv",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "38.4px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/messages"
+      ]
+    ]
+  },
+  "home-390": {
+    "url": "http://127.0.0.1:3148/",
+    "title": "I'm Arindam.I design and buildsystems for people.",
+    "viewport": 390,
+    "pageWidth": 390,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        144
+      ]
+    ],
+    "links": [
+      "/",
+      "/contact",
+      "/work",
+      "/work/agent-to-3dui",
+      "/work/reframed-passthrough-ar",
+      "/work/aura-desk-android-xr",
+      "/work/light-helmets-scan-to-fitment",
+      "/writing/android-dev-summit-2026",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip",
+      "/cv"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "41.6px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/"
+      ]
+    ]
+  },
+  "interactions": {
+    "menuAfterEscape": [
+      "BODY",
+      "Arindam Shiva TripathiHomeWorkExperiment",
+      false,
+      "false"
+    ],
+    "focus": [
+      [
+        "TEXTAREA",
+        "Message Ari",
+        true,
+        "true"
+      ],
+      [
+        "BODY",
+        "Arindam Shiva TripathiHomeWorkExperiment",
+        false,
+        "true"
+      ],
+      [
+        "A",
+        "Arindam Shiva Tripathi",
+        false,
+        "true"
+      ],
+      [
+        "BUTTON",
+        "Close Ask Ari chat",
+        false,
+        "true"
+      ],
+      [
+        "BUTTON",
+        "Open menu",
+        false,
+        "true"
+      ],
+      [
+        "A",
+        "Start a conversation",
+        false,
+        "true"
+      ],
+      [
+        "A",
+        "View all work",
+        false,
+        "true"
+      ],
+      [
+        "A",
+        "Agent-to-3DUI2026An Android XR app that ",
+        false,
+        "true"
+      ],
+      [
+        "A",
+        "Reframed2026A Quest 3 passthrough AR exp",
+        false,
+        "true"
+      ]
+    ],
+    "afterEscape": [
+      "A",
+      "Reframed2026A Quest 3 passthrough AR exp",
+      false,
+      "false"
+    ]
+  },
+  "work-390": {
+    "url": "http://127.0.0.1:3148/work",
+    "title": "Work",
+    "viewport": 390,
+    "pageWidth": 390,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        144
+      ]
+    ],
+    "links": [
+      "/",
+      "/work/agent-to-3dui",
+      "/work/reframed-passthrough-ar",
+      "/work/aura-desk-android-xr",
+      "/work/light-helmets-scan-to-fitment",
+      "/work/loreal-ml-planning-suite",
+      "/work/smartphone-use-mental-wellbeing",
+      "/work/shoot-it-ar-laser-tag-system",
+      "/work/music-lyrics-transcription-system",
+      "/work/trailtogether-group-hiking-app",
+      "/work/revamping-shopeepay",
+      "/work/vr-heatstroke-education-simulator",
+      "/work/niantic-spatial-ar",
+      "/work/loreal-analytics-storefront",
+      "/work/sp-digital-utility-platform",
+      "/work/media-framing-sentiment-pipeline",
+      "/contact",
+      "/cv",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "41.6px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/work"
+      ]
+    ]
+  },
+  "agent-390": {
+    "url": "http://127.0.0.1:3148/work/agent-to-3dui",
+    "title": "Agent-to-3DUI",
+    "viewport": 390,
+    "pageWidth": 390,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        144
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/writing/android-dev-summit-2026",
+      "#overview",
+      "#problem-and-motivation",
+      "#the-two-hour-hackathon",
+      "#design-decisions",
+      "#how-it-works",
+      "#reflection",
+      "/contact",
+      "/work/reframed-passthrough-ar",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip",
+      "/cv"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "38.4px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/work/agent-to-3dui"
+      ]
+    ]
+  },
+  "reframed-390": {
+    "url": "http://127.0.0.1:3148/work/reframed-passthrough-ar",
+    "title": "Reframed",
+    "viewport": 390,
+    "pageWidth": 390,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        144
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/contact",
+      "/work/aura-desk-android-xr",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip",
+      "/cv"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "38.4px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/work/reframed-passthrough-ar"
+      ]
+    ]
+  },
+  "aura-390": {
+    "url": "http://127.0.0.1:3148/work/aura-desk-android-xr",
+    "title": "Aura Desk",
+    "viewport": 390,
+    "pageWidth": 390,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        144
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/work/agent-to-3dui",
+      "/contact",
+      "/work/light-helmets-scan-to-fitment",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip",
+      "/cv"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "38.4px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/work/aura-desk-android-xr"
+      ]
+    ]
+  },
+  "helmet-390": {
+    "url": "http://127.0.0.1:3148/work/light-helmets-scan-to-fitment",
+    "title": "Helmet Scan-to-Fitment Pipeline",
+    "viewport": 390,
+    "pageWidth": 390,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        144
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/contact",
+      "/work/loreal-ml-planning-suite",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip",
+      "/cv"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "38.4px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/work/light-helmets-scan-to-fitment"
+      ]
+    ]
+  },
+  "writing-390": {
+    "url": "http://127.0.0.1:3148/writing",
+    "title": "Writing",
+    "viewport": 390,
+    "pageWidth": 390,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        144
+      ]
+    ],
+    "links": [
+      "/",
+      "/writing/android-dev-summit-2026",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip",
+      "/cv"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "41.6px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/writing"
+      ]
+    ]
+  },
+  "article-390": {
+    "url": "http://127.0.0.1:3148/writing/android-dev-summit-2026",
+    "title": "Two Days at Android Dev Summit 2026",
+    "viewport": 390,
+    "pageWidth": 390,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        144
+      ],
+      [
+        "← Writing",
+        106
+      ]
+    ],
+    "links": [
+      "/",
+      "/writing",
+      "/work/reframed-passthrough-ar",
+      "https://www.apple.com/newsroom/2026/09/apple-unveils-iphone-duo/",
+      "https://developer.android.com/blog/posts/build-it-your-way-a-next-era-of-android-development",
+      "/work/agent-to-3dui",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip",
+      "/cv"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "38.4px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/writing/android-dev-summit-2026"
+      ]
+    ]
+  },
+  "experiments-390": {
+    "url": "http://127.0.0.1:3148/experiments",
+    "title": "Experimentsongoing",
+    "viewport": 390,
+    "pageWidth": 390,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        144
+      ]
+    ],
+    "links": [
+      "/",
+      "/experiments/snapt",
+      "/experiments/ai-assisted-portfolio-platform",
+      "/experiments/trailtales-local-discovery-app",
+      "/experiments/pico-game-jam-vr-flight-game",
+      "/experiments/intronus-interaction-design-project",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip",
+      "/cv"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "41.6px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/experiments"
+      ]
+    ]
+  },
+  "about-390": {
+    "url": "http://127.0.0.1:3148/about",
+    "title": "Making it work is one thing.Making it matter is harder.",
+    "viewport": 390,
+    "pageWidth": 390,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        144
+      ]
+    ],
+    "links": [
+      "/",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip",
+      "/cv"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "38.4px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/about"
+      ]
+    ]
+  },
+  "contact-390": {
+    "url": "http://127.0.0.1:3148/contact",
+    "title": "Open to thoughtful collaboration.",
+    "viewport": 390,
+    "pageWidth": 390,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        144
+      ]
+    ],
+    "links": [
+      "/",
+      "mailto:aritrip@umd.edu",
+      "/cv",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "38.4px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/contact"
+      ]
+    ]
+  },
+  "cv-390": {
+    "url": "http://127.0.0.1:3148/cv",
+    "title": "CV",
+    "viewport": 390,
+    "pageWidth": 390,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        144
+      ]
+    ],
+    "links": [
+      "/",
+      "/files/arindam-tripathi-main-cv.pdf",
+      "/contact",
+      "/files/arindam-tripathi-applied-ai-cv.pdf",
+      "/files/arindam-tripathi-ux-research-cv.pdf",
+      "/files/arindam-tripathi-software-product-engineering-cv.pdf",
+      "/files/arindam-tripathi-product-management-cv.pdf",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip",
+      "/cv"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "38.4px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/cv"
+      ]
+    ]
+  },
+  "messages-390": {
+    "url": "http://127.0.0.1:3148/messages",
+    "title": "Leave a note, or draw one.",
+    "viewport": 390,
+    "pageWidth": 390,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        144
+      ]
+    ],
+    "links": [
+      "/",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip",
+      "/cv"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "38.4px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/messages"
+      ]
+    ]
+  },
+  "home-320": {
+    "url": "http://127.0.0.1:3148/",
+    "title": "I'm Arindam.I design and buildsystems for people.",
+    "viewport": 320,
+    "pageWidth": 320,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        143
+      ]
+    ],
+    "links": [
+      "/",
+      "/contact",
+      "/work",
+      "/work/agent-to-3dui",
+      "/work/reframed-passthrough-ar",
+      "/work/aura-desk-android-xr",
+      "/work/light-helmets-scan-to-fitment",
+      "/writing/android-dev-summit-2026",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip",
+      "/cv"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "41.6px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/"
+      ]
+    ]
+  },
+  "work-320": {
+    "url": "http://127.0.0.1:3148/work",
+    "title": "Work",
+    "viewport": 320,
+    "pageWidth": 320,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        143
+      ]
+    ],
+    "links": [
+      "/",
+      "/work/agent-to-3dui",
+      "/work/reframed-passthrough-ar",
+      "/work/aura-desk-android-xr",
+      "/work/light-helmets-scan-to-fitment",
+      "/work/loreal-ml-planning-suite",
+      "/work/smartphone-use-mental-wellbeing",
+      "/work/shoot-it-ar-laser-tag-system",
+      "/work/music-lyrics-transcription-system",
+      "/work/trailtogether-group-hiking-app",
+      "/work/revamping-shopeepay",
+      "/work/vr-heatstroke-education-simulator",
+      "/work/niantic-spatial-ar",
+      "/work/loreal-analytics-storefront",
+      "/work/sp-digital-utility-platform",
+      "/work/media-framing-sentiment-pipeline",
+      "/contact",
+      "/cv",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "41.6px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/work"
+      ]
+    ]
+  },
+  "agent-320": {
+    "url": "http://127.0.0.1:3148/work/agent-to-3dui",
+    "title": "Agent-to-3DUI",
+    "viewport": 320,
+    "pageWidth": 320,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        143
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/writing/android-dev-summit-2026",
+      "#overview",
+      "#problem-and-motivation",
+      "#the-two-hour-hackathon",
+      "#design-decisions",
+      "#how-it-works",
+      "#reflection",
+      "/contact",
+      "/work/reframed-passthrough-ar",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip",
+      "/cv"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "38.4px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/work/agent-to-3dui"
+      ]
+    ]
+  },
+  "reframed-320": {
+    "url": "http://127.0.0.1:3148/work/reframed-passthrough-ar",
+    "title": "Reframed",
+    "viewport": 320,
+    "pageWidth": 320,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        143
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/contact",
+      "/work/aura-desk-android-xr",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip",
+      "/cv"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "38.4px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/work/reframed-passthrough-ar"
+      ]
+    ]
+  },
+  "aura-320": {
+    "url": "http://127.0.0.1:3148/work/aura-desk-android-xr",
+    "title": "Aura Desk",
+    "viewport": 320,
+    "pageWidth": 320,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        143
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/work/agent-to-3dui",
+      "/contact",
+      "/work/light-helmets-scan-to-fitment",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip",
+      "/cv"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "38.4px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/work/aura-desk-android-xr"
+      ]
+    ]
+  },
+  "helmet-320": {
+    "url": "http://127.0.0.1:3148/work/light-helmets-scan-to-fitment",
+    "title": "Helmet Scan-to-Fitment Pipeline",
+    "viewport": 320,
+    "pageWidth": 320,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        143
+      ]
+    ],
+    "links": [
+      "/",
+      "/work",
+      "/contact",
+      "/work/loreal-ml-planning-suite",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip",
+      "/cv"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "38.4px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/work/light-helmets-scan-to-fitment"
+      ]
+    ]
+  },
+  "writing-320": {
+    "url": "http://127.0.0.1:3148/writing",
+    "title": "Writing",
+    "viewport": 320,
+    "pageWidth": 320,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        143
+      ]
+    ],
+    "links": [
+      "/",
+      "/writing/android-dev-summit-2026",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip",
+      "/cv"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "41.6px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/writing"
+      ]
+    ]
+  },
+  "article-320": {
+    "url": "http://127.0.0.1:3148/writing/android-dev-summit-2026",
+    "title": "Two Days at Android Dev Summit 2026",
+    "viewport": 320,
+    "pageWidth": 320,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        143
+      ],
+      [
+        "← Writing",
+        106
+      ]
+    ],
+    "links": [
+      "/",
+      "/writing",
+      "/work/reframed-passthrough-ar",
+      "https://www.apple.com/newsroom/2026/09/apple-unveils-iphone-duo/",
+      "https://developer.android.com/blog/posts/build-it-your-way-a-next-era-of-android-development",
+      "/work/agent-to-3dui",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip",
+      "/cv"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "38.4px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/writing/android-dev-summit-2026"
+      ]
+    ]
+  },
+  "experiments-320": {
+    "url": "http://127.0.0.1:3148/experiments",
+    "title": "Experimentsongoing",
+    "viewport": 320,
+    "pageWidth": 320,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        143
+      ]
+    ],
+    "links": [
+      "/",
+      "/experiments/snapt",
+      "/experiments/ai-assisted-portfolio-platform",
+      "/experiments/trailtales-local-discovery-app",
+      "/experiments/pico-game-jam-vr-flight-game",
+      "/experiments/intronus-interaction-design-project",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip",
+      "/cv"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "41.6px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/experiments"
+      ]
+    ]
+  },
+  "about-320": {
+    "url": "http://127.0.0.1:3148/about",
+    "title": "Making it work is one thing.Making it matter is harder.",
+    "viewport": 320,
+    "pageWidth": 320,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        143
+      ]
+    ],
+    "links": [
+      "/",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip",
+      "/cv"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "38.4px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/about"
+      ]
+    ]
+  },
+  "contact-320": {
+    "url": "http://127.0.0.1:3148/contact",
+    "title": "Open to thoughtful collaboration.",
+    "viewport": 320,
+    "pageWidth": 320,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        143
+      ]
+    ],
+    "links": [
+      "/",
+      "mailto:aritrip@umd.edu",
+      "/cv",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "https://github.com/arindamshivatrip"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "38.4px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/contact"
+      ]
+    ]
+  },
+  "cv-320": {
+    "url": "http://127.0.0.1:3148/cv",
+    "title": "CV",
+    "viewport": 320,
+    "pageWidth": 320,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        143
+      ]
+    ],
+    "links": [
+      "/",
+      "/files/arindam-tripathi-main-cv.pdf",
+      "/contact",
+      "/files/arindam-tripathi-applied-ai-cv.pdf",
+      "/files/arindam-tripathi-ux-research-cv.pdf",
+      "/files/arindam-tripathi-software-product-engineering-cv.pdf",
+      "/files/arindam-tripathi-product-management-cv.pdf",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip",
+      "/cv"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "38.4px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/cv"
+      ]
+    ]
+  },
+  "messages-320": {
+    "url": "http://127.0.0.1:3148/messages",
+    "title": "Leave a note, or draw one.",
+    "viewport": 320,
+    "pageWidth": 320,
+    "main": 1,
+    "nav": [
+      [
+        "Arindam Shiva Tripathi",
+        143
+      ]
+    ],
+    "links": [
+      "/",
+      "https://www.linkedin.com/in/arindamtrip/",
+      "mailto:aritrip@umd.edu",
+      "https://github.com/arindamshivatrip",
+      "/cv"
+    ],
+    "brokenImages": [],
+    "headingStyles": [
+      "neueRegrade, \"neueRegrade Fallback\", serif",
+      "38.4px"
+    ],
+    "documentResponses": [
+      [
+        200,
+        "http://127.0.0.1:3148/messages"
+      ]
+    ]
+  },
+  "linkStatus": [
+    [
+      "/",
+      200
+    ],
+    [
+      "/about",
+      200
+    ],
+    [
+      "/contact",
+      200
+    ],
+    [
+      "/cv",
+      200
+    ],
+    [
+      "/experiments",
+      200
+    ],
+    [
+      "/experiments/ai-assisted-portfolio-platform",
+      200
+    ],
+    [
+      "/experiments/intronus-interaction-design-project",
+      200
+    ],
+    [
+      "/experiments/pico-game-jam-vr-flight-game",
+      200
+    ],
+    [
+      "/experiments/snapt",
+      200
+    ],
+    [
+      "/experiments/trailtales-local-discovery-app",
+      200
+    ],
+    [
+      "/files/arindam-tripathi-applied-ai-cv.pdf",
+      200
+    ],
+    [
+      "/files/arindam-tripathi-main-cv.pdf",
+      200
+    ],
+    [
+      "/files/arindam-tripathi-product-management-cv.pdf",
+      200
+    ],
+    [
+      "/files/arindam-tripathi-software-product-engineering-cv.pdf",
+      200
+    ],
+    [
+      "/files/arindam-tripathi-ux-research-cv.pdf",
+      200
+    ],
+    [
+      "/messages",
+      200
+    ],
+    [
+      "/work",
+      200
+    ],
+    [
+      "/work/agent-to-3dui",
+      200
+    ],
+    [
+      "/work/aura-desk-android-xr",
+      200
+    ],
+    [
+      "/work/light-helmets-scan-to-fitment",
+      200
+    ],
+    [
+      "/work/loreal-analytics-storefront",
+      200
+    ],
+    [
+      "/work/loreal-ml-planning-suite",
+      200
+    ],
+    [
+      "/work/media-framing-sentiment-pipeline",
+      200
+    ],
+    [
+      "/work/music-lyrics-transcription-system",
+      200
+    ],
+    [
+      "/work/niantic-spatial-ar",
+      200
+    ],
+    [
+      "/work/reframed-passthrough-ar",
+      200
+    ],
+    [
+      "/work/revamping-shopeepay",
+      200
+    ],
+    [
+      "/work/shoot-it-ar-laser-tag-system",
+      200
+    ],
+    [
+      "/work/smartphone-use-mental-wellbeing",
+      200
+    ],
+    [
+      "/work/sp-digital-utility-platform",
+      200
+    ],
+    [
+      "/work/trailtogether-group-hiking-app",
+      200
+    ],
+    [
+      "/work/vr-heatstroke-education-simulator",
+      200
+    ],
+    [
+      "/writing",
+      200
+    ],
+    [
+      "/writing/android-dev-summit-2026",
+      200
+    ]
+  ]
+}

@@ -58,7 +58,7 @@ export function ExperimentCard({
         <Link
           href={item.href}
           draggable={false}
-          className="transition-colors hover:text-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+          className="transition-colors hover:text-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
           onFocus={onLinkFocus}
         >
           {item.title}

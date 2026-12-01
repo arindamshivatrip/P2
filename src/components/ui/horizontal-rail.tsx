@@ -161,7 +161,7 @@ export function HorizontalRail({
           onClick={() => scrollRail("left")}
           aria-label={`Scroll ${railLabel} left`}
           aria-controls={id}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border/45 bg-surface/96 text-foreground/70 shadow-[0_8px_18px_rgba(28,23,19,0.08)] transition-colors hover:border-accent/30 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/35 md:h-10 md:w-10"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border/45 bg-surface/96 text-foreground/70 shadow-[0_8px_18px_rgba(28,23,19,0.08)] transition-colors hover:border-accent/30 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus md:h-10 md:w-10"
         >
           <svg
             aria-hidden="true"
@@ -202,7 +202,7 @@ export function HorizontalRail({
           onClick={() => scrollRail("right")}
           aria-label={`Scroll ${railLabel} right`}
           aria-controls={id}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border/45 bg-surface/96 text-foreground/70 shadow-[0_8px_18px_rgba(28,23,19,0.08)] transition-colors hover:border-accent/30 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/35 md:h-10 md:w-10"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border/45 bg-surface/96 text-foreground/70 shadow-[0_8px_18px_rgba(28,23,19,0.08)] transition-colors hover:border-accent/30 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus md:h-10 md:w-10"
         >
           <svg
             aria-hidden="true"

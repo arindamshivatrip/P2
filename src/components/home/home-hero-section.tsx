@@ -12,7 +12,10 @@ import { heroContent } from "@/data/home";
 
 export function HomeHeroSection() {
   return (
-    <Section spacing="hero" className="relative pb-8 md:pb-10">
+    <Section
+      spacing="hero"
+      className="relative pb-8 max-md:[&_[data-motion-reveal]]:!transform-none max-md:[&_[data-motion-reveal]]:!opacity-100 md:pb-10"
+    >
       <HeroTrail />
       <Container className="relative z-10">
         <div className="flex flex-col justify-center md:min-h-[max(26rem,calc(100svh-16rem))]">
@@ -48,7 +51,7 @@ export function HomeHeroSection() {
               data-hero-protect="cta"
               className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6"
             >
-              <Button asChild>
+              <Button asChild className="shrink-0 whitespace-nowrap">
                 <Link href="/contact">{heroContent.primaryCta}</Link>
               </Button>
               <p className="font-body text-caption text-text-muted">{heroContent.signal}</p>

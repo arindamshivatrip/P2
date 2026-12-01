@@ -1,0 +1,12 @@
+{
+  "engine": "Chrome via Puppeteer",
+  "viewport": "390 × 844",
+  "results": [
+    "Mobile first viewport makes no video requests",
+    "agent-to-3dui keeps its poster and plays a muted loop when the card comes into view",
+    "reframed-passthrough-ar keeps its poster and plays a muted loop when the card comes into view",
+    "Reduced motion makes no initial video requests",
+    "agent-to-3dui uses its poster in reduced motion after scrolling",
+    "reframed-passthrough-ar uses its poster in reduced motion after scrolling"
+  ]
+}

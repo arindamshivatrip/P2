@@ -1,0 +1,31 @@
+Hallmark rendered gate summary
+Date: 2026-11-26
+Official source: https://github.com/Nutlope/hallmark
+
+Command
+Run from C:\Users\Ari\AppData\Local\Temp\hallmark-portfolio-render, with HALLMARK_PUPPETEER=C:\Users\Ari\AppData\Local\Temp\hallmark-audit-readonly\.runtime and CHROME_PATH=C:\Program Files\Google\Chrome\Application\chrome.exe:
+
+node C:\Users\Ari\AppData\Local\Temp\hallmark-audit-readonly\skills\hallmark\scripts\sloplint.mjs src --scope app --url http://127.0.0.1:3150/ --url http://127.0.0.1:3150/about --url http://127.0.0.1:3150/work --url http://127.0.0.1:3150/work/agent-to-3dui --url http://127.0.0.1:3150/writing --url http://127.0.0.1:3150/writing/android-dev-summit-2026 --url http://127.0.0.1:3150/messages --json
+
+The temporary Next server returned HTTP 200 for all seven routes. Hallmark wrote 35 screenshots to C:\Users\Ari\AppData\Local\Temp\hallmark-portfolio-render\.hallmark\shots.
+
+Results across 82 source files
+FAIL 308
+REFLEX 12
+WARN 13
+WAIVED 0
+Render ran.
+
+Leading gates
+Gate 48 color literals outside tokens: 151 FAIL, including many literals in the custom project-art stylesheet `src/components/ui/logo-tile.module.css`.
+Gate 26a visible keyboard focus: 101 FAIL across route and viewport checks. Hallmark's rule requires `:focus-visible` and a sufficiently contrasting ring.
+Gate 67 tracked uppercase labels: 16 FAIL. This is Hallmark's aesthetic rule for sentence-case, untracked labels.
+Gate 49a wrapping primary button or nav labels: 10 FAIL across route and viewport checks.
+Gate 49b wrapping footer links: 3 REFLEX.
+Gate 73 text covered by another element: 1 FAIL.
+Gate 40 contrast: 1 WARN, `.racePill` measures 2.85:1 against the 4.5:1 threshold.
+Gate F26 short final paragraph/head line at 375 or 1280: 5 WARN.
+
+These counts include repeated navigation and controls across routes and viewports. Many gate 48 findings come from colors local to custom project artwork. Gate 67 flags the project's deliberate uppercase label style. Gates 26a, 49a, 49b, 73, and 40 merit component-level review.
+
+The matching static-only run was `node C:\Users\Ari\AppData\Local\Temp\hallmark-audit-readonly\skills\hallmark\scripts\sloplint.mjs src --scope app`, with 196 FAIL, 4 REFLEX, and 7 WARN across the same 82 files. Static JSON is saved separately as `hallmark-static.json`.

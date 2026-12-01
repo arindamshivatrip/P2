@@ -18,7 +18,7 @@ type AnchorElementProps = SharedProps & AnchorHTMLAttributes<HTMLAnchorElement>;
 type ButtonProps = ButtonElementProps | AnchorElementProps;
 
 const buttonClasses =
-  "inline-flex items-center justify-center rounded-button border px-4 py-2 font-body text-sm transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60";
+  "inline-flex items-center justify-center rounded-button border px-4 py-2 font-body text-sm transition-[background-color,border-color,color,box-shadow,transform] duration-300 hover:-translate-y-0.5";
 
 export function Button({ className, variant = "primary", asChild = false, ...props }: ButtonProps) {
   if (asChild) {

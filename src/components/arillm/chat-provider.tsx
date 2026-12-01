@@ -12,14 +12,17 @@ import {
   useMemo,
   useRef,
   useState,
-  type ReactNode
+  type ReactNode,
+  type RefObject
 } from "react";
 
 const STORAGE_KEY = "arillm:v1";
 
 type ChatContextValue = UseChatHelpers<UIMessage> & {
   open: boolean;
-  setOpen: (open: boolean) => void;
+  setOpen: (open: boolean, trigger?: HTMLElement) => void;
+  backgroundRef: RefObject<HTMLDivElement | null>;
+  returnFocusTo: RefObject<HTMLElement | null>;
   /** True once the panel has been opened this visit, so it can lazy-load. */
   hasOpened: boolean;
   ask: (text: string) => void;
@@ -78,11 +81,20 @@ export function ChatProvider({
 }) {
   const [open, setOpenState] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
+  const openRef = useRef(false);
+  const backgroundRef = useRef<HTMLDivElement>(null);
+  const returnFocusTo = useRef<HTMLElement | null>(null);
   const pathname = usePathname();
 
-  const setOpen = useCallback((next: boolean) => {
+  const setOpen = useCallback((next: boolean, trigger?: HTMLElement) => {
+    if (next && !openRef.current) {
+      const active = document.activeElement;
+      returnFocusTo.current =
+        trigger ?? (active instanceof HTMLElement && active !== document.body ? active : null);
+      setHasOpened(true);
+    }
+    openRef.current = next;
     setOpenState(next);
-    if (next) setHasOpened(true);
   }, []);
 
   // The transport is created once, so read the current page through a ref
@@ -150,7 +162,7 @@ export function ChatProvider({
   }, [chat, setMessages, status, stop]);
 
   const value = useMemo(
-    () => ({ ...chat, open, setOpen, hasOpened, ask, reset, projectLinks }),
+    () => ({ ...chat, open, setOpen, backgroundRef, returnFocusTo, hasOpened, ask, reset, projectLinks }),
     [chat, open, setOpen, hasOpened, ask, reset, projectLinks]
   );
 

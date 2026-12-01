@@ -1,0 +1,46 @@
+{
+  "hero": {
+    "headlineBottom": 471.921875,
+    "actionBottom": 708.84375,
+    "viewport": 800,
+    "innerHeight": 800
+  },
+  "aboutConsole": [],
+  "workBefore": [
+    "",
+    "false",
+    null
+  ],
+  "workAfter": [
+    "?focus=xr",
+    "true",
+    null
+  ],
+  "workDirect": {
+    "state": [
+      "?focus=xr",
+      "true",
+      null
+    ],
+    "errors": []
+  },
+  "wide": {
+    "headlineWidth": 1472,
+    "left": 219,
+    "viewport": 1920
+  },
+  "noJs": {
+    "headline": "I'm Arindam.I design and buildsystems for people.",
+    "ancestorOpacity": [
+      "1",
+      "1",
+      "1",
+      "1",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1"
+    ]
+  }
+}

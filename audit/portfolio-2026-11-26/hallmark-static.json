@@ -1,0 +1,1879 @@
+{
+  "summary": {
+    "fails": 196,
+    "reflex": 4,
+    "warns": 7,
+    "waived": 0,
+    "rejected": 0,
+    "answered": 0,
+    "dismissed": 0,
+    "notes": 0,
+    "files": 82,
+    "render": "off"
+  },
+  "findings": [
+    {
+      "gate": "2a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 211,
+      "evidence": "purple-to-blue gradient on .auraBlobs",
+      "fix": "One anchor hue; drop the gradient"
+    },
+    {
+      "gate": "2a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 233,
+      "evidence": "purple-to-blue gradient text on .auraWord, .auraGlow",
+      "fix": "One anchor hue, solid ink"
+    },
+    {
+      "gate": "2a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 324,
+      "evidence": "purple-to-blue gradient on .widgetA",
+      "fix": "One anchor hue; drop the gradient"
+    },
+    {
+      "gate": "4",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\messages\\messages-wall.tsx",
+      "line": 95,
+      "evidence": "card nested in card: class=\"flex items-center gap-1 rounded-full bg…\"",
+      "fix": "Keep one containment layer"
+    },
+    {
+      "gate": "7a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1191,
+      "evidence": "pure #fff: background: #fff (.racePhone)",
+      "fix": "Tint the base toward the anchor hue"
+    },
+    {
+      "gate": "7a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1445,
+      "evidence": "pure #fff: color: #fff (.racePill)",
+      "fix": "Tint the base toward the anchor hue"
+    },
+    {
+      "gate": "10a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\about\\about-snapshot.tsx",
+      "line": 22,
+      "evidence": "transition-all on <span class=\"mb-2 block h-px w-8 bg-accent/5…\">",
+      "fix": "Name the properties: transition-colors, transition-opacity or transition-transform"
+    },
+    {
+      "gate": "10a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\about\\about-snapshot.tsx",
+      "line": 38,
+      "evidence": "motion-safe:transition-all on <span class=\"mt-[0.65rem] h-px w-3 shrink-0 …\">",
+      "fix": "Name the properties: transition-colors, transition-opacity or transition-transform"
+    },
+    {
+      "gate": "10a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\experiments\\experiments-canvas.tsx",
+      "line": 65,
+      "evidence": "transition-[width] on <motion class=\"rounded-[0.5rem] border border-…\">",
+      "fix": "Name the properties: transition-colors, transition-opacity or transition-transform"
+    },
+    {
+      "gate": "10a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\project-card.tsx",
+      "line": 35,
+      "evidence": "transition-all on <article class=\"group rounded-card p-4 transiti…\">",
+      "fix": "Name the properties: transition-colors, transition-opacity or transition-transform"
+    },
+    {
+      "gate": "19",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\experiments\\experiments-canvas.tsx",
+      "line": 461,
+      "evidence": "dash \"—\" in copy",
+      "fix": "A comma, a colon, a full stop or parentheses; never a dash"
+    },
+    {
+      "gate": "19",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\experiments\\experiments-header.tsx",
+      "line": 29,
+      "evidence": "dash \"—\" in copy",
+      "fix": "A comma, a colon, a full stop or parentheses; never a dash"
+    },
+    {
+      "gate": "19",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\work\\work-detail-shell.tsx",
+      "line": 242,
+      "evidence": "dash \"—\" in copy",
+      "fix": "A comma, a colon, a full stop or parentheses; never a dash"
+    },
+    {
+      "gate": "19",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\work\\work-header.tsx",
+      "line": 15,
+      "evidence": "dash \"—\" in copy",
+      "fix": "A comma, a colon, a full stop or parentheses; never a dash"
+    },
+    {
+      "gate": "19",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\work\\work-index.tsx",
+      "line": 181,
+      "evidence": "dash \"—\" in copy",
+      "fix": "A comma, a colon, a full stop or parentheses; never a dash"
+    },
+    {
+      "gate": "20",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\app\\globals.css",
+      "line": 1,
+      "evidence": "no Hallmark stamp on the first non-empty line of any CSS",
+      "fix": "The stamp comment is line 1 of the CSS; only @charset may precede it"
+    },
+    {
+      "gate": "20",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\layout\\visitor-counter.module.css",
+      "line": 1,
+      "evidence": "no Hallmark stamp on the first non-empty line of any CSS",
+      "fix": "The stamp comment is line 1 of the CSS; only @charset may precede it"
+    },
+    {
+      "gate": "20",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\messages\\messages.module.css",
+      "line": 1,
+      "evidence": "no Hallmark stamp on the first non-empty line of any CSS",
+      "fix": "The stamp comment is line 1 of the CSS; only @charset may precede it"
+    },
+    {
+      "gate": "20",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\mobile-card\\mobile-card-page.module.css",
+      "line": 1,
+      "evidence": "no Hallmark stamp on the first non-empty line of any CSS",
+      "fix": "The stamp comment is line 1 of the CSS; only @charset may precede it"
+    },
+    {
+      "gate": "20",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1,
+      "evidence": "no Hallmark stamp on the first non-empty line of any CSS",
+      "fix": "The stamp comment is line 1 of the CSS; only @charset may precede it"
+    },
+    {
+      "gate": "30a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\experiments\\experiments-canvas.tsx",
+      "line": 121,
+      "evidence": "emoji icon \"✳\" in <motion>",
+      "fix": "One icon library or custom SVG"
+    },
+    {
+      "gate": "33",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\about\\about-bio.tsx",
+      "line": 456,
+      "evidence": "<svg> without aria-hidden or aria-label",
+      "fix": "Add aria-hidden or an aria-label"
+    },
+    {
+      "gate": "33",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.tsx",
+      "line": 213,
+      "evidence": "<svg> without aria-hidden or aria-label",
+      "fix": "Add aria-hidden or an aria-label"
+    },
+    {
+      "gate": "33",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.tsx",
+      "line": 221,
+      "evidence": "<svg> without aria-hidden or aria-label",
+      "fix": "Add aria-hidden or an aria-label"
+    },
+    {
+      "gate": "34",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\app\\globals.css",
+      "line": 1,
+      "evidence": "no overflow-x: clip on html and body",
+      "fix": "overflow-x: clip on both html and body"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\app\\globals.css",
+      "line": 39,
+      "evidence": "colour literal rgba(0, 0, 0, 0.35) outside tokens (--shadow-card on .dark)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\app\\globals.css",
+      "line": 39,
+      "evidence": "colour literal rgba(0, 0, 0, 0.28) outside tokens (--shadow-card on .dark)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\app\\globals.css",
+      "line": 40,
+      "evidence": "colour literal rgba(0, 0, 0, 0.42) outside tokens (--shadow-card-hover on .dark)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\app\\globals.css",
+      "line": 40,
+      "evidence": "colour literal rgba(0, 0, 0, 0.32) outside tokens (--shadow-card-hover on .dark)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\app\\globals.css",
+      "line": 102,
+      "evidence": "colour literal rgba(125, 118, 106, 0.45) outside tokens (background on *::-webkit-scrollbar-thumb)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\app\\globals.css",
+      "line": 107,
+      "evidence": "colour literal rgba(102, 95, 85, 0.62) outside tokens (background on *::-webkit-scrollbar-thumb:ho…)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\about\\about-bio.tsx",
+      "line": 637,
+      "evidence": "colour literal shadow-[0_12px_30px_rgba(28,23,19,0.14)] in a class on <motion class=\"w-[190px] rounded-[0.45rem] bor…\">",
+      "fix": "Lift the value into the token block (@theme or :root) and use its utility name"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\about\\about-photo-sheet.tsx",
+      "line": 46,
+      "evidence": "colour literal shadow-[0_10px_28px_rgba(28,23,19,0.10)] in a class on <div class=\"rounded-[0.45rem] border border…\">",
+      "fix": "Lift the value into the token block (@theme or :root) and use its utility name"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\experiments\\experiments-canvas.tsx",
+      "line": 65,
+      "evidence": "colour literal bg-[#f6efdd] in a class on <motion class=\"rounded-[0.5rem] border border-…\">",
+      "fix": "Lift the value into the token block (@theme or :root) and use its utility name"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\experiments\\experiments-canvas.tsx",
+      "line": 388,
+      "evidence": "colour literal bg-[radial-gradient(circle,rgba(31,31,31,0.055)_1px,transparent_1px)] in a class on <motion class=\"relat…",
+      "fix": "Lift the value into the token block (@theme or :root) and use its utility name"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\experiments\\experiments-canvas.tsx",
+      "line": 480,
+      "evidence": "colour literal bg-[#c9a26b] in a class on <span class=\"relative block h-3 w-4 bg-[#c9a…\">",
+      "fix": "Lift the value into the token block (@theme or :root) and use its utility name"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\experiments\\experiments-canvas.tsx",
+      "line": 485,
+      "evidence": "colour literal bg-[#c9a26b]/80 in a class on <span class=\"absolute right-2.5 top-0 block …\">",
+      "fix": "Lift the value into the token block (@theme or :root) and use its utility name"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\home\\hero-trail.tsx",
+      "line": 61,
+      "evidence": "colour literal drop-shadow-[0_1px_5px_rgba(8,10,28,0.5)] in a class on <span class=\"relative font-display text-xl u…\">",
+      "fix": "Lift the value into the token block (@theme or :root) and use its utility name"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\home\\home-selected-projects.tsx",
+      "line": 72,
+      "evidence": "colour literal bg-[rgba(31,31,31,0.28)] in a class on <div class=\"absolute inset-0 bg-[rgba(31,31…\">",
+      "fix": "Lift the value into the token block (@theme or :root) and use its utility name"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\messages\\messages.module.css",
+      "line": 11,
+      "evidence": "colour literal #1f1f1f outside tokens (color on .paper)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\messages\\messages.module.css",
+      "line": 12,
+      "evidence": "colour literal rgba(38, 31, 24, 0.06) outside tokens (box-shadow on .paper)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\messages\\messages.module.css",
+      "line": 12,
+      "evidence": "colour literal rgba(38, 31, 24, 0.22) outside tokens (box-shadow on .paper)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\messages\\messages.module.css",
+      "line": 17,
+      "evidence": "colour literal #ffedb8 outside tokens (background on .butter)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\messages\\messages.module.css",
+      "line": 18,
+      "evidence": "colour literal #ffd9b3 outside tokens (background on .peach)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\messages\\messages.module.css",
+      "line": 19,
+      "evidence": "colour literal #dde8d3 outside tokens (background on .sage)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\messages\\messages.module.css",
+      "line": 20,
+      "evidence": "colour literal #d7e4f2 outside tokens (background on .sky)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\messages\\messages.module.css",
+      "line": 21,
+      "evidence": "colour literal #e7ddf2 outside tokens (background on .lilac)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\messages\\messages.module.css",
+      "line": 24,
+      "evidence": "colour literal #fbfaf6 outside tokens (background on .polaroid)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\messages\\messages.module.css",
+      "line": 35,
+      "evidence": "colour literal rgb(255 255 255 / 0.55) outside tokens (background on .tape)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\messages\\messages.module.css",
+      "line": 36,
+      "evidence": "colour literal rgb(255 255 255 / 0.7) outside tokens (border on .tape)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\messages\\messages.module.css",
+      "line": 37,
+      "evidence": "colour literal rgba(38, 31, 24, 0.08) outside tokens (box-shadow on .tape)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\messages\\note-composer.tsx",
+      "line": 203,
+      "evidence": "colour literal text-[#1f1f1f] in a class on <textarea class=\"h-full w-full resize-none borde…\">",
+      "fix": "Lift the value into the token block (@theme or :root) and use its utility name"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\messages\\note-composer.tsx",
+      "line": 242,
+      "evidence": "colour literal text-[#1f1f1f] in a class on <input class=\"mt-2 w-full border-0 bg-transpa…\">",
+      "fix": "Lift the value into the token block (@theme or :root) and use its utility name"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\mobile-card\\mobile-card-page.module.css",
+      "line": 18,
+      "evidence": "colour literal rgba(0, 0, 0, 0.35) outside tokens (--shadow-card on .theme)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\mobile-card\\mobile-card-page.module.css",
+      "line": 18,
+      "evidence": "colour literal rgba(0, 0, 0, 0.28) outside tokens (--shadow-card on .theme)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\mobile-card\\mobile-card-page.module.css",
+      "line": 23,
+      "evidence": "colour literal rgb(15 17 19) outside tokens (background-color on :global(body):has(.theme))",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\mobile-card\\mobile-card-page.tsx",
+      "line": 77,
+      "evidence": "colour literal text-[#f5f4ed] in a class on <span class=\"font-display text-2xl leading-n…\">",
+      "fix": "Lift the value into the token block (@theme or :root) and use its utility name"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\horizontal-rail.tsx",
+      "line": 159,
+      "evidence": "colour literal shadow-[0_8px_18px_rgba(28,23,19,0.08)] in a class on <button class=\"inline-flex h-9 w-9 items-cente…\">",
+      "fix": "Lift the value into the token block (@theme or :root) and use its utility name"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\horizontal-rail.tsx",
+      "line": 200,
+      "evidence": "colour literal shadow-[0_8px_18px_rgba(28,23,19,0.08)] in a class on <button class=\"inline-flex h-9 w-9 items-cente…\">",
+      "fix": "Lift the value into the token block (@theme or :root) and use its utility name"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 23,
+      "evidence": "colour literal rgba(67, 81, 92, 0.16) outside tokens (background-image on .scanGrid)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 71,
+      "evidence": "colour literal #ff8a3c outside tokens (background on .scanTrack::before)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 71,
+      "evidence": "colour literal #ffb070 outside tokens (background on .scanTrack::before)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 72,
+      "evidence": "colour literal rgba(255, 138, 60, 0.45) outside tokens (box-shadow on .scanTrack::before)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 82,
+      "evidence": "colour literal rgba(255, 138, 60, 0.12) outside tokens (background on .scanTrack::after)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 211,
+      "evidence": "colour literal rgba(91, 231, 255, 0.16) outside tokens (background on .auraBlobs)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 211,
+      "evidence": "colour literal rgba(255, 122, 200, 0.13) outside tokens (background on .auraBlobs)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 211,
+      "evidence": "colour literal rgba(143, 123, 255, 0.14) outside tokens (background on .auraBlobs)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 227,
+      "evidence": "colour literal #5be7ff outside tokens (background-image on .auraWord, .auraGlow)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 227,
+      "evidence": "colour literal #8f7bff outside tokens (background-image on .auraWord, .auraGlow)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 227,
+      "evidence": "colour literal #ff7ac8 outside tokens (background-image on .auraWord, .auraGlow)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 227,
+      "evidence": "colour literal #ffb067 outside tokens (background-image on .auraWord, .auraGlow)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 298,
+      "evidence": "colour literal #f5f4ed outside tokens (color on .deskWord)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 324,
+      "evidence": "colour literal #5be7ff outside tokens (background on .widgetA)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 324,
+      "evidence": "colour literal #8f7bff outside tokens (background on .widgetA)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 325,
+      "evidence": "colour literal rgba(91, 231, 255, 0.7) outside tokens (box-shadow on .widgetA)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 332,
+      "evidence": "colour literal #ff7ac8 outside tokens (background on .widgetB)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 332,
+      "evidence": "colour literal #ffb067 outside tokens (background on .widgetB)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 333,
+      "evidence": "colour literal rgba(255, 122, 200, 0.6) outside tokens (box-shadow on .widgetB)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 372,
+      "evidence": "colour literal rgba(60, 40, 30, 0.06) outside tokens (box-shadow on .layer-front)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 375,
+      "evidence": "colour literal #ebe5ff outside tokens (--card-bg on .tone-lavender)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 375,
+      "evidence": "colour literal #a597f2 outside tokens (--ink on .tone-lavender)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 376,
+      "evidence": "colour literal #dcf3e8 outside tokens (--card-bg on .tone-mint)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 376,
+      "evidence": "colour literal #6cc2a0 outside tokens (--ink on .tone-mint)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 377,
+      "evidence": "colour literal #ffe6d6 outside tokens (--card-bg on .tone-peach)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 377,
+      "evidence": "colour literal #f2a57c outside tokens (--ink on .tone-peach)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 378,
+      "evidence": "colour literal #dfeaff outside tokens (--card-bg on .tone-sky)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 378,
+      "evidence": "colour literal #8db2ee outside tokens (--ink on .tone-sky)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 379,
+      "evidence": "colour literal #fff3cc outside tokens (--card-bg on .tone-butter)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 379,
+      "evidence": "colour literal #e8c35c outside tokens (--ink on .tone-butter)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 380,
+      "evidence": "colour literal #fde4ee outside tokens (--card-bg on .tone-rose)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 380,
+      "evidence": "colour literal #ef9dbd outside tokens (--ink on .tone-rose)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 521,
+      "evidence": "colour literal rgba(252, 248, 243, 0.98) outside tokens (background on .wordmarkPlate)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 521,
+      "evidence": "colour literal rgba(252, 248, 243, 0.9) outside tokens (background on .wordmarkPlate)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 536,
+      "evidence": "colour literal #ff8f7a outside tokens (--mood on .mood-stress)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 536,
+      "evidence": "colour literal rgba(255, 143, 122, 0.34) outside tokens (--halo on .mood-stress)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 537,
+      "evidence": "colour literal #b9a8ff outside tokens (--mood on .mood-boredom)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 537,
+      "evidence": "colour literal rgba(185, 168, 255, 0.34) outside tokens (--halo on .mood-boredom)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 538,
+      "evidence": "colour literal #9fd8b8 outside tokens (--mood on .mood-calm)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 538,
+      "evidence": "colour literal rgba(159, 216, 184, 0.34) outside tokens (--halo on .mood-calm)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 548,
+      "evidence": "colour literal #f5f4ed outside tokens (color on .diary)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 554,
+      "evidence": "colour literal rgba(255, 196, 160, 0.25) outside tokens (background on .diaryGlow)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 608,
+      "evidence": "colour literal rgba(255, 246, 234, 0.45) outside tokens (stroke on .diaryArc path)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 630,
+      "evidence": "colour literal #ffd9a6 outside tokens (background on .diarySun)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 631,
+      "evidence": "colour literal rgba(255, 217, 166, 0.7) outside tokens (box-shadow on .diarySun)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 637,
+      "evidence": "colour literal #fff6ea outside tokens (box-shadow on .diaryMoon)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 652,
+      "evidence": "colour literal rgba(255, 246, 234, 0.9) outside tokens (border on .diaryPhone)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 654,
+      "evidence": "colour literal #3d2f62 outside tokens (background on .diaryPhone)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 660,
+      "evidence": "colour literal #3d2f62 outside tokens (background-color on 0%)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 661,
+      "evidence": "colour literal #8a6f8e outside tokens (background-color on 3%)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 661,
+      "evidence": "colour literal rgba(255, 230, 200, 0.6) outside tokens (box-shadow on 3%)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 662,
+      "evidence": "colour literal #8a6f8e outside tokens (background-color on 9%)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 662,
+      "evidence": "colour literal rgba(255, 230, 200, 0.6) outside tokens (box-shadow on 9%)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 663,
+      "evidence": "colour literal #3d2f62 outside tokens (background-color on 20%, 100%)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 720,
+      "evidence": "colour literal rgba(255, 246, 234, 0.92) outside tokens (background on .diaryCard)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 721,
+      "evidence": "colour literal rgba(30, 20, 50, 0.25) outside tokens (box-shadow on .diaryCard)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 739,
+      "evidence": "colour literal rgba(60, 50, 90, 0.22) outside tokens (background on .diaryCard i)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 802,
+      "evidence": "colour literal #eafff9 outside tokens (color on .laser)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 816,
+      "evidence": "colour literal #000 outside tokens (-webkit-mask-image on .laserFloor)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 817,
+      "evidence": "colour literal #000 outside tokens (mask-image on .laserFloor)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 825,
+      "evidence": "colour literal rgba(80, 255, 220, 0.12) outside tokens (background-image on .laserGrid)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 848,
+      "evidence": "colour literal rgba(61, 224, 255, 0.4) outside tokens (stroke on .laserArc)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 855,
+      "evidence": "colour literal #c6ff3d outside tokens (stroke on .laserBeam)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 860,
+      "evidence": "colour literal rgba(198, 255, 61, 0.8) outside tokens (filter on .laserBeam)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 878,
+      "evidence": "colour literal rgba(61, 224, 255, 0.75) outside tokens (border on .laserDevice)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 880,
+      "evidence": "colour literal rgba(6, 20, 26, 0.8) outside tokens (background on .laserDevice)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 895,
+      "evidence": "colour literal #3de0ff outside tokens (background on .laserPacket)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 896,
+      "evidence": "colour literal #3de0ff outside tokens (box-shadow on .laserPacket)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 917,
+      "evidence": "colour literal #3de0ff outside tokens (color on .laserPacketLabel)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 929,
+      "evidence": "colour literal rgba(234, 255, 249, 0.16) outside tokens (background on .laserHealth)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 937,
+      "evidence": "colour literal #eafff9 outside tokens (background on .laserHealthFill)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 964,
+      "evidence": "colour literal rgba(234, 255, 249, 0.75) outside tokens (stroke on .laserTargetMark)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 965,
+      "evidence": "colour literal rgba(234, 255, 249, 0.14) outside tokens (fill on .laserTargetMark)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 974,
+      "evidence": "colour literal #ff3d7f outside tokens (stroke on .laserHit)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 975,
+      "evidence": "colour literal rgba(255, 61, 127, 0.8) outside tokens (filter on .laserHit)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 991,
+      "evidence": "colour literal rgba(255, 61, 127, 0.5) outside tokens (background on .laserHitGlow)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1016,
+      "evidence": "colour literal #c6ff3d outside tokens (border on .laserBrackets i)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1045,
+      "evidence": "colour literal #c6ff3d outside tokens (stroke on .laserReticle svg)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1046,
+      "evidence": "colour literal #c6ff3d outside tokens (fill on .laserReticle svg)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1047,
+      "evidence": "colour literal rgba(198, 255, 61, 0.45) outside tokens (filter on .laserReticle svg)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1072,
+      "evidence": "colour literal #3de0ff outside tokens (border on .laserPhone)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1074,
+      "evidence": "colour literal #0b2a2e outside tokens (background on .laserPhone)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1085,
+      "evidence": "colour literal #3de0ff outside tokens (border on .laserRing)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1118,
+      "evidence": "colour literal rgba(198, 255, 61, 0.18) outside tokens (text-shadow on .laserTitle)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1130,
+      "evidence": "colour literal #1f1f1f outside tokens (color on .race)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1189,
+      "evidence": "colour literal #3b4250 outside tokens (border on .racePhone)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1191,
+      "evidence": "colour literal #fff outside tokens (background on .racePhone)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1192,
+      "evidence": "colour literal rgba(120, 60, 20, 0.12) outside tokens (box-shadow on .racePhone)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1213,
+      "evidence": "colour literal rgba(59, 66, 80, 0.15) outside tokens (background on .raceTopMenu i)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1220,
+      "evidence": "colour literal rgba(59, 66, 80, 0.15) outside tokens (background on .raceHeader)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1226,
+      "evidence": "colour literal rgba(59, 66, 80, 0.15) outside tokens (background on .raceAmount)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1232,
+      "evidence": "colour literal rgba(59, 66, 80, 0.1) outside tokens (background on .raceRow)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1239,
+      "evidence": "colour literal rgba(59, 66, 80, 0.22) outside tokens (background on .racePay)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1248,
+      "evidence": "colour literal rgba(255, 106, 61, 0.6) outside tokens (border on .raceNav)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1250,
+      "evidence": "colour literal rgba(255, 106, 61, 0.14) outside tokens (background on .raceNav)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1257,
+      "evidence": "colour literal rgba(255, 106, 61, 0.6) outside tokens (background on .raceNav i)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1279,
+      "evidence": "colour literal rgba(31, 31, 31, 0.55) outside tokens (background on .raceDot)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1280,
+      "evidence": "colour literal rgba(255, 255, 255, 0.75) outside tokens (box-shadow on .raceDot)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1284,
+      "evidence": "colour literal #3b4250 outside tokens (border on .raceTap)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1332,
+      "evidence": "colour literal #ff6a3d outside tokens (border-color on .raceTapRevised)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1367,
+      "evidence": "colour literal rgba(31, 31, 31, 0.62) outside tokens (color on .raceCaption)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1377,
+      "evidence": "colour literal rgba(59, 66, 80, 0.14) outside tokens (background on .raceBar)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1389,
+      "evidence": "colour literal #ff6a3d outside tokens (background-color on .raceFillRevised)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1394,
+      "evidence": "colour literal rgba(59, 66, 80, 0.55) outside tokens (background-color on .raceFillOriginal)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1400,
+      "evidence": "colour literal rgba(255, 106, 61, 0.5) outside tokens (background-color on 0%, 24%)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1401,
+      "evidence": "colour literal rgba(255, 106, 61, 0.5) outside tokens (background-color on 26%, 34%)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1402,
+      "evidence": "colour literal rgba(255, 106, 61, 0.5) outside tokens (background-color on 36%, 44%)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1403,
+      "evidence": "colour literal rgba(255, 106, 61, 0.5) outside tokens (background-color on 46%, 51%)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1404,
+      "evidence": "colour literal #ff6a3d outside tokens (background-color on 54%, 98%)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1405,
+      "evidence": "colour literal rgba(255, 106, 61, 0.5) outside tokens (background-color on 100%)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1429,
+      "evidence": "colour literal #2fb37a outside tokens (fill on .raceCheck)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1430,
+      "evidence": "colour literal #fff outside tokens (stroke on .raceCheck)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1444,
+      "evidence": "colour literal #ff6a3d outside tokens (background on .racePill)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1445,
+      "evidence": "colour literal #fff outside tokens (color on .racePill)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.tsx",
+      "line": 38,
+      "evidence": "inline-style colour literal #f5f4ed",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\project-card-visual.tsx",
+      "line": 73,
+      "evidence": "colour literal from-[#0f1e47]/50 in a class on <div class=\"absolute inset-0 bg-gradient-to…\">",
+      "fix": "Lift the value into the token block (@theme or :root) and use its utility name"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\work\\work-row-preview.tsx",
+      "line": 95,
+      "evidence": "colour literal bg-[rgba(31,31,31,0.3)] in a class on <div class=\"absolute inset-0 bg-[rgba(31,31…\">",
+      "fix": "Lift the value into the token block (@theme or :root) and use its utility name"
+    },
+    {
+      "gate": "63",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\app\\page.tsx",
+      "line": 33,
+      "evidence": "arrow glued to the label \"→\" (<Link>)",
+      "fix": "A verb as the label; the link already says it goes somewhere"
+    },
+    {
+      "gate": "63",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\experiments\\experiment-card.tsx",
+      "line": 74,
+      "evidence": "arrow glued to the label \"Open →\" (<Link>)",
+      "fix": "A verb as the label; the link already says it goes somewhere"
+    },
+    {
+      "gate": "63",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\experiments\\experiments-canvas.tsx",
+      "line": 375,
+      "evidence": "middle-dot meta string \"drag to look around · cards move · arrow keys pan\"",
+      "fix": "Line breaks, columns or hairlines; one dot in a byline at most"
+    },
+    {
+      "gate": "63",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\work\\work-detail-shell.tsx",
+      "line": 30,
+      "evidence": "arrow glued to the label \"Next project →\" (<Link>)",
+      "fix": "A verb as the label; the link already says it goes somewhere"
+    },
+    {
+      "gate": "67",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\about\\about-bio.tsx",
+      "line": 323,
+      "evidence": "uppercase tracked 0.1em on <button class=\"mx-[0.1em] inline-flex min-w-[1…\">",
+      "fix": "Sentence case in the body face, a step smaller, untracked: drop uppercase and the tracking-* class"
+    },
+    {
+      "gate": "67",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\experiments\\experiment-detail-legacy-shell.tsx",
+      "line": 91,
+      "evidence": "\"Role\" uppercase at 14px on <dt class=\"text-label uppercase text-text-…\">",
+      "fix": "Sentence case in the body face, a step smaller, untracked: drop uppercase and the tracking-* class"
+    },
+    {
+      "gate": "67",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\experiments\\experiment-detail-legacy-shell.tsx",
+      "line": 95,
+      "evidence": "\"Team\" uppercase at 14px on <dt class=\"text-label uppercase text-text-…\">",
+      "fix": "Sentence case in the body face, a step smaller, untracked: drop uppercase and the tracking-* class"
+    },
+    {
+      "gate": "67",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\experiments\\experiment-detail-legacy-shell.tsx",
+      "line": 99,
+      "evidence": "\"Timeline\" uppercase at 14px on <dt class=\"text-label uppercase text-text-…\">",
+      "fix": "Sentence case in the body face, a step smaller, untracked: drop uppercase and the tracking-* class"
+    },
+    {
+      "gate": "67",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\experiments\\experiment-detail-legacy-shell.tsx",
+      "line": 103,
+      "evidence": "\"Skills\" uppercase at 14px on <dt class=\"text-label uppercase text-text-…\">",
+      "fix": "Sentence case in the body face, a step smaller, untracked: drop uppercase and the tracking-* class"
+    },
+    {
+      "gate": "67",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\experiments\\experiments-canvas.tsx",
+      "line": 430,
+      "evidence": "uppercase at 7.2px tracked 0.13em on <motion class=\"absolute flex h-14 w-14 items-c…\">",
+      "fix": "Sentence case in the body face, a step smaller, untracked: drop uppercase and the tracking-* class"
+    },
+    {
+      "gate": "67",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\experiments\\experiments-canvas.tsx",
+      "line": 597,
+      "evidence": "uppercase at 6.08px tracked 0.12em on <span class=\"flex h-10 w-10 items-center jus…\">",
+      "fix": "Sentence case in the body face, a step smaller, untracked: drop uppercase and the tracking-* class"
+    },
+    {
+      "gate": "67",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\projects\\project-detail-shell.tsx",
+      "line": 522,
+      "evidence": "\"Role\" uppercase at 14px on <dt class=\"text-label uppercase text-text-…\">",
+      "fix": "Sentence case in the body face, a step smaller, untracked: drop uppercase and the tracking-* class"
+    },
+    {
+      "gate": "67",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\projects\\project-detail-shell.tsx",
+      "line": 526,
+      "evidence": "\"Team\" uppercase at 14px on <dt class=\"text-label uppercase text-text-…\">",
+      "fix": "Sentence case in the body face, a step smaller, untracked: drop uppercase and the tracking-* class"
+    },
+    {
+      "gate": "67",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\projects\\project-detail-shell.tsx",
+      "line": 530,
+      "evidence": "\"Timeline\" uppercase at 14px on <dt class=\"text-label uppercase text-text-…\">",
+      "fix": "Sentence case in the body face, a step smaller, untracked: drop uppercase and the tracking-* class"
+    },
+    {
+      "gate": "67",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\projects\\project-detail-shell.tsx",
+      "line": 534,
+      "evidence": "\"Skills\" uppercase at 14px on <dt class=\"text-label uppercase text-text-…\">",
+      "fix": "Sentence case in the body face, a step smaller, untracked: drop uppercase and the tracking-* class"
+    },
+    {
+      "gate": "67",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 527,
+      "evidence": ".sceneLabel: uppercase tracked 0.2em in a label role",
+      "fix": "Labels, captions, table heads, nav links and meta are the body face (or the theme's label face), a step smaller, sentence case, untracked"
+    },
+    {
+      "gate": "67",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\work\\work-detail-shell.tsx",
+      "line": 204,
+      "evidence": "\"Role\" uppercase at 14px on <dt class=\"text-label uppercase text-text-…\">",
+      "fix": "Sentence case in the body face, a step smaller, untracked: drop uppercase and the tracking-* class"
+    },
+    {
+      "gate": "67",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\work\\work-detail-shell.tsx",
+      "line": 208,
+      "evidence": "\"Team / Org\" uppercase at 14px on <dt class=\"text-label uppercase text-text-…\">",
+      "fix": "Sentence case in the body face, a step smaller, untracked: drop uppercase and the tracking-* class"
+    },
+    {
+      "gate": "67",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\work\\work-detail-shell.tsx",
+      "line": 212,
+      "evidence": "\"Timeline\" uppercase at 14px on <dt class=\"text-label uppercase text-text-…\">",
+      "fix": "Sentence case in the body face, a step smaller, untracked: drop uppercase and the tracking-* class"
+    },
+    {
+      "gate": "67",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "src\\components\\work\\work-detail-shell.tsx",
+      "line": 216,
+      "evidence": "\"Skills / Tools\" uppercase at 14px on <dt class=\"text-label uppercase text-text-…\">",
+      "fix": "Sentence case in the body face, a step smaller, untracked: drop uppercase and the tracking-* class"
+    },
+    {
+      "gate": "28b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "src\\components\\experiments\\experiment-detail-legacy-shell.tsx",
+      "line": 72,
+      "evidence": "video without poster",
+      "fix": "Add a poster frame; guard: below the fold and not the LCP"
+    },
+    {
+      "gate": "28b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "src\\components\\projects\\project-detail-shell.tsx",
+      "line": 504,
+      "evidence": "video without poster",
+      "fix": "Add a poster frame; guard: below the fold and not the LCP"
+    },
+    {
+      "gate": "28b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "src\\components\\ui\\project-card-visual.tsx",
+      "line": 60,
+      "evidence": "video without poster",
+      "fix": "Add a poster frame; guard: below the fold and not the LCP"
+    },
+    {
+      "gate": "28b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "src\\components\\work\\work-row-preview.tsx",
+      "line": 68,
+      "evidence": "video without poster",
+      "fix": "Add a poster frame; guard: below the fold and not the LCP"
+    },
+    {
+      "gate": "28a",
+      "grade": "WARN",
+      "tier": "floor",
+      "file": "src\\components\\messages\\note-card.tsx",
+      "line": 54,
+      "evidence": "lazy-loaded first image (likely LCP)",
+      "fix": "fetchpriority=high on the LCP element"
+    },
+    {
+      "gate": "29",
+      "grade": "WARN",
+      "tier": "reflex",
+      "file": "src\\components\\layout\\site-header.tsx",
+      "line": 72,
+      "evidence": "glass: backdrop-blur over bg-background/80 on <header class=\"sticky top-0 z-30 border-b bord…\">",
+      "fix": "Solid or grained surface; elevation by lightness, shadows with offset and blur"
+    },
+    {
+      "gate": "29",
+      "grade": "WARN",
+      "tier": "reflex",
+      "file": "src\\components\\messages\\messages.module.css",
+      "line": 38,
+      "evidence": "glass panel: backdrop-filter blur over a translucent white on .tape",
+      "fix": "Solid or grained surface; elevation by lightness"
+    },
+    {
+      "gate": "29",
+      "grade": "WARN",
+      "tier": "reflex",
+      "file": "src\\components\\messages\\note-composer.tsx",
+      "line": 156,
+      "evidence": "glass: backdrop-blur-[2px] over bg-foreground/25 on <motion class=\"absolute inset-0 cursor-default…\">",
+      "fix": "Solid or grained surface; elevation by lightness, shadows with offset and blur"
+    },
+    {
+      "gate": "40",
+      "grade": "WARN",
+      "tier": "floor",
+      "file": "src\\components\\ui\\logo-tile.module.css",
+      "line": 1445,
+      "evidence": "2.85:1 < 4.5:1 on .racePill",
+      "fix": "Raise the contrast to threshold"
+    },
+    {
+      "gate": "54",
+      "grade": "WARN",
+      "tier": "floor",
+      "file": "src\\app\\writing\\page.tsx",
+      "line": 47,
+      "evidence": "section labelled by <displayheading> with no heading element",
+      "fix": "Promote it to <h2>; a label doing heading duty should be a heading"
+    },
+    {
+      "gate": "F16",
+      "grade": "WARN",
+      "tier": "finish",
+      "file": "src\\app\\globals.css",
+      "line": 1,
+      "evidence": "browser surfaces unthemed: ::selection",
+      "fix": "Theme the parts you did not draw from the palette"
+    }
+  ]
+}
