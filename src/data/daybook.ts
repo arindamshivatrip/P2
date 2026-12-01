@@ -61,11 +61,12 @@ export const daybook: Project = {
       type: "text",
       body: [
         "Daybook is a planner I built for myself. It runs on an $87 off-lease HP mini PC on my desk, works in the browser and as a phone app, syncs focus time to Google Calendar, and puts what I am doing now and what comes next on a jailbroken Kindle that sits next to my keyboard.",
-        "Most planners are good at recording what you meant to do. I wanted one that also helps with the parts that usually go wrong: getting started, coming back after an interruption, and looking at the day afterwards without pretending it went to plan. **The design is grounded in research on adult ADHD and planning support, and the approval of each day's plan stays with me.**"
+        "Most planners are good at recording what you meant to do. I wanted one that also helps with the parts that usually go wrong: getting started, coming back after an interruption, and looking at the day afterwards without pretending it went to plan.",
+        "**The design is grounded in research on adult ADHD and planning support, and the approval of each day's plan stays with me.**"
       ],
       inlineMedia: [
         {
-          afterParagraph: 2,
+          afterParagraph: 3,
           media: {
             kind: "image",
             src: `${mediaPath}/calendar-week.jpg`,
@@ -119,10 +120,10 @@ export const daybook: Project = {
           afterParagraph: 6,
           media: {
             kind: "image",
-            src: `${mediaPath}/daily-review-phone.jpg`,
+            src: `${mediaPath}/daily-review-phone-wide.jpg`,
             alt: "Daybook's daily review on a phone, comparing the adopted baseline with recorded focus intervals using synthetic data",
-            width: 390,
-            height: 844
+            width: 1600,
+            height: 900
           },
           caption: "The daily review on a phone, with synthetic data. The percentage describes timing overlap, not productivity."
         }

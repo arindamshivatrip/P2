@@ -98,7 +98,7 @@ For new projects, collect a pitch, date and context, team and role, technical de
 
 ## Completed
 
-- [x] **New case studies (Dec 2026).** Piano Pal, Daybook, Trove and Social Sprints are in Work, with Ask Ari starters and knowledge. Social Sprints is the SVSD entry. Daybook needs a real photo of the Kindle on the desk when one exists.
+- [x] **New case studies (Dec 2026).** Piano Pal, Daybook and Trove are in Work (Piano Pal and Daybook in the top tier) and Social Sprints is in Experiments, with Ask Ari starters and knowledge. Social Sprints is the SVSD entry. Daybook needs a real photo of the Kindle on the desk when one exists.
 
 - [x] **Mobile homepage first paint.** Chrome at 4× CPU confirmed the headline, intro, CTA, and Selected Work heading are visible with external scripts held. The previews keep their posters and start playback when nearly fully visible. Local production Lighthouse LCP improved from 3.7 s to 3.4 s with zero preview video requests at startup. [Before and after](audit/portfolio-2026-11-26/README.md#mobile-homepage-first-paint)
 - [x] **Mobile navigation (F3).** Escape closes the menu and returns focus to its toggle. Tab follows link order, and leaving the header closes the menu. Verified at 320 and 390 px. [Keyboard checks](audit/portfolio-2026-11-26/menu-hero-browser-verification.json) · [Hallmark rerun](audit/portfolio-2026-11-26/hallmark-menu-hero.txt)
