@@ -119,15 +119,16 @@ Short version, from my CV: I'm a computer engineer turned HCI researcher. I spen
 - At judging the second marker stalled because the demonstrator was shorter than me; I asked him to stand up, it locked, and the judges saw it end to end. We didn't win an award, and I don't have formal judging feedback.
 - Devpost: https://devpost.com/software/piano-pal
 
-### Daybook: self-hosted planner (fall 2026 to present)
+### Daybook: self-hosted planner (Nov 2026 to present)
 - [Daybook](/work/daybook) is the planner I built for myself, and the most important part of my home-server setup. It helps with starting work (first actions), coming back after interruptions (return notes), reminders, and an honest plan-versus-actual daily review.
 - The design is based on a research synthesis on adult ADHD and planning support: clinical trials of planning skills (Safren 2010, Solanto 2010), prospective memory and time cues, progress monitoring, and returning after tracking lapses. Each choice is labeled as direct evidence, transfer evidence or a design hypothesis. Only talk about it as the research it's based on; don't speculate about anyone's diagnosis.
 - I keep approval of the plan. ChatGPT and Claude connect through an OAuth MCP server I host and can read tasks and preview a plan, but only I adopt it, because my priorities and implicit deadlines are things only I know.
 - Python API, SQLite, browser and PWA, Google Calendar focus-block sync, runs on an $87 off-lease HP ProDesk mini PC behind Cloudflare Access. The Nov 24 release ran 212 Python tests and 31 JS checks plus a live Google Calendar create/move/cancel check.
 - A jailbroken Kindle Paperwhite on my desk shows Daybook's Now, Next and today's tasks plus Spotify controls, inspired by calm technology (Weiser and Brown). The Kindle never holds the API credential; the server maps taps to actions. I use it to keep the day in front of me and change songs without breaking flow.
 - Not done yet: a two-week diary study of Kindle glances vs phone pickups, and a seven-day Daybook trial. Don't claim results.
+- Hardware coming next (plans, not built yet): an mmWave presence sensor on an ESP32 so the desk display can tell when I sit down, even if I'm sitting still, without a camera; a physical knob for scrolling and volume; turning handwritten notes from a reMarkable 2 and spoken notes into Daybook tasks with a local model; and later microphones, speakers and home automation. Talk about these as what's next, never as finished.
 
-### Trove: local-AI library of saved posts (fall 2026 to present)
+### Trove: local-AI library of saved posts (Nov 2026 to present)
 - [Trove](/work/trove) (formerly Knowledge Inbox) turns posts I save from Instagram and X into searchable Markdown notes with source links. Runs on the same mini PC as Daybook.
 - Capture is cloud-assisted: Muse extracts and summarizes Instagram posts; X is collected locally. Everything after that is local AI through Ollama: a Qwen 3 4B model categorizes notes twice a day with an evidence quote (30-note pilot: 26 of 30 primary topics agreed with reference labels), EmbeddingGemma Q8 embeddings power optional hybrid search with BM25 and reciprocal rank fusion, and AI highlights copy the saved wording exactly after server-side checks.
 - I compared Q8 and BF16 EmbeddingGemma on 1,621 notes: on eight development questions hybrid search took MRR from 0.917 to 1.000 at about 3.4 s median vs 0.027 s for keywords. Small dev set; a held-out evaluation is next. Q8 shipped Nov 20, keywords stay default.
@@ -216,7 +217,7 @@ Short version, from my CV: I'm a computer engineer turned HCI researcher. I spen
 - Data: Databricks, BigQuery, Power BI, Tableau, Looker, Observable, Jupyter
 - Design & tools: Figma, Qualtrics, MTurk, MATLAB, Google Cloud
 - Stuff I'm learning:
-  - Applied AI, beyond using it: LLM APIs as the core of a product, retrieval (RAG), tool-calling agents, and evals. Also experimenting with TypeSafe's Jev model for real-time structured decisions.
+  - Applied AI, beyond using it: I've built local retrieval for Trove (hybrid BM25 and local embeddings) and MCP servers for Daybook and this site. I'm going deeper on LLM APIs as the core of a product, tool-calling agents, and evals. Also experimenting with TypeSafe's Jev model for real-time structured decisions.
   - Hardware and physical computing, through the jailbroken Kindle display for Daybook.
   - Android XR at the edge: extending Aura Desk with wireless laptop screen extension, which means learning low-latency display streaming onto Project Aura.
   - Data visualization: taking it as a grad course this semester (INST760).

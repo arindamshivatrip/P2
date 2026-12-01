@@ -32,12 +32,12 @@ export const trove: Project = {
     teamType: "solo",
     year: "2026",
     sortDate: "2026-11-20",
-    dateRange: "Fall 2026 – Present"
+    dateRange: "Nov 2026 – Present"
   },
   detailMetadata: {
     role: "Solo designer and developer",
     team: "Independent",
-    timeline: "Fall 2026 to present",
+    timeline: "November 2026 to present",
     skills
   },
   categories: ["AI Systems", "Engineering", "Data"],

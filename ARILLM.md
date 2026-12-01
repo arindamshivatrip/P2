@@ -93,7 +93,7 @@ New project page? Add 2 or 3 questions for its slug in `starters.ts` (and keywor
 
 - Add the model vars and the Upstash vars in Vercel, then redeploy.
 - Delete the old Gemini key that appeared in an earlier screenshot, if not done already.
-- After Immersed the Bay (November 2026), update its section in `ari.md`.
+- Immerse the Bay (November 2026) is over. Its Piano Pal section in `ari.md` is already written.
 - Optional: add what INST346 covers and what you do as its TA to `ari.md`. Right now the bot only knows that you're the TA.
 - Optional: add the Pico game jam to `ari.md`, then give it starters in `starters.ts`.
 - Optional: say what you actually do about the delegation weakness. The bot improvises "it's something I'm working on."

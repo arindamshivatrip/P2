@@ -70,7 +70,7 @@ ChatProvider       ───┘   + pageContext     2. build system prompt      
 - Removed or corrected things the kit or CV got wrong:
   - No AR experience at L'Oréal (it came from the kit, not the CV).
   - INST346 TA role: first removed by mistake, then added back on 2026-10-15 (Ari is the current TA).
-  - Immersed the Bay is upcoming (November 2026), not attended.
+  - Immersed the Bay is upcoming (November 2026), not attended. (Update Dec 2026: Immerse the Bay ran Nov 13 to 15 and is over. Ari's team built Piano Pal there, with no award.)
 - Off-limits topics: salary, visa / work authorization, phone number, personal life, unreleased Project Aura details, and confidential L'Oréal / SP Digital details.
 
 ### Phase 1: route, prompt, streaming
@@ -155,7 +155,7 @@ All listed in `.env.example` with blank values. The real values live only in `.e
 - Optional: read `content/voice.md` once more and tweak anything that doesn't sound right.
 - Optional: add the Pico game jam to `ari.md` if you want the bot to talk about it, then add its starters back in `starters.ts`.
 - Optional: say what you actually do about the delegation weakness. The bot currently improvises a closing line about "working on it."
-- After Immersed the Bay (November 2026), update its section in `ari.md` with what you built.
+- After Immersed the Bay (November 2026), update its section in `ari.md` with what you built. (Update Dec 2026: Immerse the Bay ran Nov 13 to 15 and is over. The Piano Pal section in `ari.md` already covers it.)
 
 ### Nice to have (not in the kit)
 - Migrate `next lint` to the ESLint CLI before Next.js 16 removes it.
