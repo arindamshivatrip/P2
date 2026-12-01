@@ -8,16 +8,16 @@ export const pianoPal: Project = {
   id: "piano-pal",
   slug: "piano-pal",
   title: "Piano Pal",
-  subtitle: "Can AR glasses teach piano without hiding the piano?",
+  subtitle: "What if you could take your piano teacher everywhere you go?",
   oneLiner:
-    "An AR piano teacher for XREAL Aura that locks onto a real keyboard, lights up the next key and finger, and coaches you between attempts. Built at Immerse the Bay 2026.",
+    "An AR piano teacher on XREAL Aura glasses that turns a real keyboard into the lesson: the next key and finger light up on the piano, it listens to what you play, and a voice coach helps between attempts.",
   summary:
-    "Piano Pal is a four-person Immerse the Bay 2026 project for XREAL Aura and a real Yamaha P71. I came up with the idea and built the overlay and calibration that lock the virtual keyboard onto the physical one, along with hand occlusion, fingering cues and the hand-tracked menu.",
+    "Piano Pal is an AR piano teacher I came up with and built with Jordan Muniz, Canady Mitchem and Nehemiah Oginni at Immerse the Bay 2026. You keep your eyes on a real Yamaha P71 while the glasses show the score, the next key and finger, and a coach that knows exactly how you just played.",
   section: "work",
   visibility: "public",
   entryType: "hackathon",
   projectTypeLine: "Android XR App • Hackathon Project",
-  role: "Original concept, overlay and calibration, XR interaction",
+  role: "Original concept, spatial computing and AR systems",
   meta: {
     org: "Immerse the Bay 2026, Stanford",
     team: ["Arindam Tripathi", "Jordan Muniz", "Canady Mitchem", "Nehemiah Oginni"],
@@ -28,7 +28,7 @@ export const pianoPal: Project = {
     location: "Stanford, CA"
   },
   detailMetadata: {
-    role: "Original concept, overlay and calibration, XR interaction",
+    role: "Original concept, spatial computing and AR systems",
     team: "Arindam Tripathi, Jordan Muniz, Canady Mitchem, and Nehemiah Oginni",
     timeline: "Immerse the Bay hackathon, November 13 to 15, 2026",
     skills
@@ -60,8 +60,8 @@ export const pianoPal: Project = {
       title: "Overview",
       type: "text",
       body: [
-        "Piano Pal is an AR piano teacher for XREAL Aura glasses. It locks a virtual keyboard onto a real Yamaha P71, shows which key to press and which finger to use, listens to what you play over MIDI, and gives spoken coaching between attempts. Jordan Muniz, Canady Mitchem, Nehemiah Oginni and I built it in 36 hours at Immerse the Bay 2026 at Stanford.",
-        "The idea was mine, and so was the part that makes it feel like it belongs on the piano: the overlay and the calibration that put it in the right place, plus hand occlusion, fingering cues and the hand-tracked menu."
+        "Piano Pal is an AR piano teacher that lives on the instrument. You wear XREAL Aura glasses at a real Yamaha P71, and the lesson appears where your hands already are: a floating score above the keys, the next key lit up on the keyboard, the finger that should play it, and a coach you can talk to. The piano reports every note over MIDI, so the app knows exactly what you played and how close you were.",
+        "I came up with the idea and built it with Jordan Muniz, Canady Mitchem and Nehemiah Oginni over 36 hours at Immerse the Bay 2026, Stanford's XR hackathon. Everyone who tried it, from other hackers to the judges, picked up Für Elise really quickly."
       ],
       inlineMedia: [
         {
@@ -73,68 +73,45 @@ export const pianoPal: Project = {
             title: "One-minute walkthrough of Piano Pal on XREAL Aura",
             controls: true
           },
-          caption: "One-minute walkthrough recorded through the glasses: calibration, guided lesson, coaching and Free Play."
+          caption: "One-minute walkthrough recorded through the glasses: setup, a guided lesson, coaching and Free Play."
         }
       ]
     },
     {
       id: "problem-and-motivation",
-      title: "What were we trying to solve?",
+      title: "Why build a piano teacher into glasses?",
       type: "text",
       body: [
-        "Learning from a screen pulls your eyes away from the instrument. You read a note on a tablet, look down to find the key, look back up, and lose your place.",
-        "Optical see-through glasses let us keep the real piano and your real hands in view while placing the score above the keys and the next key right on the keyboard. The goal was to connect three things a learner usually has to translate in their head: the note on the page, the physical key, and the finger that should press it."
+        "Most people learning on their own practice from a screen or a book. You read a note, look down to find the key, look back up, and lose your place, and nobody tells you that bar three keeps going wrong in the same spot. A teacher fixes that by sitting next to you, pointing at the keys, and noticing what you actually played, but a teacher is not there for every practice session.",
+        "Optical see-through glasses let us put that kind of guidance on the real instrument. You keep seeing your own hands and the real keys, and the glasses add the parts a teacher would point at: the note on the page, the key it maps to, and the finger that should press it. With the piano reporting every note, the app can also notice what a teacher would notice and respond to it right away. That combination, real instrument, real hands, and feedback grounded in what you just played, is what we set out to build."
       ]
     },
     {
-      id: "calibration",
-      title: "How did the overlay find the piano?",
+      id: "what-it-does",
+      title: "What is a lesson like?",
       type: "text",
       body: [
-        "Reframed, my thesis project, already uses image recognition to anchor content to real objects, so markers felt like a natural direction. Getting there took several rounds.",
-        "### From two pinches to four",
-        "Because keyboard geometry is standard, the 88-key overlay can be generated directly once you know where the ends are. The first version asked you to pinch the two end keys. In testing, one bad pinch pair saved a scale of 0.05 and nearly reversed the keyboard, and a stray pinch in mid-air could overwrite a good fit. Moving to four pinches, two at each end and one hand at a time, let the app fit the depth and tilt of the keys as well as the span, and span and order checks caught the bad pairs. Device logs also showed that people read \"front\" and \"back\" differently, so the prompts became \"far\" and \"near\" and the app accepts either order.",
-        "### Then printed markers",
-        "Pinching four points is slow, so I moved the main path to two printed 33 mm ArUco markers placed behind the lowest and highest keys. The app waits for at least 30 steady samples over 1.2 seconds within 10 mm, rejects any fit whose span falls outside 1.18 to 1.32 m, and keeps the keyboard hidden while scanning so it cannot cover the lock cue. In one run on the glasses, a scan locked in about six seconds, and rescans moved the overlay by 8 to 16 mm, mostly at the high end. Pinching stays as the fallback if camera permission is denied, the tracker does not start, or no marker shows up within 45 seconds.",
-        "I also tried custom markers so nobody would have to print anything, and recognizing both ends from an image of the whole piano. The custom markers did not work well, and there was no time left to chase the whole-piano version."
+        "### Guided Lesson",
+        "Each new measure is taught right hand first, then left hand, then both, with a count-in and a tempo ladder of 50, 75 and 100 percent. Piano Pal tracks accuracy, timing, missed notes and hesitation, moves you on when you play it cleanly, and builds focused practice around the measures that keep tripping you up. If you turn on fingering, the finger that should play glows with its number and pulses when you press the key.",
+        "### A coach that knows how you played",
+        "Between attempts, a summary of the run goes to an AI coach, which explains in a sentence or two what went wrong or what to try next, for example that bar three dropped a note and should be played a little faster. Say \"Hey teacher\" and you can ask it questions, ask for a song's sheet music, or control the lesson by voice. The score and the app stay in charge of the notes and the progression, and the coach does the talking.",
+        "### Free Play",
+        "In Free Play you just play. Piano Pal recognizes chords, estimates the key you are in, checks how steady your rhythm is, and recognizes the openings of songs in its 37-song library, so it can say that the melody you are playing is Ode to Joy in C major. There is also a mode with the visuals turned off, where all the guidance is spoken."
       ],
       inlineMedia: [
         {
-          afterParagraph: 1,
+          afterParagraph: 4,
           media: {
             kind: "image",
-            src: `${mediaPath}/still-calibrate.jpg`,
-            alt: "A printed ArUco marker taped behind the end of a Yamaha keyboard, seen through the glasses",
+            src: `${mediaPath}/still-coach.jpg`,
+            alt: "Floating score with measures colored green and orange to show which ones need work, with tempo and accuracy feedback below",
             width: 1600,
             height: 900
           },
-          caption: "A printed marker behind the end key, which the glasses lock onto during calibration."
+          caption: "After a run, the score marks the measures that need another pass."
         },
         {
-          afterParagraph: 5,
-          media: {
-            kind: "image",
-            src: `${mediaPath}/calibration-flow.png`,
-            alt: "Flow diagram of calibration: lock the left marker, lock the right marker, fit with saved offsets, or fall back to four pinches",
-            width: 2256,
-            height: 808
-          },
-          caption: "Markers first, with the four-pinch fit as the fallback."
-        }
-      ]
-    },
-    {
-      id: "readability",
-      title: "What made the overlay readable on Aura?",
-      type: "text",
-      body: [
-        "Aura's display is additive, so dark colors disappear and dim ones barely register against a real room. My first idle keys were nearly invisible. Bright outlines for every key and filled highlights for the target key worked far better, and the score uses standard dark notation on a bright strip so it reads like real sheet music.",
-        "The other problem was that virtual keys drew on top of your fingers, which makes it hard to tell where your hand actually is. I added a depth-only tracked hand mesh so the real hand hides the guides behind it. A soft-mask version and a depth-map approach were both slower or blurrier at finger scale, so I set them aside.",
-        "Fingering shows a number on the fingertip that should play, a badge on the key, and a short pulse when you press it. It is off by default each launch, with a one-time explanation the first time you turn it on."
-      ],
-      inlineMedia: [
-        {
-          afterParagraph: 2,
+          afterParagraph: 6,
           media: {
             kind: "image",
             src: `${mediaPath}/still-keys.jpg`,
@@ -142,55 +119,35 @@ export const pianoPal: Project = {
             width: 1600,
             height: 900
           },
-          caption: "Bright outlines read on an additive display; the target key fills in."
+          caption: "The overlay sits on the real keys, and your real hands stay in front of it."
         }
       ]
     },
     {
-      id: "controls",
-      title: "How do you control it with your hands on the keys?",
+      id: "how-we-built-it",
+      title: "How did we build it in 36 hours?",
       type: "text",
       body: [
-        "Nehemiah built the first radial menu, which opened from a dot on the left hand. I rebuilt it to follow the back of the left hand, so you poke it with your right index finger, pull back, and poke an action. Restart and recalibrate ask for a second confirmation so a stray touch cannot throw away a good fit.",
-        "We tried right-index swipes first. On the glasses they opened the confirmation but did not reliably register the choice, so I moved to direct pokes. They worked much better, although a finger can still pass through a button without the touch registering, which is why clear feedback on every press matters so much."
+        "We split the app into layers so four people could build at once and meet in one shared Unity scene running on the Aura puck.",
+        "Jordan built the bridge to the piano over USB MIDI, the real-time evaluator, the sheet display, the lesson flow, and the audio-clock scheduling that keeps the count-in steady when the frame rate dips. Canady built the conversational coach, the speech and \"Hey teacher\" interaction, the teaching policies for when the coach speaks and how much it says, and the Free Play analysis. Nehemiah built the song library and the pipeline that turns MIDI into engraved sheet strips, the coach orb that shows when it is listening, thinking or speaking, and the first version of the menu.",
+        "I owned the spatial side: the 88-key overlay and getting it to sit on the real piano, the rendering that keeps it readable on Aura's see-through display, hand occlusion so your real fingers hide the guides behind them, the fingering cues, and the hand-tracked menu you poke on the back of your left hand.",
+        "### Making the overlay land on a real piano",
+        "Lining up a virtual keyboard with a real one turned out to be the hardest part of the build. Pinching the two end keys was quick but one bad pinch could flip or shrink the whole keyboard, and four pinches were more accurate but slow. Reframed, my thesis project, already uses image recognition to anchor things to real objects, so I moved setup to two small printed markers behind the lowest and highest keys, with a size check that rejects a bad lock and pinching as the fallback. In one test the scan locked in about six seconds."
       ],
       inlineMedia: [
         {
-          afterParagraph: 2,
+          afterParagraph: 5,
           media: {
             kind: "image",
-            src: `${mediaPath}/still-menu.jpg`,
-            alt: "Hand-tracked radial menu with Free Play, Restart Lesson and Recalibrate Piano buttons floating over the back of the left hand",
+            src: `${mediaPath}/still-calibrate.jpg`,
+            alt: "A printed marker taped behind the end of a Yamaha keyboard, seen through the glasses",
             width: 1600,
             height: 900
           },
-          caption: "The wrist menu, poked with the other hand's index finger."
-        }
-      ]
-    },
-    {
-      id: "the-lesson",
-      title: "How does a lesson work?",
-      type: "text",
-      body: [
-        "Jordan built the MIDI connection, the real-time evaluator, the sheet display and the lesson flow. Each new measure is taught right hand, then left hand, then both, with a count-in and a tempo ladder of 50, 75 and 100 percent. To pass, you need at least 90 percent correct on the first try, within 15 percent of the target tempo, and no problem measures; three misses step the tempo down.",
-        "Canady built the voice coach, the curriculum and Free Play. Between attempts, a summary of the run goes to the coach, which explains what went wrong or suggests what to try next, while the score and the app stay in charge of the notes and the progression. Nehemiah built the song database, the MIDI import that generates the sheet strips, and the coach orb that shows when it is listening, thinking or speaking.",
-        "The loop that judges your playing in real time is separate from the coach, and the lesson carries on with built-in feedback if the cloud coach is unavailable."
-      ],
-      inlineMedia: [
-        {
-          afterParagraph: 2,
-          media: {
-            kind: "image",
-            src: `${mediaPath}/still-coach.jpg`,
-            alt: "Floating score with measures colored green and orange to show which ones need work",
-            width: 1600,
-            height: 900
-          },
-          caption: "The score marks measures that need another pass."
+          caption: "A printed marker behind the end key, which the glasses lock onto during setup."
         },
         {
-          afterParagraph: 3,
+          afterParagraph: 5,
           media: {
             kind: "image",
             src: `${mediaPath}/realtime-vs-coach-loop.png`,
@@ -198,16 +155,17 @@ export const pianoPal: Project = {
             width: 2256,
             height: 1012
           },
-          caption: "The performance loop runs on its own; coaching happens between attempts."
+          caption: "The performance loop that judges your playing runs separately from the coach."
         }
       ]
     },
     {
       id: "judging",
-      title: "What happened at judging?",
+      title: "How did people react?",
       type: "text",
       body: [
-        "The judges saw the whole thing live, end to end, with our video looping beside the table. The one hiccup was calibration. I am taller than the person who was running our demos, and the scan got stuck on the second marker for him. I asked him to stand up, it picked up, and the lesson ran from there. The judges were surprised by how well it worked."
+        "Everyone who tried it loved it. Other hackers, the judges, and Jordan's friends who play piano all sat down at the P71, put on the glasses, and were picking up Für Elise really quickly, following the lit keys and the coach instead of a sheet of paper. The judges were surprised by how well it worked.",
+        "The judges saw it live, end to end, with our video looping beside the piano. Setup was the one hiccup: I am taller than the person who was running our demos, and the scan got stuck on the second marker for him. I asked him to stand up, it locked, and the lesson ran from there."
       ]
     },
     {
@@ -215,7 +173,8 @@ export const pianoPal: Project = {
       title: "Reflection",
       type: "reflection",
       body: [
-        "The judging moment taught me more than any of my own tests. Most of our calibration testing had been done by the people who built it, and the setup needs to work for whoever sits at the piano. If I took it further, I would test acquisition across different heights, seating and lighting, try a printed mounting template so the markers always land in the same place, and come back to whole-piano recognition with a proper baseline."
+        "What I am proudest of is that the whole loop works as one thing. You press a key, the glasses respond on the piano, the run is evaluated, the next round of practice adapts, and the coach talks about the exact bar you struggled with, all from the same musical context.",
+        "If we kept going, the next steps would be connecting the full song library to guided lessons, covering more fingering and notation, supporting other keyboards, and letting learners choose how much guidance they see. Judging also showed me that setup has to work for whoever sits at the piano, not just the people who built it, so I would test it with people of different heights and in different rooms before anything else."
       ]
     }
   ]

@@ -111,10 +111,11 @@ Short version, from my CV: I'm a computer engineer turned HCI researcher. I spen
 - Link: [/work/niantic-spatial-ar](/work/niantic-spatial-ar)
 
 ### Piano Pal: AR piano teacher at Immerse the Bay 2026 (Nov 13 to 15, 2026, Stanford)
-- [Piano Pal](/work/piano-pal) is an AR piano teacher for XREAL Aura on a real Yamaha P71. It locks a virtual keyboard onto the real one, shows the next key and finger, checks what you play over USB MIDI, and gives spoken coaching between attempts. Guided Lesson and Free Play modes.
+- [Piano Pal](/work/piano-pal) ("what if you could take your piano teacher everywhere you go?") is an AR piano teacher for XREAL Aura on a real Yamaha P71. It locks a virtual keyboard onto the real one, shows the next key and finger, checks what you play over USB MIDI, and gives spoken coaching between attempts. Guided Lesson and Free Play modes.
 - Team of four at Immerse the Bay, Stanford's XR hackathon: me, Jordan Muniz, Canady Mitchem and Nehemiah Oginni. The idea was mine.
 - What I built: the 88-key overlay and all the calibration (two pinches, then four pinches, then two printed ArUco markers with a 1.18 to 1.32 m span check and pinch fallback), hand occlusion so your real hand hides the guides, fingering cues, the hand-tracked wrist menu rebuild, onboarding, and the demo video scaffolding. One marker scan locked in about six seconds on the glasses; rescans moved 8 to 16 mm.
 - Jordan built MIDI, the real-time evaluator, the sheet display and the lesson flow. Canady built the voice coach, curriculum and Free Play. Nehemiah built the song database, MIDI import and the coach orb, plus the original radial menu.
+- People loved it: other hackers, the judges, and Jordan's piano-playing friends all tried it and picked up Für Elise really quickly with the lit keys and the coach.
 - At judging the second marker stalled because the demonstrator was shorter than me; I asked him to stand up, it locked, and the judges saw it end to end. We didn't win an award, and I don't have formal judging feedback.
 - Devpost: https://devpost.com/software/piano-pal
 
