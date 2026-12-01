@@ -134,7 +134,7 @@ Short version, from my CV: I'm a computer engineer turned HCI researcher. I spen
 - Owner-only through Cloudflare Access since Nov 29.
 
 ### Social Sprints: SVSD design competition (Oct 2026)
-- [Social Sprints](/work/social-sprints) is a storytelling companion for friend groups who only catch up every few months: save stories as face-down coasters, gather by bumping phones or sliding in on a call, a spinner picks whose turn it is, and that person chooses a coaster or passes.
+- [Social Sprints](/experiments/social-sprints) is a storytelling companion for friend groups who only catch up every few months: save stories as face-down coasters, gather by bumping phones or sliding in on a call, a spinner picks whose turn it is, and that person chooses a coaster or passes.
 - Team of three: me, Ritvi Warrier and Ananya Sarangi. I built the playable three.js prototype (3D coasters, persona switching, deployment) and the landing page. Ritvi did the first information architecture and the spinner animation; Ananya built the story-detail layout and refined gather, reveal and selection.
 - We didn't win. Friends who saw it said they'd use it with our college group, but it was never tested with a real group.
 - Video: https://youtu.be/pW1PbZuD4zY . Prototype: https://socailsprints.vercel.app/app/

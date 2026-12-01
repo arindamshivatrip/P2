@@ -43,7 +43,7 @@ export const daybook: Project = {
   categories: ["AI Systems", "Interaction Design", "Engineering", "Research"],
   tech: skills,
   tags: ["Planning", "Calm technology", "MCP", "E-ink"],
-  featured: false,
+  featured: true,
   priority: 6,
   cardSize: "lg",
   status: "Live",

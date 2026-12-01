@@ -52,13 +52,6 @@ export const trove: Project = {
   themeKey: "AI",
   thumbnail: cover,
   coverImage: cover,
-  logoTile: {
-    motion: "zoom",
-    alt: "Trove",
-    wordmark: "Trove",
-    background: "radial-gradient(circle at 50% 45%, #3a2a1c 0%, #221810 60%, #140e09 100%)",
-    foreground: "#f3e6d2"
-  },
   relatedLinks: [{ label: "Read about Daybook, the planner on the same server", href: "/work/daybook" }],
   detailSections: [
     {

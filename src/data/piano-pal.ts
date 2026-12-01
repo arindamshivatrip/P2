@@ -36,7 +36,7 @@ export const pianoPal: Project = {
   categories: ["XR / Spatial", "Interaction Design", "Engineering", "AI Systems"],
   tech: skills,
   tags: ["Android XR", "XREAL Aura", "Hackathon", "Music"],
-  featured: false,
+  featured: true,
   priority: 5,
   cardSize: "lg",
   status: "Completed",
@@ -95,8 +95,8 @@ export const pianoPal: Project = {
         "Each new measure is taught right hand first, then left hand, then both, with a count-in and a tempo ladder of 50, 75 and 100 percent. Piano Pal tracks accuracy, timing, missed notes and hesitation, moves you on when you play it cleanly, and builds focused practice around the measures that keep tripping you up. If you turn on fingering, the finger that should play glows with its number and pulses when you press the key.",
         "### A coach that knows how you played",
         "Between attempts, a summary of the run goes to an AI coach, which explains in a sentence or two what went wrong or what to try next, for example that bar three dropped a note and should be played a little faster. Say \"Hey teacher\" and you can ask it questions, ask for a song's sheet music, or control the lesson by voice. The score and the app stay in charge of the notes and the progression, and the coach does the talking.",
-        "### Free Play",
-        "In Free Play you just play. Piano Pal recognizes chords, estimates the key you are in, checks how steady your rhythm is, and recognizes the openings of songs in its 37-song library, so it can say that the melody you are playing is Ode to Joy in C major. There is also a mode with the visuals turned off, where all the guidance is spoken."
+        "### Without the visuals",
+        "There is also a mode with the visuals turned off, where all the guidance is spoken, and saying \"visuals on\" brings them back."
       ],
       inlineMedia: [
         {
@@ -121,6 +121,38 @@ export const pianoPal: Project = {
           },
           caption: "The overlay sits on the real keys, and your real hands stay in front of it."
         }
+      ]
+    },
+    {
+      id: "free-play",
+      title: "Why does Free Play matter?",
+      type: "text",
+      body: [
+        "A guided lesson is great when you want to learn a specific piece, but a lot of time at the piano is not like that. You noodle, you try a chord you heard somewhere, you play the half of a song you remember. A teacher sitting next to you would still have something useful to say about all of that, and we wanted Piano Pal to keep being a teacher when you stop following a lesson.",
+        "In Free Play nothing is graded. The keys you hold light up, and Piano Pal listens. It names the chords you play, including inversions, estimates the key you are in with a confidence level, checks how steady your rhythm is, and recognizes the opening of any song in its library even if you start it in a different key, so it can tell you that the melody you just played is Ode to Joy in C major. All of those musical facts are computed in code, and the coach only puts them into words, so it never has to guess what you played.",
+        "Free Play is also where the app opens up beyond a single lesson. Say \"Hey teacher, show me the music for Jingle Bells\" and the sheet appears above the keys, with the bar you are playing outlined as you go. It follows you loosely, ignoring wrong notes and catching up after a few correct ones, because people exploring a song do not play it perfectly. For a song that has a lesson, \"teach me\" switches straight into Guided Lesson."
+      ],
+      inlineMedia: [
+        {
+          afterParagraph: 3,
+          media: {
+            kind: "image",
+            src: `${mediaPath}/still-menu.jpg`,
+            alt: "Hand-tracked radial menu with Free Play, Restart Lesson and Recalibrate Piano buttons floating over the back of the left hand",
+            width: 1600,
+            height: 900
+          },
+          caption: "Switching to Free Play from the hand-tracked menu."
+        }
+      ]
+    },
+    {
+      id: "sheet-music",
+      title: "Where does the sheet music come from?",
+      type: "text",
+      body: [
+        "Every song in Piano Pal starts as data, not as a picture of a score. Nehemiah built the song library and the import that turns MIDI into that song data, and a pipeline that exports each song as MusicXML, engraves it with Verovio, and renders it as clean black-on-white strips sized for the glasses. The same pipeline records where every bar and note sits on the page and maps it back to the song data, which is what lets the app outline the bar you are playing and light the matching keys.",
+        "That gave us 37 songs with sheet music, chord and song recognition, and one fully authored guided lesson in Für Elise by the end of the weekend. Because the pipeline goes from MIDI to engraved sheets and lesson data automatically, adding a song is mostly a matter of feeding it a file, which is what makes custom songs possible later."
       ]
     },
     {
@@ -174,7 +206,7 @@ export const pianoPal: Project = {
       type: "reflection",
       body: [
         "What I am proudest of is that the whole loop works as one thing. You press a key, the glasses respond on the piano, the run is evaluated, the next round of practice adapts, and the coach talks about the exact bar you struggled with, all from the same musical context.",
-        "If we kept going, the next steps would be connecting the full song library to guided lessons, covering more fingering and notation, supporting other keyboards, and letting learners choose how much guidance they see. Judging also showed me that setup has to work for whoever sits at the piano, not just the people who built it, so I would test it with people of different heights and in different rooms before anything else."
+        "If we kept going, the next step I care most about is custom songs: letting you bring the MIDI or sheet music for whatever you want to learn and having Piano Pal turn it into sheet strips, a guided lesson and Free Play recognition automatically. After that, connecting the full library to guided lessons, covering more fingering and notation, supporting other keyboards, and letting learners choose how much guidance they see. Judging also showed me that setup has to work for whoever sits at the piano, not just the people who built it, so I would test it with people of different heights and in different rooms before anything else."
       ]
     }
   ]
