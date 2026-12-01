@@ -1,6 +1,7 @@
 import type { Project } from "@/types/project";
 
 const mediaPath = "/images/projects/trove";
+const cover = `${mediaPath}/trove-cover.jpg`;
 const skills = [
   "Python",
   "SQLite FTS5",
@@ -49,6 +50,8 @@ export const trove: Project = {
   caseStudyDepth: "full",
   visible: true,
   themeKey: "AI",
+  thumbnail: cover,
+  coverImage: cover,
   logoTile: {
     motion: "zoom",
     alt: "Trove",
