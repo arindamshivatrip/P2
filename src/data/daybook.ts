@@ -61,7 +61,7 @@ export const daybook: Project = {
       type: "text",
       body: [
         "Daybook is a planner I built for myself. It runs on an $87 off-lease HP mini PC on my desk, works in the browser and as a phone app, syncs focus time to Google Calendar, and puts what I am doing now and what comes next on a jailbroken Kindle that sits next to my keyboard.",
-        "Most planners are good at recording what you meant to do. I wanted one that also helps with the parts that usually go wrong: getting started, coming back after an interruption, and looking at the day afterwards without pretending it went to plan.",
+        "I wanted it to help with the parts of a day that a calendar does not handle on its own: getting started on a task, coming back to it after an interruption, and comparing what I planned with what actually happened.",
         "**The design is grounded in research on adult ADHD and planning support, and the approval of each day's plan stays with me.**"
       ],
       inlineMedia: [
@@ -84,7 +84,7 @@ export const daybook: Project = {
       type: "text",
       body: [
         "It started with the Kindle. I had seen someone turn a jailbroken Kindle into a desk dashboard and I have been fascinated by e-ink for years, so I wanted a screen that could show my day without glowing, buzzing, or pulling me into my phone. That idea comes from Mark Weiser and John Seely Brown's work on calm technology, where information sits at the edge of your attention and you look at it only when you choose to.",
-        "Once the screen worked, the question became what it should show. My tasks and calendar were spread across apps that each knew a little about my day, and none of them could tell me what I had actually done compared with what I had planned. So the dashboard turned into a planner, and the planner turned into the most important part of the whole system."
+        "Once the screen worked, the question became what it should show. My tasks and calendar were spread across apps that each knew a little about my day, and none of them could tell me what I had actually done compared with what I had planned. So the dashboard turned into a planner, and Daybook is now the part of the setup I care about most."
       ]
     },
     {
@@ -92,14 +92,14 @@ export const daybook: Project = {
       title: "What research is Daybook based on?",
       type: "text",
       body: [
-        "Before redesigning the planner I put together a research synthesis on adult ADHD and planning support, covering clinical trials of planning and organization skills, prospective memory and time-based cues, and work on accountability, self-criticism and returning to tracking after a lapse. I labelled each finding by how directly it applied: direct evidence from adults with ADHD, transfer evidence from other populations or settings, and design hypotheses that Daybook would still need to test. Most interface choices fall into the third group. Keeping those labels attached made it much harder to claim more than a feature could support.",
-        "### Planning skills, offered at the moment they are needed",
+        "Before redesigning the planner I put together a research synthesis on adult ADHD and planning support, covering clinical trials of planning and organization skills, prospective memory and time-based cues, and work on accountability, self-criticism and returning to tracking after a lapse. I labelled each finding by how directly it applied: direct evidence from adults with ADHD, transfer evidence from other populations or settings, and design hypotheses that Daybook would still need to test. Most interface choices fall into the third group.",
+        "### Planning skills",
         "Trials of structured CBT and metacognitive approaches, such as Safren et al. (2010) and Solanto et al. (2010), bundle organizing, starting, managing distractions and reviewing. They do not show that a calendar widget is the active ingredient. The useful translation for an app is to put a skill where it is needed: a first action before starting, a place to park a stray thought during work, a return note when pausing, and a review that changes the next plan.",
-        "### Cues that fit the intention",
-        "Prospective memory research separates remembering an intention from acting on it, and time-based cues behave differently from event-based ones (Altgassen et al., 2014). Daybook supports reminders at a clock time, relative to a session, or after an observed action, and it treats a calendar end time as a scheduled boundary rather than proof that something happened.",
-        "### Feedback that is accurate without being harsh",
+        "### Reminders and cues",
+        "Prospective memory research separates remembering an intention from acting on it, and time-based cues behave differently from event-based ones (Altgassen et al., 2014). Daybook supports reminders at a clock time, relative to a session, or after an observed action, and it treats a calendar end time only as the scheduled end of a block, so it never counts as evidence that the work happened.",
+        "### Feedback on how the day went",
         "Progress monitoring improves goal attainment on average (Harkin et al., 2016), and adults with ADHD report more perceived criticism and lower self-compassion (Beaton et al.). Daybook therefore shows a late start as a plain fact next to what changed and what comes next. A missing record stays missing; it never turns into zero minutes or a failure.",
-        "### Expecting interruption and return",
+        "### Interruptions and coming back",
         "Research on self-tracking describes lapses and returns as normal (Epstein et al., 2015), and a short plan for resuming interrupted work reduces attention residue (Leroy and Glomb, 2018). That is where return notes and a start-from-today mode after a gap came from."
       ]
     },
@@ -108,11 +108,11 @@ export const daybook: Project = {
       title: "How does Daybook work?",
       type: "text",
       body: [
-        "### A small daily surface over a richer model",
+        "### The home screen and the records underneath",
         "The home screen stays short: Now, Next, a few meaningful intentions, quick capture, and a way to adjust the rest of the day. Underneath, tasks, projects, reservations, reminders and observations are separate records, so moving a focus session never silently moves a 4 p.m. call attached to it, and checking off a reminder never marks the work session as done.",
         "### The plan is mine to approve",
         "I wanted to approve the plan myself because I know myself best, including priorities, implicit deadlines and how much I can realistically fit into a day, which an assistant cannot see. The first plan I adopt each day becomes the baseline, later adoptions are recorded as revisions, and the original is never erased. ChatGPT and Claude can connect to Daybook through an OAuth-protected MCP server I host, read my tasks and reminders, and call a preview tool that checks the candidate plan for meals, sleep and personal time, but adopting it is a button only I press.",
-        "### An honest daily review",
+        "### The daily review",
         "Timers, manual reports and approximate times all record what actually happened, separately from what was planned. The daily review compares them by clock-time overlap and says so plainly. If the baseline was late or coverage is incomplete, it withholds the percentage instead of inventing one, and outcomes like complete, partial or dropped are mine to record."
       ],
       inlineMedia: [
@@ -125,7 +125,7 @@ export const daybook: Project = {
             width: 1600,
             height: 900
           },
-          caption: "The daily review on a phone, with synthetic data. The percentage describes timing overlap, not productivity."
+          caption: "The daily review on a phone, with synthetic data. The percentage only measures how much of the planned time overlapped with recorded work."
         }
       ]
     },
@@ -136,7 +136,7 @@ export const daybook: Project = {
       body: [
         "The Kindle Paperwhite 5 runs a small native client that draws frames rendered on the server. One library entry opens Daybook and music together. Daybook shows Now, Next and today's tasks, and checking one off strikes it through with a 60-second Undo. The music view shows what is playing on Spotify with play, pause, next and a read-only queue. I use it to keep the day in front of me at a glance and to change songs without breaking my flow.",
         "The Kindle never holds the Daybook credential. It sends the raw touch position along with the ID of the frame it was showing, and the server decides which action that maps to and checks the task's version before writing anything. Stale frames and unknown taps have their own failure paths, and the client can hide cached tasks when it loses the connection.",
-        "Using it on the device changed a lot. My first scaffold had heavy controls, the music view was sparse, only three of fourteen tasks fit, the footer buttons moved between screens, and the frontlight stayed on. The redesign moved to a clearer type hierarchy, quiet grayscale, a paged task list, fixed navigation, a corner Flash to clear ghosting, idle dimming, and a clean exit back to the Kindle library. I also left out Repeat and Volume so the music view stays something I glance at."
+        "Using it on the device changed a lot. My first scaffold had heavy controls, the music view was sparse, only three of fourteen tasks fit, the footer buttons moved between screens, and the frontlight stayed on. The redesign moved to a clearer type hierarchy, quiet grayscale, a paged task list, fixed navigation, a corner Flash to clear ghosting, idle dimming, and a clean exit back to the Kindle library. I also left out Repeat and Volume."
       ],
       inlineMedia: [
         {
@@ -173,7 +173,6 @@ export const daybook: Project = {
       title: "Reflection",
       type: "reflection",
       body: [
-        "The most useful thing the research did was stop me from overclaiming. A first action or a return note is a reasonable translation of what planning trials teach, but the trials do not tell me that my button works, so I treat each feature as something to check against how my days actually go.",
         "What I have not done yet is the study the whole thing was built to answer. The plan is a two-week diary of Kindle glances against phone pickups, and a seven-day trial of Daybook's daily review, so I can see whether the calm-technology idea holds up with numbers from my own desk."
       ]
     }

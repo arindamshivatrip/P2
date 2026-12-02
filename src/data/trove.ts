@@ -59,7 +59,7 @@ export const trove: Project = {
       title: "Overview",
       type: "text",
       body: [
-        "Trove is my private library of the posts I save from Instagram and X: hiring announcements, research threads, design references, tutorials, and the occasional good idea I would otherwise never see again. It turns each one into a Markdown note with its source link and lets me browse, search and ask questions across all of them.",
+        "Trove is my private library of the posts I save from Instagram and X. It turns each one into a Markdown note with its source link and lets me browse, search and ask questions across all of them.",
         "**Capture is the only part that touches the cloud.** Muse extracts and summarizes Instagram posts, and X posts are collected locally. Once a note reaches the HP mini PC on my desk, the categorization, search indexing and AI highlights all run on local models through Ollama."
       ],
       inlineMedia: [
@@ -91,11 +91,11 @@ export const trove: Project = {
       type: "text",
       body: [
         "### Sorting notes into topics",
-        "Twice a day, a Qwen 3 4B model checks notes that do not have a category yet. It returns one primary topic and up to two secondary topics, each with a quote from the note as evidence, and anything it is unsure about goes to Unsorted instead of a guess. Before turning it on I ran a 30-note pilot: it agreed with my reference labels on 26 of 30 primary topics and returned an exact supporting quote for 27. The misses were instructive, like a workout post filed under Careers, so secondary labels still need my review.",
+        "Twice a day, a Qwen 3 4B model checks notes that do not have a category yet. It returns one primary topic and up to two secondary topics, each with a quote from the note as evidence, and anything it is unsure about goes to Unsorted instead of a guess. Before turning it on I ran a 30-note pilot: it agreed with my reference labels on 26 of 30 primary topics and returned an exact supporting quote for 27. One of the misses filed a workout post under Careers, and the secondary labels were often too generous, so those still need my review.",
         "### Search that explains itself",
         "Each note is split into 1,400-character windows with exact offsets back to the source. Keyword search with SQLite FTS5 and BM25 is the default because it is fast and predictable. An optional mode adds local EmbeddingGemma vectors and merges the two rankings with reciprocal rank fusion. If the model, memory or index is not available, Trove says so and falls back to keywords where I can see it.",
         "### Highlights that quote the saved text",
-        "My first version asked a model to summarize what it found, which made it hard to tell what a note really said. Now a local Qwen model only picks excerpt IDs from the retrieved passages. The server checks each ID, hash and offset and copies the saved wording exactly, so every highlight points back to a real note."
+        "Highlights used to be free-form summaries written by a model. Now a local Qwen model only picks excerpt IDs from the retrieved passages, and the server checks each ID, hash and offset before copying the saved wording exactly."
       ]
     },
     {
@@ -122,7 +122,7 @@ export const trove: Project = {
       title: "Reflection",
       type: "reflection",
       body: [
-        "Running everything on an $87 mini PC set the real constraints: memory guards, cold starts, and a 21-second highlight request that reminded me how slow a small model can feel on a CPU. Those limits pushed me toward choices I now prefer anyway, like keyword search as the dependable default and highlights that copy text instead of rewriting it.",
+        "Running everything on an $87 mini PC set the real constraints: a memory guard that stops jobs before they starve the server, cold starts, and one highlight request that took 21 seconds on the CPU. Keyword search stays the default because it answers in a few hundredths of a second, while hybrid search takes about 3.4.",
         "Next I want a proper held-out evaluation and end-to-end latency numbers, and a pilot that reads the original images and video, since some of what I save never made it into the captured text."
       ]
     }

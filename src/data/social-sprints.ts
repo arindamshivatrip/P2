@@ -176,7 +176,7 @@ export const socialSprints: Project = {
       title: "Reflection",
       type: "reflection",
       body: [
-        "We did not win, and the honest gap is that we never tested it with a real group across two actual catch-ups, which is the only way to know whether people save stories in between and whether the spinner makes room for the quieter friends. Friends who saw it said they would use it with our college group, and I would want to see that hold up once they actually use it.",
+        "We did not win. We also never tested it with a real group across two actual catch-ups, so we do not know yet whether people save stories in between or whether the spinner gives quieter friends more room. Friends who saw it said they would use it with our college group.",
         "If we picked it back up, the next steps would be a real shared session with invites and presence, proper visibility controls on the server, and a test of the slide-to-join with real attendance before tuning the phone bump."
       ]
     }
