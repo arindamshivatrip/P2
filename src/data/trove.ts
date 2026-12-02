@@ -59,7 +59,7 @@ export const trove: Project = {
       title: "Overview",
       type: "text",
       body: [
-        "Trove is my private library of the posts I save from Instagram and X. It turns each one into a Markdown note with its source link and lets me browse, search and ask questions across all of them.",
+        "Trove is my private library of the posts I save from Instagram and X, which are mostly workflow tips, side-project ideas and design inspiration. It turns each one into a Markdown note with its source link and lets me browse, search and ask questions across all of them.",
         "**Capture is the only part that touches the cloud.** Muse extracts and summarizes Instagram posts, and X posts are collected locally. Once a note reaches the HP mini PC on my desk, the categorization, search indexing and AI highlights all run on local models through Ollama."
       ],
       inlineMedia: [
@@ -95,7 +95,7 @@ export const trove: Project = {
         "### Search that explains itself",
         "Each note is split into 1,400-character windows with exact offsets back to the source. Keyword search with SQLite FTS5 and BM25 is the default because it is fast and predictable. An optional mode adds local EmbeddingGemma vectors and merges the two rankings with reciprocal rank fusion. If the model, memory or index is not available, Trove says so and falls back to keywords where I can see it.",
         "### Highlights that quote the saved text",
-        "Highlights used to be free-form summaries written by a model. Now a local Qwen model only picks excerpt IDs from the retrieved passages, and the server checks each ID, hash and offset before copying the saved wording exactly."
+        "Highlights used to be free-form summaries written by a model, but on the underpowered local model I run, generating them took too long. Now a local Qwen model only picks excerpt IDs from the retrieved passages, and the server checks each ID, hash and offset before copying the saved wording exactly."
       ]
     },
     {

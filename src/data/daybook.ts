@@ -173,6 +173,7 @@ export const daybook: Project = {
       title: "Reflection",
       type: "reflection",
       body: [
+        "The research grounded the methods I built Daybook on, and each feature on this page, from first actions and return notes to the daily review, traces back to it.",
         "What I have not done yet is the study the whole thing was built to answer. The plan is a two-week diary of Kindle glances against phone pickups, and a seven-day trial of Daybook's daily review, so I can see whether the calm-technology idea holds up with numbers from my own desk."
       ]
     }

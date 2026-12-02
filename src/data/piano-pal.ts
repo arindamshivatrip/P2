@@ -82,7 +82,8 @@ export const pianoPal: Project = {
       title: "Why build a piano teacher into glasses?",
       type: "text",
       body: [
-        "We started from one question: what if you could take your piano instructor everywhere you go? Optical see-through glasses keep your real hands and the real keys in view, so the guidance can sit on the instrument itself: the note on the page, the key it maps to, and the finger that should press it. With the piano reporting every note over MIDI, the app can respond to what you actually played."
+        "One of the tracks at Immerse the Bay was about glasses, both display glasses and screenless ones, so we knew early that we wanted to build for XREAL Aura. Jordan plays the piano, and our first idea was Piano Demon Hunters, a game where you play the piano to fight off demons coming out of the walls. As we worked through it, we realized the piano part was worth building on its own, and the game turned into a teacher.",
+        "The question we ended up pitching was: what if you could take your piano instructor everywhere you go? Optical see-through glasses keep your real hands and the real keys in view, so the guidance can sit on the instrument itself: the note on the page, the key it maps to, and the finger that should press it. With the piano reporting every note over MIDI, the app can respond to what you actually played."
       ]
     },
     {
@@ -127,7 +128,7 @@ export const pianoPal: Project = {
       title: "Why does Free Play matter?",
       type: "text",
       body: [
-        "Free Play is for the time at the piano that is not a lesson, like trying out chords or playing the part of a song you remember. We wanted Piano Pal to keep teaching in that time as well.",
+        "Free Play is for people who already know how to play and want to practice songs that are not part of a lesson. It gives them the sheet music for every song in the library and feedback on their playing while they practice, without grading every note.",
         "In Free Play nothing is graded. The keys you hold light up, and Piano Pal listens. It names the chords you play, including inversions, estimates the key you are in with a confidence level, checks how steady your rhythm is, and recognizes the opening of any song in its library even if you start it in a different key, so it can tell you that the melody you just played is Ode to Joy in C major. All of those musical facts are computed in code, and the coach only puts them into words, so what it says is based on what the app actually detected.",
         "Free Play is also where the app opens up beyond a single lesson. Say \"Hey teacher, show me the music for Jingle Bells\" and the sheet appears above the keys, with the bar you are playing outlined as you go. It follows you loosely, ignoring wrong notes and catching up after a few correct ones, so a few mistakes do not lose your place. For a song that has a lesson, \"teach me\" switches straight into Guided Lesson."
       ],
@@ -204,6 +205,7 @@ export const pianoPal: Project = {
       title: "Reflection",
       type: "reflection",
       body: [
+        "What I am proudest of is that a lot of the people who tried it said this was something they could actually use, and that they actually learned from it.",
         "If we kept going, the next step would be custom songs: letting you bring the MIDI or sheet music for whatever you want to learn and having Piano Pal turn it into sheet strips, a guided lesson and Free Play recognition automatically. After that, connecting the full library to guided lessons, covering more fingering and notation, supporting other keyboards, and letting learners choose how much guidance they see. Judging also showed me that marker setup depends on where the person sits and how tall they are, so I would test it with people of different heights and in different rooms before anything else."
       ]
     }
