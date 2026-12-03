@@ -51,7 +51,6 @@ export const twoWaysOfSeeing: Project = {
   status: "Completed",
   caseStudyDepth: "full",
   detailTemplate: "structured",
-  detailPage: { showStamp: false },
   visible: true,
   themeKey: "Data",
   thumbnail: cover,

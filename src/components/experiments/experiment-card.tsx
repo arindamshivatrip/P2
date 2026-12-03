@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ExperimentStamp } from "@/components/experiments/experiment-stamp";
 import { cn } from "@/lib/utils";
 
 export type LabItem = {
@@ -39,12 +38,9 @@ export function ExperimentCard({
         className
       )}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-body text-label-xs uppercase text-text-secondary">
-          {item.metaLine}
-        </p>
-        <ExperimentStamp label={item.stamp} />
-      </div>
+      <p className="font-body text-label-xs uppercase text-text-secondary">
+        {item.metaLine} · {item.stamp}
+      </p>
 
       {featured && item.cover ? (
         <div

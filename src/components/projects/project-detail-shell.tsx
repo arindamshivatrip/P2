@@ -7,8 +7,6 @@ import { Container } from "@/components/layout/container";
 import { DisplayHeading } from "@/components/typography/display-heading";
 import { Section } from "@/components/layout/section";
 import { ExperimentBackLink } from "@/components/experiments/experiment-back-link";
-import { ExperimentStamp } from "@/components/experiments/experiment-stamp";
-import { getExperimentStamp } from "@/components/experiments/experiment-meta";
 import { ProjectCoverLoop } from "@/components/projects/project-cover-loop";
 import { YouTubeEmbed } from "@/components/projects/youtube-embed";
 import { getProjectCoverSrc } from "@/data/projects";
@@ -472,9 +470,6 @@ export function ProjectDetailShell({
                 <p className="font-body text-label uppercase text-text-muted">
                   {getProjectTypeLine(project)}
                 </p>
-                {isWork || project.detailPage?.showStamp === false ? null : (
-                  <ExperimentStamp label={getExperimentStamp(project)} />
-                )}
               </div>
 
               <DisplayHeading as="h1" className={isWork ? "mt-4 text-display-md" : "mt-3 text-display-md"}>

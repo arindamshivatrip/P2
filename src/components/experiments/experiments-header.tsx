@@ -2,7 +2,6 @@ import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { BodyText } from "@/components/typography/body-text";
 import { DisplayHeading } from "@/components/typography/display-heading";
-import { ExperimentStamp } from "@/components/experiments/experiment-stamp";
 import { TextReveal } from "@/components/ui/text-reveal";
 
 export function ExperimentsHeader() {
@@ -15,13 +14,7 @@ export function ExperimentsHeader() {
         >
           <TextReveal
             lines={[
-              <span key="experiments">
-                Experiments
-                <ExperimentStamp
-                  label="ongoing"
-                  className="ml-4 hidden -translate-y-[0.8em] -rotate-3 align-baseline text-label-xs md:inline-block"
-                />
-              </span>
+              <span key="experiments">Experiments</span>
             ]}
           />
         </DisplayHeading>
