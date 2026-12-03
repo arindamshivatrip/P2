@@ -35,6 +35,11 @@ const PROJECT_STARTERS: Record<string, string[]> = {
     "Why does the spinner pick people, not topics?",
     "What did you build for the prototype?"
   ],
+  "two-ways-of-seeing": [
+    "What did the data show about your two cameras?",
+    "How is the music made from your photos?",
+    "Why did you run the analysis locally?"
+  ],
   "agent-to-3dui": [
     "How does the palm-to-fist interaction work?",
     "What did you personally build?",

@@ -92,11 +92,12 @@ Start collecting inputs alongside P1. Bring cleared flagship visuals into the ne
 - [ ] **LIGHT Helmets hero and figures (D6).** Lead with a cleared before-and-after head/helmet mesh showing the change from 141 penetrating points to zero. Add a seven-stage pipeline diagram and an ARCore scanner screenshot if available. Use a typographic hero if the project assets cannot be published.
 - [ ] **Aura Desk: add real capture (D6).** Lead with a cleared image or short clip of a widget anchored to the desk. A photo of the glasses or a demo of an offline voice request can support it. Explain the device constraints and the limits on public material where applicable.
 - [ ] **Thesis.** Either its own case study or a major upgrade to Reframed. Current copy is a single line ("how spatial anchoring affects messaging and learning"). Needs: research question, method, study status, advisors (Prof. Ming Lin, Dr. Beth Bonsignore), and any results or exhibitions.
-- [ ] **Kiki Wu's class work.** Probably Experiments, unless one piece is portfolio-grade. Need the course name.
 
 For new projects, collect a pitch, date and context, team and role, technical decisions, outcome, public media, and links. The project content lives in `src/data/projects.ts` and the related About, CV, and Home data files.
 
 ## Completed
+
+- [x] **Two Ways of Seeing (Dec 2026).** The INST760 Data Visualization project for Prof. Keke Wu (the "Kiki Wu class work" item) is in Experiments at /experiments/two-ways-of-seeing, with the YouTube video linked, Ask Ari knowledge and starters. Friends are not named on the page. The YouTube description should link back to the page once it is live.
 
 - [x] **New case studies (Dec 2026).** Piano Pal, Daybook and Trove are in Work (Piano Pal and Daybook in the top tier) and Social Sprints is in Experiments, with Ask Ari starters and knowledge. Social Sprints is the SVSD entry. Daybook needs a real photo of the Kindle on the desk when one exists.
 

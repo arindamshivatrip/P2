@@ -140,6 +140,15 @@ Short version, from my CV: I'm a computer engineer turned HCI researcher. I spen
 - We didn't win. Friends who saw it said they'd use it with our college group, but it was never tested with a real group.
 - Video: https://youtu.be/pW1PbZuD4zY . Prototype: https://socailsprints.vercel.app/app/
 
+### Two Ways of Seeing: phone vs camera data video (INST760 Data Visualization, Sep to Oct 2026)
+- [Two Ways of Seeing](/experiments/two-ways-of-seeing) asks whether the camera I reach for changes what I pay attention to. Solo project for Prof. Keke Wu's class: I pulled 3,548 photos off my Pixel 9 and my Fujifilm X-T30 II (61 weeks) and told the result as a 7:44 YouTube-explainer-style video.
+- Finding: I was wrong that the Fuji made me a different photographer. The Pixel was out on 267 days and the Fuji on 30, but on the 29 days I carried both, 80 of 100 photos find a subject match on the other camera (71 of 100 across the whole year). The real difference is objects: about 9 in 100 phone photos vs fewer than 2 on the Fuji. The phone is also more social (2.3 people per photo vs 1.4).
+- Visual forms borrowed from photography instead of standard charts: contact sheets (65 vs 34 rolls of film), a pair of eyes for every week, a drum score, a year combined onto one frame. Motion graphics built in Remotion (React + TypeScript) straight from the data files.
+- The soundtrack is the data: hi-hat = every Pixel day, kick = every Fuji day, chords = each week's average colour, blips = days (time of day sets pitch), stereo = portrait vs landscape. The bass is the only part that isn't data. Revealed near the end of the video.
+- All photo analysis ran locally on my laptop (Qwen3-VL through Ollama for subjects, OpenCV for faces, faster-whisper for transcription), because these are personal photos of me and my friends. That privacy decision is the part I care about most, and it got me into local AI.
+- I used Claude throughout, but I wrote the core text myself; Claude checked numbers against my results, gap-checked the rubric and built the Remotion scenes after I approved each plan. Friends who appear in it are not named on the site.
+- Video: https://youtu.be/AS6bVvBwJpY
+
 ### SnaPT: ChatGPT context-management Chrome extension (Apr 2026)
 - Built over one weekend and shipped on the Chrome Web Store (270 installs by Sep 2026). Cuts a long ChatGPT thread's load time from 22s to 10s (2.2x faster in a recorded before/after) by trimming active context while keeping older turns recoverable.
 - The interesting part: hiding stuff in the DOM did nothing for performance because the real cost was in the pre-render data, so I reverse-engineered the conversation payload and trimmed it before render.
@@ -220,7 +229,7 @@ Short version, from my CV: I'm a computer engineer turned HCI researcher. I spen
   - Applied AI, beyond using it: I've built local retrieval for Trove (hybrid BM25 and local embeddings) and MCP servers for Daybook and this site. I'm going deeper on LLM APIs as the core of a product, tool-calling agents, and evals. Also experimenting with TypeSafe's Jev model for real-time structured decisions.
   - Hardware and physical computing, through the jailbroken Kindle display for Daybook.
   - Android XR at the edge: extending Aura Desk with wireless laptop screen extension, which means learning low-latency display streaming onto Project Aura.
-  - Data visualization: taking it as a grad course this semester (INST760).
+  - Data visualization: took INST760 this semester; my project from it is [Two Ways of Seeing](/experiments/two-ways-of-seeing).
   - Qualitative methods, sensemaking, and design ethics through research-heavy studio coursework.
 
 ## How I work
