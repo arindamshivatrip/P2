@@ -29,6 +29,12 @@ This repository contains a scaffold-only pass for a modular Next.js portfolio fo
   - `/contact`
   - `/cv`
 
+## Custom 404 page
+
+Unmatched URLs and missing project pages show a custom 404 with a link back home. The zero in `404` opens a full-screen gallery of published work and experiments. Project tiles preserve the full artwork and link to the corresponding project. Visitors can shuffle the gallery, and moving the pointer across a tile creates a liquid ripple. Keyboard controls and a reduced-motion view are available.
+
+To preview it locally, start the development server and visit `/portal-preview`, an unmatched URL.
+
 ## Agent access
 - `Accept: text/markdown` on any page returns a Markdown view (`src/middleware.ts`, `src/lib/agent/markdown.ts`)
 - `/llms.txt` is a guide to the site for agents
