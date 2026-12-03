@@ -10,6 +10,7 @@ import { ExperimentBackLink } from "@/components/experiments/experiment-back-lin
 import { ExperimentStamp } from "@/components/experiments/experiment-stamp";
 import { getExperimentStamp } from "@/components/experiments/experiment-meta";
 import { ProjectCoverLoop } from "@/components/projects/project-cover-loop";
+import { YouTubeEmbed } from "@/components/projects/youtube-embed";
 import { getProjectCoverSrc } from "@/data/projects";
 import { getFallbackCoverImage } from "@/components/work/tile-media";
 import type { Project, ProjectDetailSection, ProjectDetailSectionInlineMedia } from "@/types/project";
@@ -471,7 +472,9 @@ export function ProjectDetailShell({
                 <p className="font-body text-label uppercase text-text-muted">
                   {getProjectTypeLine(project)}
                 </p>
-                {isWork ? null : <ExperimentStamp label={getExperimentStamp(project)} />}
+                {isWork || project.detailPage?.showStamp === false ? null : (
+                  <ExperimentStamp label={getExperimentStamp(project)} />
+                )}
               </div>
 
               <DisplayHeading as="h1" className={isWork ? "mt-4 text-display-md" : "mt-3 text-display-md"}>
@@ -492,6 +495,11 @@ export function ProjectDetailShell({
                 </div>
               ) : null}
 
+              {project.youtube ? (
+                <div className="mt-6">
+                  <YouTubeEmbed id={project.youtube.id} title={project.youtube.title} poster={cover} />
+                </div>
+              ) : (
               <div
                 className="relative mt-6 min-h-[280px] overflow-hidden rounded-[0.95rem] bg-cover bg-center md:min-h-[460px]"
                 style={{ backgroundImage: mediaBackground }}
@@ -516,6 +524,7 @@ export function ProjectDetailShell({
                   )
                 ) : null}
               </div>
+              )}
 
               <dl className="mt-4 grid max-w-3xl gap-x-8 gap-y-4 border-t border-border/45 pt-3 font-body text-sm text-text-secondary sm:grid-cols-2">
                 <div>

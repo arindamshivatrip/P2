@@ -253,6 +253,13 @@ export interface Project {
     showPdfEmbed?: boolean;
     showVideo?: boolean;
     showOutcomeStrip?: boolean;
+    // Experiments only: hide the status stamp beside the eyebrow line.
+    showStamp?: boolean;
+  };
+  // Replaces the hero with a click-to-play YouTube embed (poster = coverImage).
+  youtube?: {
+    id: string;
+    title: string;
   };
   detailTemplate?: ExperimentDetailTemplate;
   detailMetadata?: ProjectDetailMetadata;
