@@ -69,7 +69,7 @@ export const twoWaysOfSeeing: Project = {
       title: "Overview",
       type: "text",
       body: [
-        "This was my mid-semester project for INST760, Data Visualization. The brief was to collect data about my own life, explore it, and turn it into a visual story, which for me ended up as a video. I worked on it for about seven weeks, going from a project plan through data collection, exploration, sketches, a storyboard and a script to the final cut.",
+        "This was my mid-semester project for INST760, Data Visualization, called the Data-Driven Vlog. The brief was to pick something about my own life I was genuinely curious about, collect data on it, and take it through the whole visualization process (plan, collect, explore, visualize, narrate and produce) into a short video essay that goes beyond presenting charts. I worked on it for about seven weeks, from the project plan in early September to the final cut on October 21.",
         "The question came from something I do every day. I carry my Pixel 9 everywhere and bring my Fujifilm X-T30 II on trips, and I had always assumed the two cameras made me shoot differently. I wanted to see whether the data agreed."
       ]
     },
