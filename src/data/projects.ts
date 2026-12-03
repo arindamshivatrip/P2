@@ -3,6 +3,7 @@ import { daybook } from "@/data/daybook";
 import { pianoPal } from "@/data/piano-pal";
 import { socialSprints } from "@/data/social-sprints";
 import { trove } from "@/data/trove";
+import { twoWaysOfSeeing } from "@/data/two-ways-of-seeing";
 import type { Project, ProjectCategory, ProjectSection } from "@/types/project";
 
 export const PROJECT_PLACEHOLDER_THUMBNAIL = "/images/projects/placeholder-thumbnail.png";
@@ -14,6 +15,7 @@ export const projects: Project[] = [
   daybook,
   trove,
   socialSprints,
+  twoWaysOfSeeing,
   {
     id: "loreal-ml-planning-suite",
     slug: "loreal-ml-planning-suite",
