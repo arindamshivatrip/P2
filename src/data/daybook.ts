@@ -214,13 +214,13 @@ export const daybook: Project = {
         "The first version was inspired by Notion. It was clean, but it lacked personality, so I tried a few directions, from a vintage Indian matchbox print to neumorphism and claymorphism, before settling on a look inspired by Teenage Engineering and Dieter Rams, with paper and ink tones, one terracotta accent and panels that can be rearranged.",
         "The schedule and reminders sit at the top, today's progress only counts the tasks picked for the day, and there is no productivity score anywhere.",
         "### Idea Factory",
-        "Idea Factory is for things I might make, try or come back to someday. Ideas live apart from tasks, because saving something interesting shouldn't quietly turn into a commitment. Each one sits in a wishlist, exploring or planned state, can be captured from the app, a shortcut or ChatGPT, and only becomes a task when I decide it should.",
+        "Idea Factory is a repository for all the ideas I have throughout the day, whether they belong to an existing project or a future one, so I never lose track of an idea when inspiration hits and can always get back to it. It also works as an outlet when I've been working on a project a little too much and need a break, but the ideas keep coming. They get captured easily, from the app, a shortcut or ChatGPT over MCP, and saved so nothing is lost.",
         "### Across devices",
-        "Each device does a different job, so each gets its own view instead of one layout shrunk to fit.",
-        "**Laptop and monitor.** This is where the planning happens. The full calendar, the task board, projects and the daily review all live here, with room for detail.",
-        "**Phone.** The phone is for the day as it happens. The agenda opens first, capture lives in the Add sheet, reminders arrive here, and the option to adjust the rest of the day only appears once the day has actually slipped.",
-        "**Kindle.** The Kindle is for glancing. It sits on the desk in grayscale and shows what is happening now, what comes next and today's tasks, along with the music that's playing.",
-        "The first version worked, but it was cluttered, with big outlined buttons on every screen and three screens and a confirmation just to finish a task. The redesign cleaned it up with a clearer type hierarchy, icons for navigation and controls, tap areas larger than the icons themselves, and a footer that stays in the same place on every screen. Ticking a task off now takes one tap, a mistake is undone with a second tap instead of being guarded by a confirmation screen, and long task lists page instead of getting cut off."
+        "Each device does a different job, so each gets its own view instead of a one-size-fits-all layout.",
+        "**Laptop view.** This is where the planning happens. The full calendar, the task board, projects and the daily review all live here, with views that fit a lot of information onto a single page without looking crowded.",
+        "**Mobile view.** The mobile view is for the day as it happens, for notifications and for casual task planning. Fuller planning on the phone can still happen through ChatGPT or Claude over MCP.",
+        "**Ambient display.** The Kindle is the ambient display. It sits on the desk in grayscale and shows what is happening now, what comes next and today's tasks, along with the music that's playing.",
+        "The first version was cluttered, and finishing a task took three screens and a confirmation. The redesign cleaned it up with a clearer type hierarchy and icons, and now a task takes one tap to tick off and another to undo."
       ],
       inlineMedia: [
         {
@@ -341,7 +341,7 @@ export const daybook: Project = {
       body: [
         "Everything runs on a mini PC at home. These are personal tasks and I wanted to own my own data, so the database, the services and even the model that sorts new tasks into categories, a small LLM running locally, all live on that one machine.",
         "I still wanted the convenience of the assistants I already use, and the good thing about MCP is that Daybook can show up anywhere that supports it, like ChatGPT and Claude. That takes a lot of the friction out of task management, because I can say \"add the reimbursement form, 20 minutes, due Friday\" or \"I woke up late, reorganize today\" wherever I already am, and it lands in the same place the calendar and the Kindle read from. Later on, the plan is to build Daybook its own assistant.",
-        "With assistants able to make changes, accountability matters. Every change lands in History, newest first, with who made it (me, an assistant over MCP, or Google Calendar) and what it looked like before, and the log can be filtered by who made the change. Nothing an assistant does on my behalf is invisible."
+        "Every change is recorded in History along with who made it, whether that's me, an assistant over MCP or Google Calendar, and what it looked like before, so earlier versions are never lost and the source of every change is always visible."
       ],
       inlineMedia: [
         {
