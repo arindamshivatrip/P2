@@ -37,7 +37,7 @@ export function TrovePipeline() {
   return (
     <div className="mt-6 overflow-x-auto rounded-[0.95rem] border border-border/60 bg-surface/40 p-3 md:p-5">
       <svg viewBox="0 0 840 400" className="block w-full min-w-[640px]" role="img" aria-labelledby="trove-pipe-title trove-pipe-desc">
-        <title id="trove-pipe-title">How Trove's AI works</title>
+        <title id="trove-pipe-title">{"How Trove's AI works"}</title>
         <desc id="trove-pipe-desc">
           Posts are captured from Instagram through Muse and from X likes through Firefox, then stored on the mini PC as
           notes. A local Qwen model sorts notes into topics. Notes are split into passages and indexed by keyword and by
