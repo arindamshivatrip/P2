@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { BodyText } from "@/components/typography/body-text";
+import { MediaCaption } from "@/components/typography/media-caption";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/container";
 import { DisplayHeading } from "@/components/typography/display-heading";
@@ -9,6 +10,8 @@ import { Section } from "@/components/layout/section";
 import { ExperimentBackLink } from "@/components/experiments/experiment-back-link";
 import { ProjectCoverLoop } from "@/components/projects/project-cover-loop";
 import { YouTubeEmbed } from "@/components/projects/youtube-embed";
+import { ResearchMap } from "@/components/projects/research-map";
+import { SystemMap } from "@/components/projects/system-map";
 import { getProjectCoverSrc } from "@/data/projects";
 import { getFallbackCoverImage } from "@/components/work/tile-media";
 import type { Project, ProjectDetailSection, ProjectDetailSectionInlineMedia } from "@/types/project";
@@ -153,10 +156,31 @@ function renderMediaBlock(section: ProjectDetailSection) {
 
 function renderInlineMediaBlock(block: ProjectDetailSectionInlineMedia, key: string) {
   const mediaTopSpacing = block.spacing === "tight" ? "mt-3" : "mt-5";
-  const captionTopSpacing = block.spacing === "tight" ? "mt-1" : "mt-2";
+  const captionTopSpacing = block.spacing === "tight" ? "mt-1.5" : undefined;
   const caption = block.caption ? (
-    <p className={`${captionTopSpacing} font-body text-caption text-text-secondary`}>{block.caption}</p>
+    <MediaCaption as="p" className={captionTopSpacing}>{block.caption}</MediaCaption>
   ) : null;
+
+  if (block.gallery?.length) {
+    return (
+      <div key={key} className={mediaTopSpacing}>
+        <div className="flex items-start gap-3 overflow-x-auto pb-1">
+          {block.gallery.map((item) => (
+            <Image
+              key={item.src}
+              src={item.src}
+              alt={item.alt ?? "Section media"}
+              width={item.width ?? 390}
+              height={item.height ?? 844}
+              className="h-auto min-w-[9.5rem] flex-1 rounded-[0.85rem] border border-border/50"
+              sizes="(max-width: 767px) 40vw, 240px"
+            />
+          ))}
+        </div>
+        {caption}
+      </div>
+    );
+  }
 
   if (block.secondaryMedia) {
     const rightMedia = block.secondaryMedia;
@@ -193,9 +217,7 @@ function renderInlineMediaBlock(block: ProjectDetailSectionInlineMedia, key: str
         <figure key={key} className={mediaTopSpacing}>
           <ProjectDemoVideo media={block.media} />
           {block.caption ? (
-            <figcaption className={`${captionTopSpacing} font-body text-xs leading-relaxed text-text-muted`}>
-              {block.caption}
-            </figcaption>
+            <MediaCaption className={captionTopSpacing}>{block.caption}</MediaCaption>
           ) : null}
         </figure>
       );
@@ -321,6 +343,22 @@ function renderSectionBody(lines: string[], inlineMedia?: ProjectDetailSectionIn
 }
 
 function ProjectDetailSectionBlock({ section }: { section: ProjectDetailSection }) {
+  if (section.type === "research-map" || section.type === "system-map") {
+    return (
+      <section id={section.id} className="scroll-mt-24 border-t border-border/40 pt-8">
+        <h2 className="font-display text-display-xs tracking-tight">
+          {section.title}
+        </h2>
+        {section.body.length ? (
+          <div className="mt-4 max-w-3xl">{renderSectionBody(section.body, section.inlineMedia)}</div>
+        ) : null}
+        {section.type === "research-map" && section.researchMap ? <ResearchMap themes={section.researchMap} /> : null}
+        {section.type === "system-map" && section.systemMap ? <SystemMap map={section.systemMap} /> : null}
+        {section.caption ? <MediaCaption as="p">{section.caption}</MediaCaption> : null}
+      </section>
+    );
+  }
+
   if (section.type === "text") {
     return (
       <section id={section.id} className="scroll-mt-24 border-t border-border/40 pt-8">
@@ -366,7 +404,7 @@ function ProjectDetailSectionBlock({ section }: { section: ProjectDetailSection 
           {mediaFirst ? <div className="max-w-3xl">{renderSectionBody(section.body, section.inlineMedia)}</div> : renderMediaBlock(section)}
         </div>
         {section.caption ? (
-          <p className="mt-2 font-body text-label uppercase text-text-secondary">{section.caption}</p>
+          <MediaCaption as="p">{section.caption}</MediaCaption>
         ) : null}
       </section>
     );
@@ -380,7 +418,7 @@ function ProjectDetailSectionBlock({ section }: { section: ProjectDetailSection 
         </h2>
         <div className="mt-5">{renderMediaBlock(section)}</div>
         {section.caption ? (
-          <p className="mt-2 font-body text-label uppercase text-text-secondary">{section.caption}</p>
+          <MediaCaption as="p">{section.caption}</MediaCaption>
         ) : null}
       </section>
     );
@@ -403,7 +441,7 @@ function ProjectDetailSectionBlock({ section }: { section: ProjectDetailSection 
           ))}
         </blockquote>
         {section.caption ? (
-          <p className="mt-2 font-body text-label uppercase text-text-secondary">{section.caption}</p>
+          <MediaCaption as="p">{section.caption}</MediaCaption>
         ) : null}
       </section>
     );
@@ -445,9 +483,9 @@ export function ProjectDetailShell({
   );
 
   return (
-    <Section spacing="compact" className="pt-0 pb-10 md:pb-14">
+    <Section spacing="compact" className="pt-0 md:pt-0 pb-10 md:pb-14">
       <Container size="default">
-        <div className="border-t border-border/55 pt-5 md:pt-6">
+        <div className="pt-6 md:pt-8">
           <div
             className={
               hasStructuredSections
@@ -494,6 +532,17 @@ export function ProjectDetailShell({
                 <div className="mt-6">
                   <YouTubeEmbed id={project.youtube.id} title={project.youtube.title} poster={cover} />
                 </div>
+              ) : hasRealCover && !(hasVideoAsset && project.video?.src) ? (
+                // Image covers keep their own aspect ratio, so nothing is cropped at any width.
+                <figure className="mt-6">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    className="block h-auto w-full rounded-[0.95rem] bg-surface"
+                    src={cover}
+                    alt={project.heroCaption ?? ""}
+                  />
+                  {project.heroCaption ? <MediaCaption>{project.heroCaption}</MediaCaption> : null}
+                </figure>
               ) : (
               <div
                 className="relative mt-6 min-h-[280px] overflow-hidden rounded-[0.95rem] bg-cover bg-center md:min-h-[460px]"

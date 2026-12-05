@@ -46,9 +46,9 @@ export function ExperimentDetailLegacyShell({
   const meta = getMetaValues(project);
 
   return (
-    <Section spacing="compact" className="pt-0 pb-10 md:pb-14">
+    <Section spacing="compact" className="pt-0 md:pt-0 pb-10 md:pb-14">
       <Container size="default">
-        <div className="border-t border-border/55 pt-5 md:pt-6">
+        <div className="pt-6 md:pt-8">
           <div className="mx-auto max-w-[46rem] min-w-0">
             <p className="font-body text-label uppercase text-text-muted">
               {getProjectTypeLine(project)}

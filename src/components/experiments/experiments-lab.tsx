@@ -37,9 +37,9 @@ export async function ExperimentsLab() {
   );
 
   return (
-    <Section spacing="compact" className="pt-0 pb-8 md:pb-10">
+    <Section spacing="compact" className="pt-0 md:pt-0 pb-8 md:pb-10">
       <Container>
-        <div className="border-t border-border/55 pt-4 md:pt-5">
+        <div className="pt-6 md:pt-8">
           <ExperimentsCanvas items={items} />
         </div>
       </Container>

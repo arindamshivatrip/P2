@@ -149,7 +149,9 @@ export type ProjectDetailSectionType =
   | "split-media"
   | "media"
   | "quote"
-  | "reflection";
+  | "reflection"
+  | "research-map"
+  | "system-map";
 
 export type ProjectDetailSectionLayout = "default" | "media-left" | "media-right" | "wide";
 
@@ -168,8 +170,44 @@ export interface ProjectDetailSectionInlineMedia {
   afterParagraph: number;
   media: ProjectDetailSectionMedia;
   secondaryMedia?: ProjectDetailSectionMedia;
+  /** Three or more screens side by side, each at its own aspect ratio. Replaces media when set. */
+  gallery?: ProjectDetailSectionMedia[];
   caption?: string;
   spacing?: "default" | "tight";
+}
+
+export interface ResearchMapEntry {
+  finding: string;
+  source: string;
+  evidence: "direct" | "transfer";
+  feature: string;
+  status: "built" | "planned";
+}
+
+export interface ResearchMapTheme {
+  theme: string;
+  entries: ResearchMapEntry[];
+}
+
+export interface SystemMapNode {
+  id: string;
+  label: string;
+  sub: string;
+  holds?: string;
+  can: string[];
+  cannot?: string[];
+}
+
+export interface SystemMapTier {
+  label: string;
+  nodes: SystemMapNode[];
+  /** How this tier talks to the next one down. */
+  linkToNext?: string;
+}
+
+export interface SystemMap {
+  tiers: SystemMapTier[];
+  defaultNode: string;
 }
 
 export interface ProjectDetailSection {
@@ -182,6 +220,8 @@ export interface ProjectDetailSection {
   caption?: string;
   layout?: ProjectDetailSectionLayout;
   inlineMedia?: ProjectDetailSectionInlineMedia[];
+  researchMap?: ResearchMapTheme[];
+  systemMap?: SystemMap;
 }
 
 export interface Project {

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BodyText } from "@/components/typography/body-text";
+import { MediaCaption } from "@/components/typography/media-caption";
 import { Container } from "@/components/layout/container";
 import { DisplayHeading } from "@/components/typography/display-heading";
 import { ProjectRelatedLinks } from "@/components/projects/project-detail-shell";
@@ -63,9 +64,9 @@ function getMetaValues(project: Project) {
 
 function FigureCaption({ number, caption }: { number: number; caption: string }) {
   return (
-    <figcaption className="mt-3 max-w-3xl font-body text-sm text-text-secondary">
-      <span className="font-medium text-foreground">Figure {number}.</span> {caption}
-    </figcaption>
+    <MediaCaption>
+      <span className="not-italic">Figure {number}.</span> {caption}
+    </MediaCaption>
   );
 }
 
@@ -141,9 +142,9 @@ export function WorkDetailShell({
   const figureOffset = project.heroCaption ? 1 : 0;
 
   return (
-    <Section spacing="compact" className="pt-0 pb-10 md:pb-14">
+    <Section spacing="compact" className="pt-0 md:pt-0 pb-10 md:pb-14">
       <Container size="default">
-        <div className="border-t border-border/55 pt-5 md:pt-6">
+        <div className="pt-6 md:pt-8">
           <div className="mx-auto max-w-[46rem] min-w-0">
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
               <Link
@@ -166,10 +167,20 @@ export function WorkDetailShell({
             </BodyText>
 
             <figure className="mt-6">
+              {hasRealCover && !(hasVideoAsset && project.video?.src) ? (
+                // Image covers keep their own aspect ratio, so nothing is cropped at any width.
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  className="block h-auto w-full rounded-[0.95rem] bg-surface"
+                  src={cover}
+                  alt=""
+                  aria-hidden="true"
+                />
+              ) : (
               <div
                 className={cn(
                   "relative overflow-hidden rounded-[0.95rem] bg-cover bg-center",
-                  // Videos are cut at 16:9; anything else keeps the taller frame.
+                  // Videos are cut at 16:9; fallback art keeps the taller frame.
                   hasVideoAsset && project.video?.src ? "aspect-video" : "min-h-[280px] md:min-h-[460px]"
                 )}
                 style={{ backgroundImage: mediaBackground }}
@@ -193,6 +204,7 @@ export function WorkDetailShell({
                   <LogoTile logo={project.logoTile} size="lg" />
                 ) : null}
               </div>
+              )}
               {project.heroCaption ? (
                 <FigureCaption number={1} caption={project.heroCaption} />
               ) : null}
