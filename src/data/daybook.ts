@@ -17,8 +17,7 @@ export const daybook: Project = {
   id: "daybook",
   slug: "daybook",
   title: "Daybook",
-  subtitle:
-    "A planner I built for myself that started as a Kindle on my desk and grew into one place for my tasks, calendar, reminders and the rest of my day.",
+  subtitle: "An AI-enabled calendar and task management system.",
   oneLiner:
     "A self-hosted planner built around starting work, returning after interruptions, and an honest plan-versus-actual review, with a Kindle on my desk as its quiet display.",
   summary:
@@ -54,55 +53,55 @@ export const daybook: Project = {
   thumbnail: cover,
   coverImage: cover,
   heroCaption: "Daybook's Home on a laptop, with sample projects and calendar blocks.",
-  relatedLinks: [{ label: "Read about Trove, the library that runs on the same server", href: "/work/trove" }],
   detailSections: [
     {
       id: "overview",
       title: "Overview",
       type: "text",
       body: [
-        "Daybook is the planner I use every day. It started as a jailbroken Kindle on my desk that showed what song was playing, and it grew into one system for my tasks, projects, calendar, reminders and what I actually did with my time. It runs on a mini PC at home, works in the browser and as a phone app, and ChatGPT and Claude can read and change it through an MCP server I host.",
-        "I started it in November 2026, and I now rely on it for my own schedule."
+        "Daybook is a calendar, task and project management system that I built for myself and use every day. Most planners treat tasks, calendars and projects as three separate problems. As somebody who struggles with prioritizing work and keeping track of the things I need to get done, and who works much better when I'm holding myself accountable, I see them as one, so Daybook puts all three in the same place.",
+        "It runs locally on a mini PC at home, works in the browser and as a phone app, and shows what I'm doing now and what comes next on a jailbroken Kindle on my desk. ChatGPT and Claude can connect to it through an MCP server I host, so they can read my day, add and move things, and propose a new plan, while approving that plan stays with me."
       ]
     },
     {
-      id: "kindle-start",
-      title: "It started with a Kindle",
+      id: "background",
+      title: "Background",
       type: "text",
       body: [
-        "I had seen people turn jailbroken Kindles into wall dashboards, and I have liked e-ink for years, so I wanted a screen on my desk that could show me things without glowing, buzzing or pulling me into my phone. The idea behind it was Mark Weiser and John Seely Brown's calm technology, where information stays at the edge of your attention until you choose to look at it. I also wanted the Kindle to stay a Kindle, so that I could take it off the desk and read on it like normal.",
-        "I picked a Kindle Paperwhite 5 over a TRMNL kit because it has a touchscreen, a warm frontlight and a sharp screen, and I liked giving an old e-reader a second life. Behind it is an off-lease HP ProDesk mini PC, which I chose over a Raspberry Pi because a Pi with 1 GB of memory couldn't run Home Assistant, local AI models and Docker at the same time.",
-        "The first goal was tiny: get the server to draw a \"Hello Ari\" image and have the Kindle show it. Once that worked, the first real thing it did was music. It showed the song playing on my Spotify with play, pause, next and an exit button, kept the Kindle awake only while the dashboard was open, and dimmed the light after a few seconds. I also gave it its own entry in the Kindle library, so opening it felt like opening a book.",
-        "My tasks and calendar were on the plan from the start, but once the screen worked, the harder question was what it should show. My schedule was split across two Google accounts, my tasks and reminders were somewhere else, and none of them knew what I had actually done. I could have given each one its own widget, but then the Kindle would just be several apps squeezed onto a smaller screen."
+        "It didn't start as a planner. I had always been enamored by Spotify's Car Thing, which has since been discontinued, and when I saw someone use a jailbroken Kindle to make Spotify controls, I thought, what if I tried that?",
+        "The idea behind it was calm technology, where information sits at the edge of your attention and you only look at it when you choose to. I also wanted to be more mindful and start reading again, and the idea of upcycling old tech appealed to me. I liked that the Kindle could be more than one thing: a quiet display on my desk, and still an e-reader when I pick it up.",
+        "I was originally going to run it off a Raspberry Pi Zero 2 W, but they were out of stock everywhere, so I found an off-lease HP mini PC on eBay instead. Building is all about taking what you're given and running with it.",
+        "I got the music working first, with the song playing on my Spotify and play, pause and next on the Kindle. Then I started thinking about putting my calendar and tasks on it too, and ran into the problem: all the information I wanted on that screen lived in several places that didn't talk to each other, and I also wanted to own my own data. If I wanted the screen, I would have to build the thing behind it."
       ]
     },
     {
-      id: "one-problem",
-      title: "One planner instead of several apps",
+      id: "rethinking-the-calendar",
+      title: "A fundamental rethinking of the calendar",
       type: "text",
       body: [
-        "So I started treating my day as one problem instead of a task list, a calendar and a reminder app that each know a little. In Daybook a task is something I want done, a session is time I set aside for it, an appointment is something imported that I can't move, a reminder is a nudge, and a record is what actually happened. They all live in one store that the web app, my phone, the Kindle and the AI assistants read from, but each one keeps its own meaning. Moving a focus session never moves the 4 p.m. call next to it, ticking off a reminder never marks the work as done, and a timer running out doesn't mean the task is finished.",
-        "Some things stay separate on purpose. Ideas live in their own Idea Factory and only become tasks when I decide they should, because saving something interesting shouldn't quietly turn into a commitment. Google Calendar works the same way: Daybook owns my tasks and work blocks and borrows my appointments without editing them.",
-        "The first planner was a starter I called Quiet Desk, a timeline of the day next to a task board. A day later it became the first Daybook, a three-column planner with a week calendar and a panel where I could ask for a replanned day, and nothing moved until I approved it. It worked as a calendar, but every new need, like a reminder that fires while I'm in the middle of something or a project that runs for weeks, would have meant another option in the block editor. So before adding more, I went to the research."
+        "Every task on my list is something that takes up space on my calendar. That includes things as mundane as eating and sleeping, and things as important as working on my thesis or applying to jobs. The latter are the kind of tasks that don't really have a set deadline, where you have to portion out time to work on them. So I started treating tasks and the calendar as the same problem.",
+        "I also realized that tasks are often part of a larger whole, so project management was a reasonable follow-up. I have always been fascinated by Kanban boards and project management systems, so I brought those into the idea as well.",
+        "Treating them as one problem doesn't mean treating them as one thing. In Daybook a task is something I want done, a session is time I set aside for it, an appointment is something I can't move, a reminder is a nudge, and a record is what actually happened. They all live in one store, but each keeps its own meaning, so moving a focus session never moves the call next to it, and ticking off a reminder never marks the work as done.",
+        "Armed with all of that, and the fact that I use Notion Calendar every day, I built the first version: a light, three-column planner with a mini calendar on the left, the week in the middle, and a panel on the right to add tasks and ask for a replanned day, which only changed once I approved it. It worked as a calendar, but every new need, like a reminder that fires in the middle of something else or a project that runs for weeks, would have meant another option in the block editor. So before adding more, I went to the research."
       ],
       inlineMedia: [
         {
-          afterParagraph: 3,
+          afterParagraph: 4,
           media: {
             kind: "image",
             src: `${mediaPath}/history-quiet-desk.png`,
-            alt: "Quiet Desk, an early planner with a timeline of planned sessions beside a task board, shown with sample data",
+            alt: "An early version of Daybook with a timeline of planned sessions beside a task board, shown with sample data",
             width: 1440,
             height: 1050
           },
           secondaryMedia: {
             kind: "image",
             src: `${mediaPath}/history-first-calendar.png`,
-            alt: "The first Daybook, a three-column planner with a mini calendar, a week grid and a panel for adding tasks and replanning, shown with sample data",
+            alt: "The first Daybook calendar, a three-column planner with a mini calendar, a week grid and a panel for adding tasks and replanning, shown with sample data",
             width: 1440,
             height: 900
           },
-          caption: "Quiet Desk and the first Daybook a day later, re-rendered from the original code with sample data."
+          caption: "Two of the earliest versions, re-rendered from the original code with sample data."
         }
       ]
     },
