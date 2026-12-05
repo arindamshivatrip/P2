@@ -23,6 +23,9 @@ const previewSlugs = [
   "daybook"
 ];
 
+const flightDuration = 920;
+const flightEase = "cubic-bezier(.34,.22,.22,1)";
+
 function Arrow() {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -33,75 +36,109 @@ function Arrow() {
 
 export function ProjectPortal({ projects }: { projects: PortalProject[] }) {
   const reducedMotion = usePrefersReducedMotion() === true;
-  const [galleryOpen, setGalleryOpen] = useState(false);
   const [projectOrder, setProjectOrder] = useState<PortalProject[]>(projects);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const surfaceRef = useRef<HTMLDivElement>(null);
-  const thresholdRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const veilRef = useRef<HTMLDivElement>(null);
+  const portraitRef = useRef<HTMLDivElement>(null);
+  const rimRef = useRef<HTMLDivElement>(null);
+  const worldRef = useRef<HTMLDivElement>(null);
   const fieldRef = useRef<HTMLDivElement>(null);
   const wallRef = useRef<HTMLUListElement>(null);
   const openingRef = useRef<HTMLSpanElement>(null);
+  const collageRef = useRef<HTMLSpanElement>(null);
+  const flightCollageRef = useRef<HTMLSpanElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const travelRef = useRef<Animation[]>([]);
+  const flightRef = useRef<Animation[]>([]);
+  const unlockScrollRef = useRef<(() => void) | undefined>(undefined);
   const portalPosters = previewSlugs.flatMap((slug) => projects.find((project) => project.slug === slug)?.src ?? []);
 
-  useEffect(() => {
-    if (!galleryOpen) return;
+  useEffect(() => () => {
+    flightRef.current.forEach((animation) => animation.cancel());
+    unlockScrollRef.current?.();
+  }, []);
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      travelRef.current.forEach((animation) => animation.cancel());
-    };
-  }, [galleryOpen]);
-
-  function travel(entering: boolean) {
+  function animateFlight(entering: boolean) {
     const dialog = dialogRef.current;
-    const surface = surfaceRef.current;
     const opening = openingRef.current;
-    const threshold = thresholdRef.current;
-    if (!dialog || !surface || !opening || !threshold) return;
+    const stage = stageRef.current;
+    const veil = veilRef.current;
+    const portrait = portraitRef.current;
+    const rim = rimRef.current;
+    const world = worldRef.current;
+    const controls = closeRef.current?.parentElement;
+    if (!dialog || !opening || !stage || !veil || !portrait || !rim || !world || !controls) return;
+
+    // Reverse the active shot from its current frame if Escape interrupts it.
+    if (flightRef.current.length) {
+      dialog.dataset.travel = "out";
+      flightRef.current.forEach((animation) => animation.updatePlaybackRate(-1.45));
+      return;
+    }
 
     const rect = opening.getBoundingClientRect();
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
-    const center = `${x}px ${y}px`;
-    const aperture = (scale: number) => `ellipse(${rect.width * scale / 2}px ${rect.height * scale / 2}px at ${center})`;
-    const fullScale = Math.max(innerWidth / rect.width, innerHeight / rect.height) * 3.5;
-
-    travelRef.current.forEach((animation) => animation.cancel());
-    surface.style.setProperty("--portal-origin", center);
-    Object.assign(threshold.style, { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` });
+    const stageRect = stage.getBoundingClientRect();
+    const worldRect = world.getBoundingClientRect();
+    const radiusX = rect.width / 2;
+    const radiusY = rect.height / 2;
+    const fullScale = 1.04 * Math.hypot(
+      Math.max(x - stageRect.left, stageRect.right - x) / radiusX,
+      Math.max(y - stageRect.top, stageRect.bottom - y) / radiusY
+    );
+    const aperture = (scale: number) => `ellipse(${radiusX * scale}px ${radiusY * scale}px at ${x - stageRect.left}px ${y - stageRect.top}px)`;
+    const anchor = { left: `${rect.left - stageRect.left}px`, top: `${rect.top - stageRect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` };
+    Object.assign(portrait.style, anchor);
+    Object.assign(rim.style, anchor);
+    if (collageRef.current && flightCollageRef.current) {
+      flightCollageRef.current.style.transform = getComputedStyle(collageRef.current).transform;
+    }
     dialog.dataset.travel = entering ? "in" : "out";
 
-    const reveal = surface.animate(entering ? [
-      { clipPath: aperture(1), offset: 0, easing: "ease-in-out" },
-      { clipPath: aperture(.87), offset: .17, easing: "cubic-bezier(.58,.03,.14,1)" },
-      { clipPath: aperture(fullScale), offset: .79 },
-      { clipPath: aperture(fullScale), offset: 1 }
-    ] : [
-      { clipPath: aperture(fullScale) },
-      { clipPath: aperture(1) }
-    ], { duration: entering ? 1280 : 560, easing: entering ? "linear" : "cubic-bezier(.52,0,.22,1)", fill: "both" });
-
-    const rings = Array.from(threshold.children, (ring, index) => ring.animate(entering ? [
-      { scale: .84, opacity: 0 },
-      { scale: 1, opacity: .9, offset: .18 },
-      { scale: fullScale * 1.04, opacity: 0 }
-    ] : [
-      { scale: fullScale * 1.02, opacity: 0 },
-      { opacity: .82, offset: .58 },
-      { scale: 1, opacity: 0 }
-    ], { duration: entering ? 830 : 510, delay: index * (entering ? 61 : 22), easing: "cubic-bezier(.5,0,.17,1)" }));
-
-    travelRef.current = [reveal, ...rings];
-    void reveal.finished.then(() => {
+    const animate = (element: Element, frames: Keyframe[], easing = flightEase) =>
+      element.animate(frames, { duration: flightDuration, easing, fill: "both" });
+    const origin = `${x - worldRect.left}px ${y - worldRect.top}px`;
+    const reveal = animate(stage, [{ clipPath: aperture(1) }, { clipPath: aperture(fullScale) }]);
+    const animations = [
+      reveal,
+      animate(rim, [{ transform: "scale(1)" }, { transform: `scale(${fullScale})` }]),
+      animate(rim, [{ opacity: .75 }, { opacity: .46, offset: .22 }, { opacity: 0, offset: .56 }, { opacity: 0 }]),
+      animate(veil, [{ opacity: 0 }, { opacity: .27, offset: .42 }, { opacity: 0 }]),
+      animate(portrait, [
+        { transform: "scale(1)", opacity: 1 },
+        { opacity: 1, offset: .14 },
+        { opacity: 0, offset: .65 },
+        { transform: `scale(${fullScale})`, opacity: 0 }
+      ]),
+      animate(world, [
+        { transform: "scale(.66) rotate(-4deg)", transformOrigin: origin },
+        { transform: "scale(1) rotate(0deg)", transformOrigin: origin }
+      ]),
+      animate(controls, [
+        { opacity: 0, transform: "translateY(-10px)" },
+        { opacity: 0, transform: "translateY(-10px)", offset: .55 },
+        { opacity: 1, transform: "translateY(0)" }
+      ])
+    ];
+    flightRef.current = animations;
+    const start = document.timeline.currentTime;
+    animations.forEach((animation) => {
+      if (entering) animation.startTime = start;
+      else {
+        animation.currentTime = flightDuration;
+        animation.playbackRate = -1.45;
+      }
+    });
+    reveal.onfinish = () => {
+      if (flightRef.current[0] !== reveal) return;
+      if (dialog.dataset.travel === "out") dialog.close();
       delete dialog.dataset.travel;
-      if (!entering) dialog.close();
-      reveal.cancel();
-    }, () => {});
+      flightRef.current = [];
+      animations.forEach((animation) => animation.cancel());
+    };
   }
 
   function openGallery() {
@@ -110,19 +147,30 @@ export function ProjectPortal({ projects }: { projects: PortalProject[] }) {
 
     dialog.showModal();
     if (surfaceRef.current) surfaceRef.current.scrollTop = 0;
-    setGalleryOpen(true);
     closeRef.current?.focus({ preventScroll: true });
-    if (!reducedMotion) travel(true);
+    if (!reducedMotion) animateFlight(true);
+
+    // Preserve the opening's viewport coordinates while locking page scroll.
+    const body = document.body;
+    const previousOverflow = body.style.overflow;
+    const previousPadding = body.style.paddingInlineEnd;
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+    if (scrollbar > 0) body.style.paddingInlineEnd = `calc(${getComputedStyle(body).paddingInlineEnd} + ${scrollbar}px)`;
+    body.style.overflow = "hidden";
+    unlockScrollRef.current = () => {
+      body.style.overflow = previousOverflow;
+      body.style.paddingInlineEnd = previousPadding;
+    };
   }
 
   function closeGallery() {
     const dialog = dialogRef.current;
     if (!dialog?.open || dialog.dataset.travel === "out") return;
-    if (reducedMotion || dialog.dataset.travel === "in") {
+    if (reducedMotion) {
       dialog.close();
       return;
     }
-    travel(false);
+    animateFlight(false);
   }
 
   function moveThroughField(event: PointerEvent<HTMLDivElement>) {
@@ -148,10 +196,18 @@ export function ProjectPortal({ projects }: { projects: PortalProject[] }) {
 
   function restorePage() {
     if (dialogRef.current) delete dialogRef.current.dataset.travel;
-    travelRef.current.forEach((animation) => animation.cancel());
-    setGalleryOpen(false);
+    flightRef.current.forEach((animation) => animation.cancel());
+    flightRef.current = [];
+    unlockScrollRef.current?.();
+    unlockScrollRef.current = undefined;
     buttonRef.current?.focus({ preventScroll: true });
   }
+
+  const previewImages = portalPosters.map((src) => (
+    // The matching crops in the zero and its moving copy use the same source.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img key={src} src={src} alt="" decoding="async" />
+  ));
 
   return (
     <section className={styles.page}>
@@ -166,12 +222,8 @@ export function ProjectPortal({ projects }: { projects: PortalProject[] }) {
           onClick={openGallery}
         >
           <span ref={openingRef} className={styles.opening}>
-            <span className={styles.collage} aria-hidden="true">
-              {portalPosters.map((src) => (
-                // These small preview crops are decorative, and have a fixed CSS size.
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={src} src={src} alt="" decoding="async" />
-              ))}
+            <span ref={collageRef} className={styles.collage} aria-hidden="true">
+              {previewImages}
             </span>
           </span>
           <span className={styles.enter}>Explore projects <Arrow /></span>
@@ -190,25 +242,26 @@ export function ProjectPortal({ projects }: { projects: PortalProject[] }) {
         event.preventDefault();
         closeGallery();
       }}>
-        <div ref={surfaceRef} className={styles.surface} onPointerMove={moveThroughField}>
-          <div className={styles.fieldAnchor} aria-hidden="true"><div ref={fieldRef} className={styles.field} /></div>
-          <nav className={styles.galleryBar} aria-label="Project gallery controls">
-            <button className={styles.shuffle} type="button" onClick={shuffleProjects}>
-              Shuffle
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <path d="M4 6h3c4 0 6 12 10 12h3m-3-3 3 3-3 3M4 18h3c4 0 6-12 10-12h3m-3-3 3 3-3 3" />
-              </svg>
-            </button>
-            <button ref={closeRef} className={styles.close} type="button" onClick={closeGallery}>
-              Back to 404
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <path d="m6 6 12 12M18 6 6 18" />
-              </svg>
-            </button>
-          </nav>
-          <div className={styles.world}>
-            <h2 id="project-gallery-title">All <em>projects</em></h2>
-            {galleryOpen && (
+        <div ref={veilRef} className={styles.veil} aria-hidden="true" />
+        <div ref={stageRef} className={styles.stage}>
+          <div ref={surfaceRef} className={styles.surface} onPointerMove={moveThroughField}>
+            <div className={styles.fieldAnchor} aria-hidden="true"><div ref={fieldRef} className={styles.field} /></div>
+            <nav className={styles.galleryBar} aria-label="Project gallery controls">
+              <button className={styles.shuffle} type="button" onClick={shuffleProjects}>
+                Shuffle
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                  <path d="M4 6h3c4 0 6 12 10 12h3m-3-3 3 3-3 3M4 18h3c4 0 6-12 10-12h3m-3-3 3 3-3 3" />
+                </svg>
+              </button>
+              <button ref={closeRef} className={styles.close} type="button" onClick={closeGallery}>
+                Back to 404
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                  <path d="m6 6 12 12M18 6 6 18" />
+                </svg>
+              </button>
+            </nav>
+            <div ref={worldRef} className={styles.world}>
+              <h2 id="project-gallery-title">All <em>projects</em></h2>
               <ul ref={wallRef} className={styles.projects}>
                 {projectOrder.map((project) => (
                   <li key={project.id} className={styles.project} data-artwork={Boolean(project.src)}>
@@ -221,10 +274,13 @@ export function ProjectPortal({ projects }: { projects: PortalProject[] }) {
                   </li>
                 ))}
               </ul>
-            )}
+            </div>
+          </div>
+          <div ref={portraitRef} className={`${styles.opening} ${styles.flightPreview}`} aria-hidden="true">
+            <span ref={flightCollageRef} className={styles.collage}>{previewImages}</span>
           </div>
         </div>
-        <div ref={thresholdRef} className={styles.threshold} aria-hidden="true"><i /><i /><i /><i /></div>
+        <div ref={rimRef} className={styles.rim} aria-hidden="true" />
       </dialog>
     </section>
   );

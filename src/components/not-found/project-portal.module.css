@@ -130,6 +130,17 @@
 
 .dialog::backdrop { background: transparent; }
 
+.stage, .veil {
+  position: absolute;
+  inset: 0;
+}
+
+.veil {
+  pointer-events: none;
+  background: #302642;
+  opacity: 0;
+}
+
 .surface {
   position: relative;
   height: 100%;
@@ -205,7 +216,6 @@
   width: min(100%, 98rem);
   margin: auto;
   padding: 0 clamp(1.2rem, 5vw, 5.5rem) clamp(3rem, 9vw, 9rem);
-  transform-origin: var(--portal-origin, center);
 }
 
 .world h2 {
@@ -254,44 +264,23 @@
   list-style: none;
 }
 
-.dialog[data-travel] .surface { overflow-y: hidden; }
-.dialog[data-travel="in"] .world { animation: come-through 1250ms cubic-bezier(.13,.64,.17,1) both; }
-.dialog[data-travel="in"] .galleryBar { animation: controls-in 1100ms ease both; }
-.dialog[data-travel="out"] .world { animation: pull-back 560ms ease-in both; }
+.dialog[data-travel] .surface { pointer-events: none; }
+.dialog[data-travel] .field::before, .dialog[data-travel] .project { animation-play-state: paused; }
 
-@keyframes come-through {
-  0% { transform: scale(.27) rotate(-13deg); filter: blur(3px); }
-  26% { transform: scale(.44) rotate(-8deg); }
-  68% { transform: scale(1.046) rotate(.65deg); filter: blur(0); }
-  100% { transform: none; filter: none; }
-}
-
-@keyframes controls-in {
-  0%, 55% { opacity: 0; transform: translateY(-24px); }
-  to { opacity: 1; transform: none; }
-}
-
-@keyframes pull-back {
-  to { transform: scale(.63) rotate(-8deg); filter: blur(2px); }
-}
-
-.threshold {
+.flightPreview, .rim {
   position: absolute;
-  z-index: 4;
   pointer-events: none;
-}
-
-.threshold i {
-  position: absolute;
-  inset: 0;
-  border: 1.5px solid #ff8d38;
   border-radius: 50%;
   opacity: 0;
 }
 
-.threshold i:nth-child(2) { border-color: #f1eafc; }
-.threshold i:nth-child(3) { border-color: #322342; }
-.threshold i:nth-child(4) { border-color: #b185ec; }
+.flightPreview { z-index: 5; }
+.flightPreview .collage { transition: none; }
+
+.rim {
+  border: 1px solid #ff9b50;
+  box-shadow: 0 2px 8px #b9521d60, inset 0 0 0 1px #fff5e1;
+}
 
 .project {
   --tile-radius: clamp(.95rem, 2vw, 1.75rem);
