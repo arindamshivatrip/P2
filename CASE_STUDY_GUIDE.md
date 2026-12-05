@@ -1,6 +1,6 @@
 # Case Study Writing Guide
 
-_Written Dec 2026 from the rounds of edits on Two Ways of Seeing (`src/data/two-ways-of-seeing.ts`), where Ari rewrote a first draft section by section. That page is the reference example. Use this guide for any case study that needs to sound like Ari wrote it, and to fix the older pages._
+_Written Dec 2026 from the rounds of edits on Two Ways of Seeing (`src/data/two-ways-of-seeing.ts`), where Ari rewrote a first draft section by section. That page is the reference example. Use this guide for any case study that needs to sound like Ari wrote it, and to fix the older pages. Daybook is the second reference page; see the rules from its rewrite below._
 
 ## The one rule behind all the others
 
@@ -76,6 +76,47 @@ Search the draft for these, and fix every hit:
 - any number in the copy: does it change the reader's understanding? If not, cut it
 - any sentence the embedded artifact already shows: cut it
 - any sentence that sounds like a trailer or a pull quote: rewrite it plainly
+
+## Rules from the Daybook rewrite (Dec 2026)
+
+Daybook (`src/data/daybook.ts`) is now the second reference page. These came out of Ari's rounds of edits on it.
+
+### Structure
+- **The line under the title describes the product in plain words** ("An AI-enabled calendar and task management system."). Not a question, not a story.
+- **Overview is about the system**: what it is, what it combines, where it runs. The story goes in **Background**, in Ari's voice, starting from the real origin (Daybook started as a Spotify display on a Kindle, not as a planner).
+- **Section titles are plain nouns or Ari's own phrasing** ("A fundamental rethinking of the calendar", "Finding inspiration in research", "The views", "Architecture").
+- **Group related views in one section** (in-app views and per-device views together) instead of giving each its own section.
+- **Systems get an architecture diagram**, not a tiered "where I see it" map. Name only patterns the project really uses.
+- **Related links don't go at the top.** Cross-links to other projects aren't important enough to sit above the Overview.
+- **No conclusion or Reflection** unless Ari writes one.
+
+### Research and decisions
+- **Research to implementation is a two-column list**: the feature name on top, "The research" on one side, "In <product>" on the other, each a complete sentence.
+- **The implementation side describes what the product does**, not "I" or "me", and says how where it matters (for example "from the Add sheet, a shortcut or ChatGPT over MCP").
+- **No inline citations and no "In Daybook:" colon form.** Citations go in a References section at the end of the page.
+- **Only built features.** No "will" and no "(planned)". If it isn't built, leave it out.
+
+### Voice
+- **Don't over-explain.** One idea per paragraph, let the media carry what it shows, and cut lines that restate the obvious.
+- **Inspiration credits stay short** ("inspired by Teenage Engineering and Dieter Rams, with paper and ink tones..."), never a breakdown of who contributed what.
+- **Keep Ari's dictated lines close to how he said them** ("Building is, after all, about taking what you're given and running with it.") and weave quotes into sentences instead of setting them apart.
+- **Avoid flowery abstractions** ("Treating them as one problem doesn't mean treating them as one thing") and cadence that reads like a list of clauses.
+
+### Captions
+- **Short and plain**: "The first iteration.", "From the first Home to the current one.", "Daybook on a phone." Never over-specify ("recorded from the original code with sample data").
+
+### Media
+- **Real motion over stills.** Short silent loops (MP4 only, H.264 yuv420p): WebM caused a pink band at the top of clips in Chrome on Windows. Clips play at their own aspect ratio, tall ones centered, with a hover-only Pause.
+- **Real footage beats renders** (a phone video of the Kindle on the desk). Real screen recordings beat replays; label honestly which app is shown.
+- **No real personal data.** Replace schedule items, names and reminders with innocuous text in the same font and colours. Don't blur, it looks bad.
+- **No third-party artwork in renders** (album covers): use placeholders. Real footage of Ari's own device in use is fine.
+- **The Kindle is grayscale**, so nothing about it should show colour.
+- **Keep interactive pieces simple.** Scrollytelling timelines, highlighter sweeps and pinned boards were all rejected as clunky. A clean static layout won.
+
+### Workflow
+- **Sweep the project's own docs first** (decision logs, product and design docs, READMEs, git history) with cheap read-only agents, and follow what they record instead of guessing.
+- **Ask Codex for captures** with a precise prompt: synthetic seed, fixed clock, commit, viewport, MP4 only, posters, no real data, report what was used.
+- **Ari edits by dictation, section by section.** Apply every point in a message, including ones mixed in with other requests, and confirm each one back.
 
 ## Pages to revisit with this guide
 

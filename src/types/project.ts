@@ -156,7 +156,8 @@ export type ProjectDetailSectionType =
   | "reflection"
   | "research-map"
   | "system-map"
-  | "architecture";
+  | "architecture"
+  | "trove-pipeline";
 
 export type ProjectDetailSectionLayout = "default" | "media-left" | "media-right" | "wide";
 

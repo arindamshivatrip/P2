@@ -66,7 +66,7 @@ export const daybook: Project = {
       type: "text",
       body: [
         "Daybook is a calendar and task management system that I built for myself and use as part of my daily routine. Unlike most planners, which treat tasks, calendars and projects as three separate systems, Daybook is a combined source of truth and a life planner. As somebody who struggles with prioritizing work and keeping track of the things I need to get done, and who works much better when I'm holding myself accountable, I needed those three to live in one place.",
-        "It runs locally on a mini PC at home. I use it in the browser and as a phone app, and a jailbroken Kindle on my desk shows what I'm doing now and what comes next.",
+        "It runs locally on a mini PC at home, including a small LLM that sorts my tasks. I use it in the browser and as a phone app, and a jailbroken Kindle on my desk shows what I'm doing now and what comes next.",
         "I can also work with it through an MCP connection in Claude and ChatGPT, which lets me use their intelligence to manage my tasks and move things around."
       ]
     },
@@ -332,6 +332,16 @@ export const daybook: Project = {
           },
           caption: "The first Kindle version, and the redesign."
         }
+      ]
+    },
+    {
+      id: "local-ai",
+      title: "A local LLM on a small machine",
+      type: "text",
+      body: [
+        "Daybook runs its own AI on a very underpowered machine: an off-lease mini PC with a six-core 8th-gen processor, 8 GB of memory and no graphics card. A small model, Qwen 2.5 3B through Ollama, runs on the CPU and sorts every new task into a category, like coursework, job search or errands.",
+        "That only works because it doesn't need to happen immediately. Saving a task returns straight away, and a background job picks up new tasks every minute, including ones added through ChatGPT or Claude, and labels them a few seconds later. A label I set myself always wins, anything ambiguous stays uncategorized instead of getting a guess, and a late result can never overwrite an edit I made in the meantime.",
+        "Running it locally means my tasks never leave the house for this, and it costs nothing per request. The conversational, heavier thinking happens in ChatGPT or Claude over MCP, and the small, constant background work happens at home."
       ]
     },
     {

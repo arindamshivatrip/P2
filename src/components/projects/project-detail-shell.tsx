@@ -13,6 +13,7 @@ import { YouTubeEmbed } from "@/components/projects/youtube-embed";
 import { ResearchMap } from "@/components/projects/research-map";
 import { MotionClip } from "@/components/projects/motion-clip";
 import { ArchitectureDiagram } from "@/components/projects/architecture-diagram";
+import { TrovePipeline } from "@/components/projects/trove-pipeline";
 import { SystemMap } from "@/components/projects/system-map";
 import { getProjectCoverSrc } from "@/data/projects";
 import { getFallbackCoverImage } from "@/components/work/tile-media";
@@ -410,12 +411,13 @@ function renderSectionBody(lines: string[], inlineMedia?: ProjectDetailSectionIn
 }
 
 function ProjectDetailSectionBlock({ section }: { section: ProjectDetailSection }) {
-  if (section.type === "research-map" || section.type === "system-map" || section.type === "architecture") {
+  if (section.type === "research-map" || section.type === "system-map" || section.type === "architecture" || section.type === "trove-pipeline") {
     return (
       <section id={section.id} className="scroll-mt-24 border-t border-border/40 pt-8">
         <h2 className="font-display text-display-xs tracking-tight">
           {section.title}
         </h2>
+        {section.type === "trove-pipeline" ? <TrovePipeline /> : null}
         {section.body.length ? (
           <div className="mt-4 max-w-3xl">{renderSectionBody(section.body, section.inlineMedia)}</div>
         ) : null}
