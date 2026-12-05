@@ -52,15 +52,22 @@ export const daybook: Project = {
   themeKey: "AI",
   thumbnail: cover,
   coverImage: cover,
-  heroCaption: "Daybook's Home on a laptop, with sample projects and calendar blocks.",
+  video: {
+    src: "/videos/daybook/hero-tour.mp4",
+    poster: "/videos/daybook/hero-tour-poster.jpg",
+    title: "Daybook's Home, week calendar and task board, with sample data",
+    natural: true
+  },
+  heroCaption: "Home, the calendar and the task board.",
   detailSections: [
     {
       id: "overview",
       title: "Overview",
       type: "text",
       body: [
-        "Daybook is a calendar, task and project management system that I built for myself and use every day. Most planners treat tasks, calendars and projects as three separate problems. As somebody who struggles with prioritizing work and keeping track of the things I need to get done, and who works much better when I'm holding myself accountable, I see them as one, so Daybook puts all three in the same place.",
-        "It runs locally on a mini PC at home, works in the browser and as a phone app, and shows what I'm doing now and what comes next on a jailbroken Kindle on my desk. ChatGPT and Claude can connect to it through an MCP server I host, so they can read my day, add and move things, and propose a new plan, while approving that plan stays with me."
+        "Daybook is a calendar and task management system that I built for myself and use as part of my daily routine. Unlike most planners, which treat tasks, calendars and projects as three separate systems, Daybook is a combined source of truth and a life planner. As somebody who struggles with prioritizing work and keeping track of the things I need to get done, and who works much better when I'm holding myself accountable, I needed those three to live in one place.",
+        "It runs locally on a mini PC at home. I use it in the browser and as a phone app, and a jailbroken Kindle on my desk shows what I'm doing now and what comes next.",
+        "I can also work with it through an MCP connection in Claude and ChatGPT, which lets me use their intelligence to manage my tasks and move things around."
       ]
     },
     {
@@ -68,10 +75,25 @@ export const daybook: Project = {
       title: "Background",
       type: "text",
       body: [
-        "It didn't start as a planner. I had always been enamored by Spotify's Car Thing, which has since been discontinued, and when I saw someone use a jailbroken Kindle to make Spotify controls, I thought, what if I tried that?",
+        "Daybook didn't start as a calendar. It began as a dream of replicating Spotify's Car Thing on my desk. I had always been enamored by the Car Thing, which has since been discontinued, and when I saw someone use a jailbroken Kindle to make Spotify controls, I thought, what if I tried that?",
         "The idea behind it was calm technology, where information sits at the edge of your attention and you only look at it when you choose to. I also wanted to be more mindful and start reading again, and the idea of upcycling old tech appealed to me. I liked that the Kindle could be more than one thing: a quiet display on my desk, and still an e-reader when I pick it up.",
-        "I was originally going to run it off a Raspberry Pi Zero 2 W, but they were out of stock everywhere, so I found an off-lease HP mini PC on eBay instead. Building is all about taking what you're given and running with it.",
-        "I got the music working first, with the song playing on my Spotify and play, pause and next on the Kindle. Then I started thinking about putting my calendar and tasks on it too, and ran into the problem: all the information I wanted on that screen lived in several places that didn't talk to each other, and I also wanted to own my own data. If I wanted the screen, I would have to build the thing behind it."
+        "I was originally going to run it off a Raspberry Pi Zero 2 W, but they were out of stock everywhere, so I found an off-lease HP mini PC on eBay instead. Building is, after all, about taking what you're given and running with it, or as Hemingway put it in The Old Man and the Sea, \"think of what you can do with what there is.\"",
+        "I got the music working first. Whatever was playing on my Spotify showed up on the Kindle with its artwork, and I could play, pause and skip songs from the Kindle itself.",
+        "Then I thought, what if I put my calendar and tasks on it too? I realized the biggest issue was going to be that all the information I wanted on that screen lived in several places that didn't talk to each other, and I also wanted to own my own data. If I wanted the screen, I would have to build the thing behind it."
+      ],
+      inlineMedia: [
+        {
+          afterParagraph: 4,
+          media: {
+            kind: "video",
+            src: "/videos/daybook/kindle-desk.mp4",
+            poster: "/videos/daybook/kindle-desk-poster.jpg",
+            alt: "My Kindle on my desk showing the song playing on Spotify, then skipping to the next track",
+            width: 720,
+            height: 1174
+          },
+          caption: "The music view running on my Kindle."
+        }
       ]
     },
     {
@@ -79,63 +101,53 @@ export const daybook: Project = {
       title: "A fundamental rethinking of the calendar",
       type: "text",
       body: [
-        "Every task on my list is something that takes up space on my calendar. That includes things as mundane as eating and sleeping, and things as important as working on my thesis or applying to jobs. The latter are the kind of tasks that don't really have a set deadline, where you have to portion out time to work on them. So I started treating tasks and the calendar as the same problem.",
-        "I also realized that tasks are often part of a larger whole, so project management was a reasonable follow-up. I have always been fascinated by Kanban boards and project management systems, so I brought those into the idea as well.",
-        "Treating them as one problem doesn't mean treating them as one thing. In Daybook a task is something I want done, a session is time I set aside for it, an appointment is something I can't move, a reminder is a nudge, and a record is what actually happened. They all live in one store, but each keeps its own meaning, so moving a focus session never moves the call next to it, and ticking off a reminder never marks the work as done.",
-        "Armed with all of that, and the fact that I use Notion Calendar every day, I built the first version: a light, three-column planner with a mini calendar on the left, the week in the middle, and a panel on the right to add tasks and ask for a replanned day, which only changed once I approved it. It worked as a calendar, but every new need, like a reminder that fires in the middle of something else or a project that runs for weeks, would have meant another option in the block editor. So before adding more, I went to the research."
+        "Every task on my list is something that takes up space on my calendar. That includes things as mundane as eating and sleeping, and things as important as working on my thesis or applying to jobs. The latter are the kind of tasks that don't really have a set deadline, where you have to portion out time to work on them. So I wondered whether tasks and the calendar were really the same problem, seen through two different lenses. I also realized that tasks are often part of a larger whole, so project management was a reasonable follow-up. I have always been fascinated by Kanban boards and project management systems, so I considered bringing those into what would eventually become Daybook too.",
+        "Inspired by the visual design of Notion Calendar, I built the first version: a light, three-column planner with a mini calendar on the left, the week in the middle, and a panel on the right to add tasks and ask for a replanned day, which only changed once I approved it. It worked as a calendar, but every new need, like a reminder that fires in the middle of something else or a project that runs for weeks, would have meant another option in the block editor. So before adding more, I went to the research."
       ],
       inlineMedia: [
         {
-          afterParagraph: 4,
+          afterParagraph: 2,
           media: {
-            kind: "image",
-            src: `${mediaPath}/history-quiet-desk.png`,
-            alt: "An early version of Daybook with a timeline of planned sessions beside a task board, shown with sample data",
-            width: 1440,
-            height: 1050
-          },
-          secondaryMedia: {
-            kind: "image",
-            src: `${mediaPath}/history-first-calendar.png`,
-            alt: "The first Daybook calendar, a three-column planner with a mini calendar, a week grid and a panel for adding tasks and replanning, shown with sample data",
+            kind: "video",
+            src: "/videos/daybook/first-daybook.mp4",
+            poster: "/videos/daybook/first-daybook-poster.jpg",
+            alt: "The first Daybook: adding a task, previewing a replanned day and approving it",
             width: 1440,
             height: 900
           },
-          caption: "Two of the earliest versions, re-rendered from the original code with sample data."
+          caption: "The first iteration."
         }
       ]
     },
     {
       id: "research",
-      title: "From research to features",
+      title: "Finding inspiration in research",
       type: "research-map",
       body: [
-        "I put together a research synthesis on adult ADHD and planning support, covering clinical trials of planning skills, prospective memory (remembering to do something later), and work on feedback, self-criticism and coming back after a lapse. Most of these studies don't test apps, so I treated every feature as a design hypothesis and kept track of whether the finding came from adults with ADHD or from other people and settings.",
-        "None of this shows that Daybook helps with ADHD, and I haven't tested it on myself yet. The plan is a two-week diary of Kindle glances against phone pickups and a seven-day trial of the daily review."
+        "Thinking about it more analytically, I figured a lot of other people had probably already worked out parts of this problem. So I looked into research on adult ADHD and planning support, covering clinical trials of planning skills, prospective memory (remembering to do something later), and work on feedback, self-criticism and coming back after a lapse. Most of these studies end in hypotheses rather than tested apps, so I treated their findings as design hypotheses and used them as the basis for what to build next.",
+        "Daybook isn't built for people with ADHD specifically. It's meant to support the executive functions, like planning, getting started and coming back to work, that people with ADHD often find harder to regulate on their own.",
+        "The research shaped both how Daybook looks and how it works. These are the connections between them, and the full references are at the end of the page."
       ],
       researchMap: [
         {
           theme: "Remembering to do things",
           entries: [
             {
-              finding: "Adults with ADHD had more trouble remembering to do something at a set time than when an event prompted them.",
-              source: "Altgassen et al., 2014",
-              evidence: "direct",
-              feature: "Reminders can fire at a clock time, relative to a session, or after a stretch of active work.",
+              label: "Reminders tied to sessions",
+              finding: "Adults with ADHD find it harder to remember to do something at a set time than when something else prompts them.",
+              feature: "A reminder can go off at a set time, when a session starts or ends, or after a stretch of focused work.",
               status: "built"
             },
             {
-              finding: "When setting a reminder took more clicks, people set fewer of them.",
-              source: "Chiu and Gilbert, 2024",
-              evidence: "transfer",
-              feature: "Quick capture from anywhere, which drops me back into the session I was in.",
+              label: "Quick capture",
+              finding: "People set fewer reminders when setting one takes more clicks.",
+              feature: "Thoughts and reminders can be captured in one step from the Add sheet, a shortcut, or by asking ChatGPT or Claude through MCP, and Daybook returns the user to the session they were in.",
               status: "built"
             },
             {
-              finding: "A phone notification hurt focus on a demanding task even when people didn't touch the phone.",
-              source: "Stothart et al., 2015",
-              evidence: "transfer",
-              feature: "Missed reminders wait quietly in an inbox instead of arriving as a burst of notifications.",
+              label: "A quiet inbox for reminders",
+              finding: "A phone notification breaks focus on a demanding task, even when you don't pick up the phone.",
+              feature: "Missed reminders wait in an inbox instead of arriving as a burst of notifications.",
               status: "built"
             }
           ]
@@ -144,24 +156,21 @@ export const daybook: Project = {
           theme: "Starting and coming back",
           entries: [
             {
-              finding: "A structured program of planning skills worked better than general support, but only as a whole package, so no single piece can take the credit.",
-              source: "Solanto et al., 2010",
-              evidence: "direct",
-              feature: "A first action on each task and session, so starting means doing one small, concrete thing.",
+              label: "First action",
+              finding: "Structured programs that teach planning skills, including breaking tasks into small steps, helped adults with ADHD more than general support did.",
+              feature: "Every task and session starts with a first action, one small and concrete step to get going.",
               status: "built"
             },
             {
-              finding: "Writing a quick plan for picking work back up made an interruption cost less.",
-              source: "Leroy and Glomb, 2018",
-              evidence: "transfer",
-              feature: "A return note when I pause, which shows up the next time I open that session.",
+              label: "Return note",
+              finding: "Writing a quick plan for picking work back up makes an interruption cost less.",
+              feature: "Pausing a session lets the user leave a return note, which Daybook shows the next time that session is opened.",
               status: "built"
             },
             {
-              finding: "In an online self-help program, only 29% of adults finished every module.",
-              source: "Kenter et al., 2023",
-              evidence: "direct",
-              feature: "A Home that shows Now and Next first and keeps everything else one tap away.",
+              label: "Now and Next first",
+              finding: "Most adults in an online self-help program dropped off before finishing it.",
+              feature: "Home shows what is happening now and what comes next, with everything else one tap away, so there is no planning ritual to get through first.",
               status: "built"
             }
           ]
@@ -170,30 +179,20 @@ export const daybook: Project = {
           theme: "Being honest about the day",
           entries: [
             {
-              finding: "Keeping track of progress toward a goal helped people reach it, more so when the progress was written down.",
-              source: "Harkin et al., 2016",
-              evidence: "transfer",
-              feature: "A daily review that compares the plan I adopted with what I recorded, and leaves the outcome for me to judge.",
+              label: "Daily review",
+              finding: "Tracking progress toward a goal helps people reach it, especially when the progress is written down.",
+              feature: "At the end of the day, Daybook compares the adopted plan with what was actually recorded, and the user decides how the day went.",
               status: "built"
             },
             {
+              label: "Unknown stays unknown",
               finding: "People often stop tracking and start again, and a gap is normal rather than a failure.",
-              source: "Epstein et al., 2015",
-              evidence: "transfer",
-              feature: "A missing record stays unknown instead of becoming zero, and the percentage is held back until the day is complete.",
+              feature: "A missing record stays unknown instead of counting as zero, and the day's percentage only appears once the day is complete.",
               status: "built"
             },
             {
-              finding: "Adults with ADHD reported more perceived criticism and less self-compassion.",
-              source: "Beaton, Sirois and Milne, 2020",
-              evidence: "direct",
-              feature: "Feedback written as a plain observation, like \"started 25 minutes later\", next to what changed.",
-              status: "planned"
-            },
-            {
-              finding: "Short breaks left people less tired, though the effect on performance wasn't clear.",
-              source: "Albulescu et al., 2022",
-              evidence: "transfer",
+              label: "Protected rest",
+              finding: "Short breaks help people feel less tired.",
               feature: "Meals, sleep and personal time are protected holds that any replan has to work around.",
               status: "built"
             }
@@ -202,203 +201,178 @@ export const daybook: Project = {
       ]
     },
     {
-      id: "screens",
-      title: "The screens",
+      id: "views",
+      title: "The views",
       type: "text",
       body: [
-        "### Home",
-        "The first Home I got back was blocky, button-heavy and wordy, with a box around every control, so I rejected it and asked for something closer to Notion: clean and quiet, with the detail there when I open it. A day later I went the other way for this one screen and asked for graphs, a bento grid and a slightly skeuomorphic feel, because [NEEDS: why the Notion-like Home stopped feeling right]. I looked at six directions, from a vintage Indian matchbox print to neumorphism, claymorphism and a console inspired by Teenage Engineering, and picked the tactile Teenage Engineering one. Its paper and ink colours, single terracotta accent and type carried over to the rest of the app, but the bento grid stayed on Home, because a personal desk can be playful in a way a dense calendar can't. My schedule and reminders sit at the top, today's progress only counts the tasks I picked for the day, and there is no productivity score anywhere.",
         "### Calendar",
-        "I replaced Google's eleven bright event colours with an earthy palette, because with candy pastels every block was fighting for attention. Personal holds like meals and sleep are hatched instead of grey, so they don't look disabled, and imported appointments are just outlines, so whatever is happening right now stands out. Copying a block opens it as a draft I have to save, so I can't duplicate a week of sessions by accident.",
-        "### On my phone",
-        "On the phone the agenda opens first, and the option to adjust the rest of the day only appears once the day has actually slipped. Reminders can fire at a clock time, relative to a session, or after I've been working for a while, and tapping Done only acknowledges the reminder, never the task. The daily review compares what I planned with what I recorded, keeps a missing record as unknown, and only shows a percentage when the day is closed and fully covered.",
-        "### The Kindle",
-        "The first version on the Kindle had big outlined buttons on every screen, and finishing a task took three taps across three screens, ending in a confirmation. Using it on my desk showed what else was wrong: the music view was sparse, only three of my fourteen tasks fit, the buttons at the bottom moved between screens, and the light stayed on.",
-        "In the redesign I dropped the boxes for serif type, thin lines and soft grey shading. One tap on a checkbox now finishes a task and strikes it through, and a second tap within a minute undoes it. Tasks page instead of getting cut off, the navigation stays in one place, a corner button clears e-ink ghosting, and Exit goes cleanly back to the Kindle library. The Kindle never holds the Daybook credential: it sends where I tapped and which frame it was showing, and the server decides what that tap means."
+        "The calendar is the most straightforward view, and it is inspired mostly by Notion Calendar. It uses an earthy palette, with one muted tone for each kind of event in place of Google's eleven bright colours. Personal holds like meals and sleep are hatched rather than grey so they don't look disabled, imported appointments are drawn as outlines so whatever is happening right now stands out, and copying a block opens it as a draft to review, so a week of sessions can't be duplicated by accident.",
+        "### My tasks",
+        "My tasks is where the Kanban side of Daybook lives. The same tasks can be shown as a list or as a board, narrowed down to today, what's active, the inbox, what's done or the archive, and each task can belong to a project with its own milestones.",
+        "### Home",
+        "Ironically, Home was the last view I built. Daybook started with just a calendar and a to-do list, and I realized I needed a home when I noticed I didn't want to land on the calendar every time I opened it. I wanted a dashboard with an overview of the whole day, because by then Daybook held reminders, projects and recorded time as well as events and tasks.",
+        "The first version was inspired by Notion. It was clean, but it lacked personality, so I tried a few directions, from a vintage Indian matchbox print to neumorphism and claymorphism, before settling on a look inspired by Teenage Engineering and Dieter Rams, with paper and ink tones, one terracotta accent and panels that can be rearranged.",
+        "The schedule and reminders sit at the top, today's progress only counts the tasks picked for the day, and there is no productivity score anywhere.",
+        "### Idea Factory",
+        "Idea Factory is for things I might make, try or come back to someday. Ideas live apart from tasks, because saving something interesting shouldn't quietly turn into a commitment. Each one sits in a wishlist, exploring or planned state, can be captured from the app, a shortcut or ChatGPT, and only becomes a task when I decide it should.",
+        "### Across devices",
+        "Each device does a different job, so each gets its own view instead of one layout shrunk to fit.",
+        "**Laptop and monitor.** This is where the planning happens. The full calendar, the task board, projects and the daily review all live here, with room for detail.",
+        "**Phone.** The phone is for the day as it happens. The agenda opens first, capture lives in the Add sheet, reminders arrive here, and the option to adjust the rest of the day only appears once the day has actually slipped.",
+        "**Kindle.** The Kindle is for glancing. It sits on the desk in grayscale and shows what is happening now, what comes next and today's tasks, along with the music that's playing.",
+        "The first version worked, but it was cluttered, with big outlined buttons on every screen and three screens and a confirmation just to finish a task. The redesign cleaned it up with a clearer type hierarchy, icons for navigation and controls, tap areas larger than the icons themselves, and a footer that stays in the same place on every screen. Ticking a task off now takes one tap, a mistake is undone with a second tap instead of being guarded by a confirmation screen, and long task lists page instead of getting cut off."
       ],
       inlineMedia: [
         {
-          afterParagraph: 4,
+          afterParagraph: 7,
           media: {
             kind: "image",
-            src: `${mediaPath}/calendar-week.jpg`,
-            alt: "Daybook's week calendar with the scheduled block, its first action, and the next commitment shown above the grid",
-            width: 1440,
-            height: 852
+            src: `${mediaPath}/home-directions.jpg`,
+            alt: "Four Home directions side by side: a vintage Indian matchbox print, neumorphism, claymorphism and the Teenage Engineering inspired console",
+            width: 1920,
+            height: 1200
           },
-          caption: "The week calendar, with what's on now, its first action and the next commitment above the grid."
+          caption: "Four of the directions I tried for Home."
         },
         {
-          afterParagraph: 6,
+          afterParagraph: 2,
           media: {
-            kind: "image",
-            src: `${mediaPath}/screen-tasks-phone.jpg`,
-            alt: "Daybook's task list on a phone",
-            width: 390,
-            height: 844
+            kind: "video",
+            src: "/videos/daybook/calendar-move.mp4",
+            poster: "/videos/daybook/calendar-move-poster.jpg",
+            alt: "Moving a focus block in the week calendar, then copying it into a draft",
+            width: 1440,
+            height: 900
           },
-          gallery: [
-            {
-              kind: "image",
-              src: `${mediaPath}/screen-tasks-phone.jpg`,
-              alt: "Daybook's task list on a phone, with day, active, inbox, done and archive scopes",
-              width: 390,
-              height: 844
-            },
-            {
-              kind: "image",
-              src: `${mediaPath}/screen-reminders-phone.jpg`,
-              alt: "Daybook's reminders and next commitment on a phone in dark mode",
-              width: 390,
-              height: 844
-            },
-            {
-              kind: "image",
-              src: `${mediaPath}/screen-review-phone.jpg`,
-              alt: "Daybook's daily review on a phone in dark mode, comparing planned and recorded time",
-              width: 412,
-              height: 915
-            }
-          ],
-          caption: "Tasks, reminders and the daily review on a phone, with sample data."
+          caption: "Moving and copying a block."
+        },
+        {
+          afterParagraph: 4,
+          media: {
+            kind: "video",
+            src: "/videos/daybook/tasks-board.mp4",
+            poster: "/videos/daybook/tasks-board-poster.jpg",
+            alt: "My tasks switching to the board, moving a card from Ready to In progress, then opening a project's milestones",
+            width: 1440,
+            height: 900
+          },
+          caption: "The task board and a project's milestones."
         },
         {
           afterParagraph: 8,
           media: {
-            kind: "image",
-            src: `${mediaPath}/kindle-ambient-dashboard-daybook.png`,
-            alt: "The first Kindle scaffold, with large outlined buttons around Now, Next and a one-task list",
-            width: 1236,
-            height: 1648
+            kind: "video",
+            src: "/videos/daybook/home-before-after.mp4",
+            poster: "/videos/daybook/home-before-after-poster.jpg",
+            alt: "The first Home preview wiping across into the tactile Home, with the same sample data",
+            width: 1440,
+            height: 900
           },
-          secondaryMedia: {
-            kind: "image",
-            src: `${mediaPath}/kindle-scaffold-confirm.png`,
-            alt: "The first Kindle scaffold's separate confirmation screen for completing a task",
-            width: 1236,
-            height: 1648
-          },
-          caption: "The first Kindle version, where finishing a task went through a separate confirmation screen."
+          caption: "From the first Home to the current one."
         },
         {
-          afterParagraph: 9,
+          afterParagraph: 10,
           media: {
-            kind: "image",
-            src: `${mediaPath}/kindle-kindle-task-pages.png`,
-            alt: "Kindle frame showing Daybook's paged task list in grayscale",
+            kind: "video",
+            src: "/videos/daybook/idea-factory.mp4",
+            poster: "/videos/daybook/idea-factory-poster.jpg",
+            alt: "Saving an idea in Idea Factory, moving one from Wishlist to Exploring, and filtering to Planned",
+            width: 1440,
+            height: 900
+          },
+          caption: "Capturing and sorting ideas."
+        },
+        {
+          afterParagraph: 14,
+          media: {
+            kind: "video",
+            src: "/videos/daybook/phone-flow.mp4",
+            poster: "/videos/daybook/phone-flow-poster.jpg",
+            alt: "Daybook on a phone: agenda, adding a task, tasks and the daily review",
+            width: 820,
+            height: 1828
+          },
+          gallery: [
+            {
+            kind: "video",
+            src: "/videos/daybook/phone-flow.mp4",
+            poster: "/videos/daybook/phone-flow-poster.jpg",
+            alt: "Daybook on a phone: agenda, adding a task, tasks and the daily review",
+            width: 820,
+            height: 1828
+          },
+            {
+            kind: "video",
+            src: "/videos/daybook/reminders-phone.mp4",
+            poster: "/videos/daybook/reminders-phone-poster.jpg",
+            alt: "A reminder arriving on a phone and being acknowledged with Done",
+            width: 820,
+            height: 1828
+          }
+          ],
+          caption: "Daybook on a phone."
+        },
+        {
+          afterParagraph: 16,
+          media: {
+            kind: "video",
+            src: "/videos/daybook/kindle-old.mp4",
+            poster: "/videos/daybook/kindle-old-poster.jpg",
+            alt: "The first Kindle version, finishing a task through a task screen and a confirmation screen",
             width: 1236,
             height: 1648
           },
           secondaryMedia: {
-            kind: "image",
-            src: `${mediaPath}/kindle-kindle-now-playing-card.png`,
-            alt: "Kindle frame showing the now playing card with play and next controls",
+            kind: "video",
+            src: "/videos/daybook/kindle-new.mp4",
+            poster: "/videos/daybook/kindle-new-poster.jpg",
+            alt: "The redesigned Kindle view, ticking a task off with one tap and undoing it",
             width: 1236,
             height: 1648
           },
-          caption: "The redesigned task list and music view, with sample content."
+          caption: "The first Kindle version, and the redesign."
         }
       ]
     },
     {
-      id: "system",
-      title: "How it fits together",
-      type: "system-map",
+      id: "architecture",
+      title: "Architecture",
+      type: "architecture",
       body: [
-        "Everything runs on the mini PC at home. The Kindle and my phone are screens on top of it, Google Calendar is where my focus blocks get published and my appointments come from, and ChatGPT and Claude talk to it through an MCP server.",
-        "MCP is what makes the one-problem idea work across tools. Because there is one store with one set of rules, I can tell ChatGPT \"add the reimbursement form, 20 minutes, due Friday\" or \"move gym to 7\", and it lands in the same place my calendar and the Kindle read from. When the day goes wrong I can say \"I woke up late, reorganize today\", and the assistant checks a new plan against my meals, sleep and personal time and sends me a link. I wanted the final say on my own day, since I know my priorities and limits better than any assistant, so adopting a plan is a button only I can press.",
-        "Because I rely on it for my schedule, every release goes out with a backup, a health check and an automatic rollback. Both failures so far were caught that way, one from a file permission carried over from the backup step and one from a health check pointed at the wrong network address."
+        "Everything runs on a mini PC at home. These are personal tasks and I wanted to own my own data, so the database, the services and even the model that sorts new tasks into categories, a small LLM running locally, all live on that one machine.",
+        "I still wanted the convenience of the assistants I already use, and the good thing about MCP is that Daybook can show up anywhere that supports it, like ChatGPT and Claude. That takes a lot of the friction out of task management, because I can say \"add the reimbursement form, 20 minutes, due Friday\" or \"I woke up late, reorganize today\" wherever I already am, and it lands in the same place the calendar and the Kindle read from. Later on, the plan is to build Daybook its own assistant.",
+        "With assistants able to make changes, accountability matters. Every change lands in History, newest first, with who made it (me, an assistant over MCP, or Google Calendar) and what it looked like before, and the log can be filtered by who made the change. Nothing an assistant does on my behalf is invisible."
       ],
-      systemMap: {
-        defaultNode: "server",
-        tiers: [
-          {
-            label: "Where I see it",
-            nodes: [
-              {
-                id: "kindle",
-                label: "Kindle",
-                sub: "Now, Next, today's tasks and music",
-                holds: "Nothing private. It only keeps the last frame it drew.",
-                can: [
-                  "Show frames the server renders for it",
-                  "Send where I tapped and which frame it was showing",
-                  "Tick off a task, and undo it for a minute"
-                ],
-                cannot: [
-                  "Hold the Daybook credential",
-                  "Decide what a tap means",
-                  "Keep showing cached tasks once it loses the connection"
-                ]
-              },
-              {
-                id: "app",
-                label: "Phone and browser",
-                sub: "The full app",
-                holds: "My signed-in session.",
-                can: [
-                  "Plan, edit and review everything",
-                  "Approve a plan or a replan",
-                  "Record what happened and judge how the day went"
-                ]
-              },
-              {
-                id: "assistants",
-                label: "ChatGPT and Claude",
-                sub: "Through MCP",
-                holds: "Short-lived OAuth tokens that I approved on my own consent page.",
-                can: [
-                  "Read my day, week, tasks, projects and reminders",
-                  "Create and move tasks and sessions, set reminders and capture ideas",
-                  "Propose a replan and send me the link to approve it"
-                ],
-                cannot: [
-                  "Adopt or apply a plan",
-                  "Save my review of the day",
-                  "Change anything without it being recorded"
-                ]
-              }
-            ],
-            linkToNext: "Rendered frames for the Kindle, the web app for me, and an MCP server behind OAuth for the assistants"
+      inlineMedia: [
+        {
+          afterParagraph: 2,
+          media: {
+            kind: "video",
+            src: "/videos/daybook/chatgpt-daybook.mp4",
+            poster: "/videos/daybook/chatgpt-daybook-poster.jpg",
+            alt: "Asking ChatGPT for Tuesday's plan, adding groceries and a lock-in, then moving the lock-in to the evening, with Daybook updating each time",
+            width: 900,
+            height: 900
           },
-          {
-            label: "On my desk",
-            nodes: [
-              {
-                id: "server",
-                label: "Daybook on the mini PC",
-                sub: "HP ProDesk at home",
-                holds: "Tasks, projects, sessions, reminders, records, ideas and every plan I've adopted.",
-                can: [
-                  "Run the Daybook API, the MCP server and the Kindle bridge",
-                  "Check a proposed plan against meals, sleep and personal time",
-                  "Back up, health-check and roll back every release"
-                ],
-                cannot: [
-                  "Overwrite a plan I adopted. Later changes are saved as revisions"
-                ]
-              }
-            ],
-            linkToNext: "Focus blocks published out, appointments imported read-only"
-          },
-          {
-            label: "Outside",
-            nodes: [
-              {
-                id: "google",
-                label: "Google Calendar",
-                sub: "Two accounts",
-                holds: "My appointments, and the focus blocks Daybook publishes.",
-                can: [
-                  "Show my focus blocks next to everything else",
-                  "Supply the appointments Daybook plans around"
-                ],
-                cannot: ["Have its appointments edited by Daybook"]
-              }
-            ]
-          }
-        ]
-      }
+          caption: "Planning a Tuesday in ChatGPT, with Daybook updating through MCP."
+        }
+      ]
+    },
+    {
+      id: "references",
+      title: "References",
+      type: "text",
+      body: [
+        "Albulescu et al. (2022). \"Give me a break!\" A systematic review and meta-analysis on the efficacy of micro-breaks for increasing well-being and performance.",
+        "Altgassen, Kretschmer and Kliegel (2014). Task dissociation in prospective memory performance in individuals with ADHD.",
+        "Chiu and Gilbert (2024). Influence of the physical effort of reminder-setting on strategic offloading of delayed intentions.",
+        "Epstein, Ping, Fogarty and Munson (2015). A lived informatics model of personal informatics.",
+        "Harkin et al. (2016). Does monitoring goal progress promote goal attainment? A meta-analysis of the experimental evidence.",
+        "Kenter et al. (2023). A randomized trial of a seven-module self-guided digital intervention for adults with ADHD.",
+        "Leroy and Glomb (2018). Tasks interrupted: How anticipating time pressure on resumption of an interrupted task causes attention residue and low performance on interrupting tasks and how a \"ready-to-resume\" plan mitigates the effects.",
+        "Solanto et al. (2010). A randomized trial of group meta-cognitive therapy for adults with ADHD.",
+        "Stothart, Mitchum and Yehnert (2015). The attentional cost of receiving a cell phone notification."
+      ]
     }
   ]
 };

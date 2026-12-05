@@ -68,6 +68,10 @@ export interface ProjectVideo {
   src: string;
   poster?: string;
   title?: string;
+  /** Optional WebM version of src. */
+  webm?: string;
+  /** Show the hero video at its own aspect ratio instead of cropping it to the cover frame. */
+  natural?: boolean;
 }
 
 // A numbered figure on the work detail page: short caption under the media,
@@ -151,13 +155,16 @@ export type ProjectDetailSectionType =
   | "quote"
   | "reflection"
   | "research-map"
-  | "system-map";
+  | "system-map"
+  | "architecture";
 
 export type ProjectDetailSectionLayout = "default" | "media-left" | "media-right" | "wide";
 
 export interface ProjectDetailSectionMedia {
   kind: "image" | "video";
   src: string;
+  /** Optional WebM version of a video src. */
+  webm?: string;
   alt?: string;
   poster?: string;
   title?: string;
@@ -177,9 +184,11 @@ export interface ProjectDetailSectionInlineMedia {
 }
 
 export interface ResearchMapEntry {
+  /** Short name for the feature, shown on its box. */
+  label?: string;
   finding: string;
-  source: string;
-  evidence: "direct" | "transfer";
+  source?: string;
+  evidence?: "direct" | "transfer";
   feature: string;
   status: "built" | "planned";
 }

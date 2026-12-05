@@ -11,6 +11,8 @@ import { ExperimentBackLink } from "@/components/experiments/experiment-back-lin
 import { ProjectCoverLoop } from "@/components/projects/project-cover-loop";
 import { YouTubeEmbed } from "@/components/projects/youtube-embed";
 import { ResearchMap } from "@/components/projects/research-map";
+import { MotionClip } from "@/components/projects/motion-clip";
+import { ArchitectureDiagram } from "@/components/projects/architecture-diagram";
 import { SystemMap } from "@/components/projects/system-map";
 import { getProjectCoverSrc } from "@/data/projects";
 import { getFallbackCoverImage } from "@/components/work/tile-media";
@@ -165,17 +167,64 @@ function renderInlineMediaBlock(block: ProjectDetailSectionInlineMedia, key: str
     return (
       <div key={key} className={mediaTopSpacing}>
         <div className="flex items-start gap-3 overflow-x-auto pb-1">
-          {block.gallery.map((item) => (
-            <Image
-              key={item.src}
-              src={item.src}
-              alt={item.alt ?? "Section media"}
-              width={item.width ?? 390}
-              height={item.height ?? 844}
-              className="h-auto min-w-[9.5rem] flex-1 rounded-[0.85rem] border border-border/50"
-              sizes="(max-width: 767px) 40vw, 240px"
-            />
-          ))}
+          {block.gallery.map((item) =>
+            item.kind === "video" ? (
+              <MotionClip
+                key={item.src}
+                src={item.src}
+                webm={item.webm}
+                poster={item.poster}
+                width={item.width}
+                height={item.height}
+                label={item.alt}
+                className="min-w-[9.5rem] flex-1"
+              />
+            ) : (
+              <Image
+                key={item.src}
+                src={item.src}
+                alt={item.alt ?? "Section media"}
+                width={item.width ?? 390}
+                height={item.height ?? 844}
+                className="h-auto min-w-[9.5rem] flex-1 rounded-[0.85rem] border border-border/50"
+                sizes="(max-width: 767px) 40vw, 240px"
+              />
+            )
+          )}
+        </div>
+        {caption}
+      </div>
+    );
+  }
+
+  if (block.secondaryMedia && (block.media.kind === "video" || block.secondaryMedia.kind === "video")) {
+    const pair = [block.media, block.secondaryMedia];
+    return (
+      <div key={key} className={mediaTopSpacing}>
+        <div className="grid items-start gap-3 md:grid-cols-2">
+          {pair.map((item) =>
+            item.kind === "video" ? (
+              <MotionClip
+                key={item.src}
+                src={item.src}
+                webm={item.webm}
+                poster={item.poster}
+                width={item.width}
+                height={item.height}
+                label={item.alt}
+              />
+            ) : (
+              <Image
+                key={item.src}
+                src={item.src}
+                alt={item.alt ?? "Section media"}
+                width={item.width ?? 1200}
+                height={item.height ?? 800}
+                className="h-auto w-full rounded-[0.85rem] border border-border/50"
+                sizes="(max-width: 767px) 100vw, 50vw"
+              />
+            )
+          )}
         </div>
         {caption}
       </div>
@@ -220,6 +269,24 @@ function renderInlineMediaBlock(block: ProjectDetailSectionInlineMedia, key: str
             <MediaCaption className={captionTopSpacing}>{block.caption}</MediaCaption>
           ) : null}
         </figure>
+      );
+    }
+
+    if (block.media.width && block.media.height) {
+      return (
+        <div key={key} className={mediaTopSpacing}>
+          <div className={block.media.height > block.media.width ? "mx-auto max-w-[22rem]" : undefined}>
+            <MotionClip
+              src={block.media.src}
+              webm={block.media.webm}
+              poster={block.media.poster}
+              width={block.media.width}
+              height={block.media.height}
+              label={block.media.alt}
+            />
+            {caption}
+          </div>
+        </div>
       );
     }
 
@@ -343,7 +410,7 @@ function renderSectionBody(lines: string[], inlineMedia?: ProjectDetailSectionIn
 }
 
 function ProjectDetailSectionBlock({ section }: { section: ProjectDetailSection }) {
-  if (section.type === "research-map" || section.type === "system-map") {
+  if (section.type === "research-map" || section.type === "system-map" || section.type === "architecture") {
     return (
       <section id={section.id} className="scroll-mt-24 border-t border-border/40 pt-8">
         <h2 className="font-display text-display-xs tracking-tight">
@@ -354,6 +421,7 @@ function ProjectDetailSectionBlock({ section }: { section: ProjectDetailSection 
         ) : null}
         {section.type === "research-map" && section.researchMap ? <ResearchMap themes={section.researchMap} /> : null}
         {section.type === "system-map" && section.systemMap ? <SystemMap map={section.systemMap} /> : null}
+        {section.type === "architecture" ? <ArchitectureDiagram /> : null}
         {section.caption ? <MediaCaption as="p">{section.caption}</MediaCaption> : null}
       </section>
     );
@@ -532,6 +600,16 @@ export function ProjectDetailShell({
                 <div className="mt-6">
                   <YouTubeEmbed id={project.youtube.id} title={project.youtube.title} poster={cover} />
                 </div>
+              ) : hasVideoAsset && project.video?.src && project.video.natural ? (
+                <figure className="mt-6">
+                  <MotionClip
+                    src={project.video.src}
+                    webm={project.video.webm}
+                    poster={project.video.poster}
+                    label={project.video.title}
+                  />
+                  {project.heroCaption ? <MediaCaption>{project.heroCaption}</MediaCaption> : null}
+                </figure>
               ) : hasRealCover && !(hasVideoAsset && project.video?.src) ? (
                 // Image covers keep their own aspect ratio, so nothing is cropped at any width.
                 <figure className="mt-6">
