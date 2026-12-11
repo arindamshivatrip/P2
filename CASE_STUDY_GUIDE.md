@@ -118,6 +118,18 @@ Daybook (`src/data/daybook.ts`) is now the second reference page. These came out
 - **Ask Codex for captures** with a precise prompt: synthetic seed, fixed clock, commit, viewport, MP4 only, posters, no real data, report what was used.
 - **Ari edits by dictation, section by section.** Apply every point in a message, including ones mixed in with other requests, and confirm each one back.
 
+## Rules from the Piano Pal rewrite (Dec 2026)
+
+These apply to every page.
+
+- **Loops over stills.** Where footage exists, use short silent loops of the actual thing (the overlay, the score, the menu) in place of screenshots. Cut them from the highest-resolution source in the project folder (Piano Pal's raw clips were 1080p, the old stills were 720p frames stretched to 1600 px, which is why they looked blurry). Never upscale.
+- **Every clip shows something the text doesn't already show,** and each interaction gets shown once, in the section where the text talks about it (the hand menu sits with the paragraph about designing it, not under Free Play).
+- **No section for a detail.** A topic that only supports one part of the product goes inside that part as a short paragraph, not its own section.
+- **Group by how the product is used.** If the product has modes, one section with a sub-heading per mode. Features that run across modes (like a coach) go inside the mode text, not as sibling sub-headings.
+- **Don't end abruptly.** Close with a short section in Ari's own words. Ask him for it; don't write a reflection for him.
+- **Teammates are named with what each one built.** Ari's own part is said plainly ("I worked on..."), never "I owned the X side:".
+- **Check facts against the source, not memory.** Example: the glasses track at Immerse the Bay was ManageXR's sponsor prize, which only showed up on the Devpost prize list.
+
 ## Pages to revisit with this guide
 
 Per `WEBSITE_TODO.md` and the current data files, these pages still use question headings, Reflection sections, or have known copy issues: Piano Pal, Daybook, Trove, Social Sprints, Agent-to-3DUI, Aura Desk (its Overview repeats its first "What I did" bullet), the L'Oréal pages ("worked on / helped / contributed"), and Reframed. Do them one at a time, and check each with Ari before moving to the next.
