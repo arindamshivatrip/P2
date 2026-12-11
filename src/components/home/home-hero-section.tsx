@@ -47,14 +47,10 @@ export function HomeHeroSection() {
           </Reveal>
 
           <Reveal delay={0.5}>
-            <div
-              data-hero-protect="cta"
-              className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6"
-            >
-              <Button asChild className="shrink-0 whitespace-nowrap">
+            <div data-hero-protect="cta" className="mt-8">
+              <Button asChild className="whitespace-nowrap">
                 <Link href="/contact">{heroContent.primaryCta}</Link>
               </Button>
-              <p className="font-body text-caption text-text-muted">{heroContent.signal}</p>
             </div>
           </Reveal>
         </div>

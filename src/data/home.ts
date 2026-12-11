@@ -5,8 +5,7 @@ export const homeHeader = {
 export const heroContent = {
   supporting:
     "I'm a creative technologist working in XR and spatial computing — building on real, sometimes unreleased hardware, and using HCI research to test what actually works for people.",
-  primaryCta: "Start a conversation",
-  signal: "MS HCI at the University of Maryland · previously LIGHT Helmets, L'Oréal Singapore & SP Digital"
+  primaryCta: "Start a conversation"
 };
 
 export type HeroTrailFragment =

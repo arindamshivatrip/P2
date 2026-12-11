@@ -135,7 +135,6 @@ export function renderHome(): string {
   return join(
     `# ${siteMeta.formalName}`,
     `> ${heroContent.supporting}`,
-    heroContent.signal,
     `**Availability:** ${footerContent.availability}.`,
     "## Selected work",
     getHomeFeaturedProjects().map(projectLine).join("\n"),
