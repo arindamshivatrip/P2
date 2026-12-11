@@ -21,7 +21,7 @@ export function ResearchMap({ themes }: { themes: ResearchMapTheme[] }) {
                     <p className="mt-0.5 font-body text-base leading-relaxed text-text-secondary">{entry.finding}</p>
                   </div>
                   <div>
-                    <p className="font-body text-caption text-accent-strong">In Daybook</p>
+                    <p className="font-body text-caption font-medium text-foreground">In Daybook</p>
                     <p className="mt-0.5 font-body text-base leading-relaxed text-text-secondary">{entry.feature}</p>
                   </div>
                 </div>

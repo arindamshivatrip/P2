@@ -30,7 +30,7 @@ const abs = (path: string): string => (path.startsWith("http") ? path : `${base}
 // utility pages). Agents asking for Markdown here still get the HTML page
 // rather than a false 404. Every page under src/app must be either rendered
 // below or listed here; agent-markdown.test.ts enforces that.
-export const HTML_ONLY_ROUTES = ["/messages", "/privacy-policy", "/my_card", "/mobile_card"];
+export const HTML_ONLY_ROUTES = ["/messages", "/privacy", "/privacy-policy", "/my_card", "/mobile_card"];
 
 /** True when the Accept header explicitly asks for Markdown at least as much as HTML. */
 export function prefersMarkdown(accept: string | null | undefined): boolean {

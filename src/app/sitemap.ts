@@ -10,7 +10,6 @@ import {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteMeta.url.replace(/\/$/, "");
-  const now = new Date();
 
   const staticRoutes = [
     "/",
@@ -21,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/messages",
     "/contact",
     "/cv",
+    "/privacy",
     "/privacy-policy"
   ];
 
@@ -31,7 +31,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   return [...staticRoutes, ...projectRoutes].map((path) => ({
-    url: `${base}${path}`,
-    lastModified: now
+    url: `${base}${path}`
   }));
 }

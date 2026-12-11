@@ -480,8 +480,16 @@ export function ChatPanel() {
                   </button>
                 )}
               </div>
-              <p className="mt-2 px-1 text-label-xs uppercase text-text-muted">
-                AI, can be wrong · {CONTACT_EMAIL}
+              <p className="mt-2 flex flex-wrap items-center justify-between gap-x-3 px-1 font-body text-caption text-text-secondary">
+                <span>AI can make mistakes.</span>
+                <a
+                  href="/privacy#ask-ari"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-6 items-center underline underline-offset-4 hover:text-foreground"
+                >
+                  Chat privacy<span className="sr-only"> (opens in a new tab)</span>
+                </a>
               </p>
             </form>
           </motion.aside>

@@ -35,8 +35,19 @@ function ChromeWithChat({ children }: { children: ReactNode }) {
           open && "lg:pr-[380px]"
         )}
       >
+        <a
+          href="#main-content"
+          className="fixed left-4 top-3 z-50 -translate-y-[200%] rounded-button bg-foreground px-4 py-3 text-background focus:translate-y-0"
+        >
+          Skip to main content
+        </a>
         <SiteHeader />
-        <main className="flex-1" {...{ [SELECTION_ROOT_ATTR]: "" }}>
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex-1 scroll-mt-20 focus-visible:-outline-offset-2"
+          {...{ [SELECTION_ROOT_ATTR]: "" }}
+        >
           {children}
         </main>
         <SiteFooter />

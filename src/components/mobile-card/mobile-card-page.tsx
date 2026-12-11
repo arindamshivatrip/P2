@@ -1,3 +1,4 @@
+import { MotionClip } from "@/components/projects/motion-clip";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { CardQr } from "@/components/mobile-card/card-qr";
@@ -53,17 +54,7 @@ const icons = {
 function FeatureMedia({ feature }: { feature: CardFeature }) {
   if (feature.clip) {
     return (
-      <video
-        className="absolute inset-0 h-full w-full object-cover"
-        src={feature.clip}
-        poster={feature.poster}
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="none"
-        aria-hidden="true"
-      />
+      <MotionClip fill src={feature.clip} poster={feature.poster} label={feature.title} />
     );
   }
 
@@ -81,11 +72,11 @@ function FeatureMedia({ feature }: { feature: CardFeature }) {
 
 function FeatureCard({ feature }: { feature: CardFeature }) {
   return (
-    <li>
-      <Link href={getWorkDetailHref(feature.slug)} className="group block">
-        <div className="relative aspect-[16/9] overflow-hidden rounded-card bg-surface shadow-card">
-          <FeatureMedia feature={feature} />
-        </div>
+    <li className="relative">
+      <div className="relative aspect-[16/9] overflow-hidden rounded-card bg-surface shadow-card">
+        <FeatureMedia feature={feature} />
+      </div>
+      <Link href={getWorkDetailHref(feature.slug)} className="group block after:absolute after:inset-0">
         <div className="mt-3 flex items-baseline justify-between gap-3">
           <h3 className="font-display text-xl leading-tight tracking-tight">{feature.title}</h3>
           <span aria-hidden="true" className="text-text-muted transition-transform group-hover:translate-x-1">

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { WorkCta } from "@/components/work/work-cta";
 import { WorkGrid } from "@/components/work/work-grid";
 import { WorkHeader } from "@/components/work/work-header";
@@ -16,10 +15,7 @@ export default function WorkPage() {
   return (
     <>
       <WorkHeader />
-      {/* Suspense lets the client index read ?focus= while the page stays static */}
-      <Suspense fallback={null}>
-        <WorkGrid section="work" />
-      </Suspense>
+      <WorkGrid section="work" />
       <WorkCta />
     </>
   );

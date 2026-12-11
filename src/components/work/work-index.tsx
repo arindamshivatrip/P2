@@ -3,7 +3,7 @@
 import { motion, useMotionValue } from "framer-motion";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { Eyebrow } from "@/components/typography/eyebrow";
 import { WorkFilters, workFilters } from "@/components/work/work-filters";
 import { WorkRowPreview } from "@/components/work/work-row-preview";
@@ -43,14 +43,19 @@ const matchesFilter = (item: WorkIndexItem, filter: string): boolean => {
   return true;
 };
 
+// Only the URL reader needs hydration. The directory stays in the static HTML.
+function WorkFilterFromUrl({ onChange }: { onChange: (value: string) => void }) {
+  const requested = useSearchParams()?.get("focus");
+  useEffect(() => {
+    onChange(workFilters.find((filter) => filter.value === requested)?.value ?? "all");
+  }, [requested, onChange]);
+  return null;
+}
 
 export function WorkIndex({ items }: WorkIndexProps) {
   const prefersReducedMotion = usePrefersReducedMotion();
-  const searchParams = useSearchParams();
-  const [filter, setFilter] = useState(() => {
-    const requested = searchParams.get("focus") ?? "all";
-    return workFilters.some((f) => f.value === requested) ? requested : "all";
-  });
+  // Null keeps the full list and count available until the URL reader mounts.
+  const [filter, setFilter] = useState<string | null>(null);
   const [finePointer, setFinePointer] = useState(false);
   const [activeItem, setActiveItem] = useState<WorkIndexItem | null>(null);
   const pointerX = useMotionValue(0);
@@ -71,7 +76,7 @@ export function WorkIndex({ items }: WorkIndexProps) {
   }, []);
 
   const filtered = useMemo(
-    () => items.filter((item) => matchesFilter(item, filter)),
+    () => filter === null ? items : items.filter((item) => matchesFilter(item, filter)),
     [items, filter]
   );
   const featuredItems = filtered.filter((item) => item.featured);
@@ -81,9 +86,13 @@ export function WorkIndex({ items }: WorkIndexProps) {
   const animateRows = !prefersReducedMotion;
 
   const handleFilterChange = (value: string) => {
-    setFilter(value);
+    if (value === filter) return;
     setActiveItem(null);
-    window.history.replaceState(null, "", value === "all" ? "/work" : `/work?focus=${value}`);
+    const url = new URL(window.location.href);
+    if (value === "all") url.searchParams.delete("focus");
+    else url.searchParams.set("focus", value);
+    // Next synchronizes useSearchParams for both pushState and Back/Forward.
+    window.history.pushState(null, "", url);
   };
 
   const handleListPointerMove = (event: PointerEvent<HTMLDivElement>) => {
@@ -158,6 +167,9 @@ export function WorkIndex({ items }: WorkIndexProps) {
       onPointerMove={previewEnabled ? handleListPointerMove : undefined}
       onPointerLeave={previewEnabled ? () => setActiveItem(null) : undefined}
     >
+      <Suspense fallback={null}>
+        <WorkFilterFromUrl onChange={setFilter} />
+      </Suspense>
       <WorkFilters
         active={filter}
         onChange={handleFilterChange}

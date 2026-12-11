@@ -37,31 +37,34 @@ const memory = (globalStore.__messagesMemory ??= {
 });
 
 export function noteImageUrl(id: string): string {
-  return `/api/messages/image/${id}`;
+  // Bypass the old immutable cache entry, including for pre-existing notes.
+  return `/api/messages/image/${id}?v=2`;
 }
 
 /** Pinned notes first, then visitor notes newest first. */
-export async function listNotes(): Promise<MessageNote[]> {
-  const client = getMessagesRedis();
-  let stored: MessageNote[] = [];
-
-  if (client) {
-    try {
+export async function listNotes() {
+  try {
+    const client = getMessagesRedis();
+    let stored: MessageNote[];
+    if (client) {
       const [notes, hidden] = await Promise.all([
         client.lrange<MessageNote>(NOTES_KEY, 0, MAX_NOTES - 1),
         client.smembers(HIDDEN_KEY)
       ]);
       const hiddenIds = new Set(hidden);
       stored = notes.filter((note) => !hiddenIds.has(note.id));
-    } catch (error) {
-      // The wall still renders Ari's notes if Redis is down.
-      console.error("[messages] failed to read notes", error);
+    } else if (isProduction) {
+      return { notes: pinnedNotes, available: false };
+    } else {
+      stored = memory.notes.filter((note) => !memory.hidden.has(note.id));
     }
-  } else if (!isProduction) {
-    stored = memory.notes.filter((note) => !memory.hidden.has(note.id));
-  }
 
-  return [...pinnedNotes, ...stored];
+    const visitors = stored.map((note) => note.image ? { ...note, image: noteImageUrl(note.id) } : note);
+    return { notes: [...pinnedNotes, ...visitors], available: true };
+  } catch (error) {
+    console.error("[messages] failed to read notes", error);
+    return { notes: pinnedNotes, available: false };
+  }
 }
 
 /**

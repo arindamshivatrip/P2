@@ -35,7 +35,12 @@ function Arrow({ d }: { d: string }) {
 
 export function TrovePipeline() {
   return (
-    <div className="mt-6 overflow-x-auto rounded-[0.95rem] border border-border/60 bg-surface/40 p-3 md:p-5">
+    <div
+      role="region"
+      aria-labelledby="trove-pipe-title"
+      tabIndex={0}
+      className="mt-6 scroll-mt-24 overflow-x-auto rounded-[0.95rem] border border-border/60 bg-surface/40 p-3 md:p-5"
+    >
       <svg viewBox="0 0 840 400" className="block w-full min-w-[640px]" role="img" aria-labelledby="trove-pipe-title trove-pipe-desc">
         <title id="trove-pipe-title">{"How Trove's AI works"}</title>
         <desc id="trove-pipe-desc">

@@ -1,3 +1,4 @@
+import { ProjectCoverLoop } from "@/components/projects/project-cover-loop";
 import { BodyText } from "@/components/typography/body-text";
 import { Container } from "@/components/layout/container";
 import { DisplayHeading } from "@/components/typography/display-heading";
@@ -65,52 +66,36 @@ export function ExperimentDetailLegacyShell({
             <div
               className="relative mt-8 min-h-[280px] overflow-hidden rounded-[0.95rem] bg-cover bg-center md:min-h-[460px]"
               style={{ backgroundImage: mediaBackground }}
-              aria-hidden="true"
             >
               {hasVideoAsset && project.video?.src ? (
-                <>
-                  <video
-                    className="absolute inset-0 h-full w-full object-cover"
-                    src={project.video.src}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    controls={false}
-                    preload="metadata"
-                    tabIndex={-1}
-                    title={project.video.title}
-                  />
-                </>
+                <ProjectCoverLoop video={project.video} title={project.title} />
               ) : null}
             </div>
 
-            <dl className="mt-5 max-w-3xl border-t border-border/45 pt-4 font-body text-sm text-text-secondary">
-              <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
-                <div>
-                  <dt className="text-label uppercase text-text-muted">Role</dt>
-                  <dd className="mt-1.5 text-foreground/88">{meta.role}</dd>
-                </div>
-                <div>
-                  <dt className="text-label uppercase text-text-muted">Team</dt>
-                  <dd className="mt-1.5 text-foreground/88">{meta.team}</dd>
-                </div>
-                <div>
-                  <dt className="text-label uppercase text-text-muted">Timeline</dt>
-                  <dd className="mt-1.5 text-foreground/88">{meta.timeline}</dd>
-                </div>
-                <div>
-                  <dt className="text-label uppercase text-text-muted">Skills</dt>
-                  <dd className="mt-1.5">
-                    <ul className="space-y-1">
-                      {meta.skills.map((skill) => (
-                        <li key={skill} className="text-foreground/88">
-                          {skill}
-                        </li>
-                      ))}
-                    </ul>
-                  </dd>
-                </div>
+            <dl className="mt-5 grid max-w-3xl gap-x-8 gap-y-4 border-t border-border/45 pt-4 font-body text-sm text-text-secondary sm:grid-cols-2">
+              <div>
+                <dt className="text-label uppercase text-text-muted">Role</dt>
+                <dd className="mt-1.5 text-foreground/88">{meta.role}</dd>
+              </div>
+              <div>
+                <dt className="text-label uppercase text-text-muted">Team</dt>
+                <dd className="mt-1.5 text-foreground/88">{meta.team}</dd>
+              </div>
+              <div>
+                <dt className="text-label uppercase text-text-muted">Timeline</dt>
+                <dd className="mt-1.5 text-foreground/88">{meta.timeline}</dd>
+              </div>
+              <div>
+                <dt className="text-label uppercase text-text-muted">Skills</dt>
+                <dd className="mt-1.5">
+                  <ul className="space-y-1">
+                    {meta.skills.map((skill) => (
+                      <li key={skill} className="text-foreground/88">
+                        {skill}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
               </div>
             </dl>
           </div>

@@ -1,60 +1,25 @@
+import { chatRequest } from "@/lib/arillm/chat-request";
+import { readJson } from "@/lib/read-json";
 import {
-  convertToModelMessages,
   createUIMessageStreamResponse,
   streamText,
-  toUIMessageStream,
-  type UIMessage
+  toUIMessageStream
 } from "ai";
 import { getModel, hasFallback } from "@/lib/arillm/model";
-import { buildInstructions, type PageContext } from "@/lib/arillm/prompt";
+import { buildInstructions } from "@/lib/arillm/prompt";
 import { checkRateLimit, getClientIp } from "@/lib/arillm/rate-limit";
 
 // fs reads content/*.md, so this has to run on Node, not the edge runtime.
 export const runtime = "nodejs";
 export const maxDuration = 30;
 
-const MAX_USER_MESSAGE_CHARS = 1000;
-const MAX_HISTORY_MESSAGES = 12;
-
-type ChatRequestBody = {
-  messages?: UIMessage[];
-  pageContext?: PageContext;
-};
-
-function messageText(message: UIMessage): string {
-  return message.parts
-    .map((part) => (part.type === "text" ? part.text : ""))
-    .join("");
-}
-
 function jsonError(status: number, error: string, extra?: Record<string, unknown>) {
   return Response.json({ error, ...extra }, { status });
 }
 
 export async function POST(req: Request) {
-  let body: ChatRequestBody;
-  try {
-    body = await req.json();
-  } catch {
-    return jsonError(400, "Invalid request.");
-  }
-
-  // Only user/assistant turns come from the client; a visitor can't smuggle in
-  // their own system messages.
-  const messages = (Array.isArray(body.messages) ? body.messages : []).filter(
-    (message) => message.role === "user" || message.role === "assistant"
-  );
-  const latest = messages.at(-1);
-  if (!latest || latest.role !== "user") {
-    return jsonError(400, "Invalid request.");
-  }
-
-  if (messageText(latest).length > MAX_USER_MESSAGE_CHARS) {
-    return jsonError(
-      413,
-      `That's a long one. Can you keep it under ${MAX_USER_MESSAGE_CHARS} characters?`
-    );
-  }
+  const body = await readJson(req, 64 * 1024, chatRequest);
+  if (body instanceof Response) return body;
 
   // Checked after validation, so malformed requests don't spend anyone's quota.
   const limit = await checkRateLimit(getClientIp(req));
@@ -70,7 +35,7 @@ export async function POST(req: Request) {
       // fallback once; SDK retries on top would multiply both.
       maxRetries: hasFallback() ? 0 : 2,
       instructions: buildInstructions(body.pageContext),
-      messages: await convertToModelMessages(messages.slice(-MAX_HISTORY_MESSAGES)),
+      messages: body.messages,
       temperature: 0.6,
       maxOutputTokens: 400,
       providerOptions: {

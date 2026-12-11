@@ -2,6 +2,7 @@
 
 import { useChat, type UseChatHelpers } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
+import { recentChatMessages } from "@/lib/arillm/chat-history";
 import type { ProjectLink } from "@/lib/arillm/link-projects";
 import { usePathname } from "next/navigation";
 import {
@@ -106,8 +107,11 @@ export function ChatProvider({
     () =>
       new DefaultChatTransport<UIMessage>({
         api: "/api/chat",
-        body: () => ({
-          pageContext: { path: pathnameRef.current, title: document.title }
+        prepareSendMessagesRequest: ({ messages }) => ({
+          body: {
+            messages: recentChatMessages(messages),
+            pageContext: { path: pathnameRef.current }
+          }
         })
       }),
     []

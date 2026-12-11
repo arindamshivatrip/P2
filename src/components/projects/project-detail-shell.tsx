@@ -8,10 +8,10 @@ import { Container } from "@/components/layout/container";
 import { DisplayHeading } from "@/components/typography/display-heading";
 import { Section } from "@/components/layout/section";
 import { ExperimentBackLink } from "@/components/experiments/experiment-back-link";
-import { ProjectCoverLoop } from "@/components/projects/project-cover-loop";
 import { YouTubeEmbed } from "@/components/projects/youtube-embed";
 import { ResearchMap } from "@/components/projects/research-map";
 import { MotionClip } from "@/components/projects/motion-clip";
+import { ProjectCoverLoop } from "@/components/projects/project-cover-loop";
 import { ArchitectureDiagram } from "@/components/projects/architecture-diagram";
 import { TrovePipeline } from "@/components/projects/trove-pipeline";
 import { SystemMap } from "@/components/projects/system-map";
@@ -129,20 +129,8 @@ function renderMediaBlock(section: ProjectDetailSection) {
 
     return (
       <div className="relative min-h-[220px] overflow-hidden rounded-[0.85rem] bg-background/70 md:min-h-[320px]">
-        <video
-          className="absolute inset-0 h-full w-full object-cover"
-          src={media.src}
-          poster={media.poster}
-          autoPlay
-          loop
-          muted
-          playsInline
-          controls={false}
-          preload="metadata"
-          tabIndex={-1}
-          title={media.title}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/10 to-black/25" />
+        <MotionClip fill src={media.src} poster={media.poster} webm={media.webm} label={media.title ?? media.alt} />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/10 to-black/25" />
       </div>
     );
   }
@@ -294,20 +282,14 @@ function renderInlineMediaBlock(block: ProjectDetailSectionInlineMedia, key: str
     return (
       <div key={key} className={mediaTopSpacing}>
         <div className="relative min-h-[220px] overflow-hidden rounded-[0.85rem] bg-background/70 md:min-h-[320px]">
-          <video
-            className="absolute inset-0 h-full w-full object-cover"
+          <MotionClip
+            fill
             src={block.media.src}
             poster={block.media.poster}
-            autoPlay
-            loop
-            muted
-            playsInline
-            controls={false}
-            preload="metadata"
-            tabIndex={-1}
-            title={block.media.title}
+            webm={block.media.webm}
+            label={block.media.title ?? block.media.alt}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/10 to-black/25" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/10 to-black/25" />
         </div>
         {caption}
       </div>
@@ -627,25 +609,9 @@ export function ProjectDetailShell({
               <div
                 className="relative mt-6 min-h-[280px] overflow-hidden rounded-[0.95rem] bg-cover bg-center md:min-h-[460px]"
                 style={{ backgroundImage: mediaBackground }}
-                aria-hidden={isWork ? undefined : true}
               >
                 {hasVideoAsset && project.video?.src ? (
-                  isWork ? (
-                    <ProjectCoverLoop video={project.video} />
-                  ) : (
-                    <video
-                      className="absolute inset-0 h-full w-full object-cover"
-                      src={project.video.src}
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      controls={false}
-                      preload="metadata"
-                      tabIndex={-1}
-                      title={project.video.title}
-                    />
-                  )
+                  <ProjectCoverLoop video={project.video} title={project.title} />
                 ) : null}
               </div>
               )}

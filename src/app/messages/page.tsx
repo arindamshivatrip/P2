@@ -15,12 +15,12 @@ export const metadata: Metadata = buildPageMetadata({
 export const revalidate = 60;
 
 export default async function MessagesPage() {
-  const notes = await listNotes();
+  const { notes, available } = await listNotes();
 
   return (
     <>
       <MessagesHero />
-      <MessagesWall initialNotes={notes} />
+      <MessagesWall key={available ? "ready" : "unavailable"} initialNotes={notes} available={available} />
     </>
   );
 }

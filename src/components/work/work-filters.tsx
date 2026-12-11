@@ -13,7 +13,7 @@ export const workFilters = [
 ] as const;
 
 type WorkFiltersProps = {
-  active: string;
+  active: string | null;
   onChange: (value: string) => void;
   resultCount: number;
   animated: boolean;
@@ -22,7 +22,13 @@ type WorkFiltersProps = {
 export function WorkFilters({ active, onChange, resultCount, animated }: WorkFiltersProps) {
   return (
     <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-border/55 pb-2.5">
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+      {/* Reserve the exact wrapping height during hydration. With scripting
+          disabled, collapse the controls altogether and keep the count. */}
+      <noscript><style>{`[data-work-filters] { display: none; }`}</style></noscript>
+      <div
+        data-work-filters=""
+        className={cn("flex flex-wrap items-center gap-x-6 gap-y-1", active === null && "invisible")}
+      >
         {workFilters.map((filter) => {
           const isActive = active === filter.value;
           return (

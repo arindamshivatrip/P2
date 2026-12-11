@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { MotionClip } from "@/components/projects/motion-clip";
+import { ProjectCoverLoop } from "@/components/projects/project-cover-loop";
 import { BodyText } from "@/components/typography/body-text";
 import { MediaCaption } from "@/components/typography/media-caption";
 import { Container } from "@/components/layout/container";
@@ -87,16 +89,11 @@ function FigureSection({
           <div key={figure.src}>
             <figure>
               {figure.kind === "video" ? (
-                <video
-                  className="w-full rounded-[0.95rem] bg-surface"
+                <MotionClip
                   src={figure.src}
                   poster={figure.poster}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="metadata"
-                  aria-label={figure.alt}
+                  label={figure.alt}
+                  className="rounded-[0.95rem] border-0"
                 />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -184,22 +181,9 @@ export function WorkDetailShell({
                   hasVideoAsset && project.video?.src ? "aspect-video" : "min-h-[280px] md:min-h-[460px]"
                 )}
                 style={{ backgroundImage: mediaBackground }}
-                aria-hidden="true"
               >
                 {hasVideoAsset && project.video?.src ? (
-                  <video
-                    className="absolute inset-0 h-full w-full object-cover"
-                    src={project.video.src}
-                    poster={project.video.poster}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    controls={false}
-                    preload="metadata"
-                    tabIndex={-1}
-                    title={project.video.title}
-                  />
+                  <ProjectCoverLoop video={project.video} title={project.title} />
                 ) : !hasRealCover && project.logoTile ? (
                   <LogoTile logo={project.logoTile} size="lg" />
                 ) : null}
@@ -210,32 +194,30 @@ export function WorkDetailShell({
               ) : null}
             </figure>
 
-            <dl className="mt-4 max-w-3xl border-t border-border/45 pt-3 font-body text-sm text-text-secondary">
-              <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
-                <div>
-                  <dt className="text-label uppercase text-text-muted">Role</dt>
-                  <dd className="mt-1.5 text-foreground/88">{meta.role}</dd>
-                </div>
-                <div>
-                  <dt className="text-label uppercase text-text-muted">Team / Org</dt>
-                  <dd className="mt-1.5 text-foreground/88">{meta.teamOrOrg}</dd>
-                </div>
-                <div>
-                  <dt className="text-label uppercase text-text-muted">Timeline</dt>
-                  <dd className="mt-1.5 text-foreground/88">{meta.timeline}</dd>
-                </div>
-                <div>
-                  <dt className="text-label uppercase text-text-muted">Skills / Tools</dt>
-                  <dd className="mt-1.5">
-                    <ul className="space-y-1">
-                      {meta.skills.map((skill) => (
-                        <li key={skill} className="text-foreground/88">
-                          {skill}
-                        </li>
-                      ))}
-                    </ul>
-                  </dd>
-                </div>
+            <dl className="mt-4 grid max-w-3xl gap-x-8 gap-y-4 border-t border-border/45 pt-3 font-body text-sm text-text-secondary sm:grid-cols-2">
+              <div>
+                <dt className="text-label uppercase text-text-muted">Role</dt>
+                <dd className="mt-1.5 text-foreground/88">{meta.role}</dd>
+              </div>
+              <div>
+                <dt className="text-label uppercase text-text-muted">Team / Org</dt>
+                <dd className="mt-1.5 text-foreground/88">{meta.teamOrOrg}</dd>
+              </div>
+              <div>
+                <dt className="text-label uppercase text-text-muted">Timeline</dt>
+                <dd className="mt-1.5 text-foreground/88">{meta.timeline}</dd>
+              </div>
+              <div>
+                <dt className="text-label uppercase text-text-muted">Skills / Tools</dt>
+                <dd className="mt-1.5">
+                  <ul className="space-y-1">
+                    {meta.skills.map((skill) => (
+                      <li key={skill} className="text-foreground/88">
+                        {skill}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
               </div>
             </dl>
 

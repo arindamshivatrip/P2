@@ -1,13 +1,15 @@
-﻿import type { Metadata } from "next";
-import { Container } from "@/components/layout/container";
+﻿import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { DisplayHeading } from "@/components/typography/display-heading";
 import { BodyText } from "@/components/typography/body-text";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "Privacy policy for SnaPT, a ChatGPT chat optimizer browser extension."
-};
+export const metadata = buildPageMetadata({
+  title: "SnaPT Privacy Policy",
+  description: "Privacy policy for SnaPT, a ChatGPT chat optimizer browser extension.",
+  path: "/privacy-policy",
+  absolute: true
+});
 
 export default function PrivacyPolicyPage() {
   return (

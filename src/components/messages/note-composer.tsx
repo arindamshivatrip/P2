@@ -100,7 +100,7 @@ export function NoteComposer({ kind, onClose, onPosted }: NoteComposerProps) {
       }
       if (event.key !== "Tab" || !formRef.current) return;
       const focusable = Array.from(
-        formRef.current.querySelectorAll<HTMLElement>("button:not(:disabled), input, textarea")
+        formRef.current.querySelectorAll<HTMLElement>("button:not(:disabled), input, textarea, a[href]")
       );
       if (focusable.length === 0) return;
       const first = focusable[0];
@@ -310,8 +310,18 @@ export function NoteComposer({ kind, onClose, onPosted }: NoteComposerProps) {
         </p>
 
         <div className="mt-2 flex items-center justify-between gap-3">
-          <p className="font-body text-label-xs uppercase text-text-muted">Checked by AI before it goes up</p>
-          <Button type="submit" disabled={!canPost} className="px-4 py-2 disabled:pointer-events-none disabled:opacity-45">
+          <p className="font-body text-caption text-text-secondary">
+            Posts are public after AI review.{" "}
+            <a
+              href="/privacy#messages"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-6 items-center underline underline-offset-4 hover:text-foreground"
+            >
+              Privacy<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </p>
+          <Button type="submit" disabled={!canPost} className="shrink-0 whitespace-nowrap px-4 py-2 disabled:pointer-events-none disabled:opacity-45">
             {status === "posting" ? "Checking…" : "Pin it up"}
           </Button>
         </div>

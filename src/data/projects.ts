@@ -1048,6 +1048,7 @@ export const projects: Project[] = [
     coverImage: PROJECT_PLACEHOLDER_COVER,
     video: {
       src: "/videos/experiments/snapt/snapt-thumb.mp4",
+      poster: "/videos/experiments/snapt/snapt-thumb-poster.jpg",
       title: "SnaPT hero preview"
     },
     links: [
@@ -1221,6 +1222,7 @@ export const projects: Project[] = [
             media: {
               kind: "video",
               src: "/videos/experiments/snapt/snapt-recovered-context.mp4",
+              poster: "/videos/experiments/snapt/snapt-recovered-context-poster.jpg",
               title: "Recovered cached chat turns in motion"
             },
             caption: "Recovered turns were designed to feel like part of the same conversation, not a detached archive."

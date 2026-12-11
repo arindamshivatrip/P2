@@ -1,6 +1,9 @@
+import { z } from "zod";
+import { readJson } from "@/lib/read-json";
+import { noteRequest } from "@/lib/messages/note-request";
 import { Ratelimit } from "@upstash/ratelimit";
 import { revalidatePath } from "next/cache";
-import { messageLimits, stickyColors, type MessageNote, type StickyColor } from "@/data/messages";
+import { messageLimits, type MessageNote } from "@/data/messages";
 import { getClientIp } from "@/lib/arillm/rate-limit";
 import { aiCheck, quickCheck } from "@/lib/messages/moderation";
 import { addNote, getMessagesRedis, hideNote, noteImageUrl } from "@/lib/messages/store";
@@ -58,75 +61,11 @@ async function checkLimits(ip: string): Promise<string | null> {
   }
 }
 
-type PostBody = {
-  kind?: unknown;
-  text?: unknown;
-  name?: unknown;
-  color?: unknown;
-  image?: unknown;
-};
-
-// Stickies keep their line breaks, up to this many, so nobody can stretch a
-// card with a column of blank lines.
-const MAX_LINE_BREAKS = 6;
-
-function clean(value: unknown, max: number, { multiline = false } = {}): string | null {
-  if (value === undefined || value === null) return "";
-  if (typeof value !== "string") return null;
-  let trimmed: string;
-  if (multiline) {
-    const lines = value
-      .replace(/\r\n?/g, "\n")
-      .split("\n")
-      .map((line) => line.replace(/\s+/g, " ").trim())
-      .join("\n")
-      .replace(/\n{3,}/g, "\n\n")
-      .trim()
-      .split("\n");
-    trimmed =
-      lines.length > MAX_LINE_BREAKS + 1
-        ? [...lines.slice(0, MAX_LINE_BREAKS), lines.slice(MAX_LINE_BREAKS).join(" ").replace(/ {2,}/g, " ").trim()].join("\n")
-        : lines.join("\n");
-  } else {
-    trimmed = value.replace(/\s+/g, " ").trim();
-  }
-  return trimmed.length > max ? null : trimmed;
-}
-
 export async function POST(req: Request) {
-  let body: PostBody;
-  try {
-    body = await req.json();
-  } catch {
-    return reject(400, "Invalid request.");
-  }
-
-  const kind = body.kind === "polaroid" ? "polaroid" : body.kind === "sticky" ? "sticky" : null;
-  if (!kind) return reject(400, "Invalid note.");
-
-  const text =
-    kind === "sticky"
-      ? clean(body.text, messageLimits.stickyText, { multiline: true })
-      : clean(body.text, messageLimits.caption);
-  const name = clean(body.name, messageLimits.name);
-  if (text === null || name === null) return reject(400, "That's a bit long.");
-  if (kind === "sticky" && !text) return reject(400, "Write something first.");
-
-  const color: StickyColor = stickyColors.includes(body.color as StickyColor)
-    ? (body.color as StickyColor)
-    : "butter";
-
-  let image: string | undefined;
-  if (kind === "polaroid") {
-    if (
-      typeof body.image !== "string" ||
-      body.image.length > messageLimits.imageChars ||
-      !/^data:image\/(png|webp);base64,/.test(body.image)
-    ) {
-      return reject(400, "Draw something first.");
-    }
-    image = body.image;
-  }
+  const body = await readJson(req, messageLimits.imageChars + 2048, noteRequest);
+  if (body instanceof Response) return body;
+  const { kind, text, name, color } = body;
+  const image = body.kind === "polaroid" ? body.image : undefined;
 
   const quick = quickCheck([text, name]);
   if (!quick.ok) return reject(422, quick.reason);
@@ -167,13 +106,9 @@ export async function DELETE(req: Request) {
     return reject(404, "Not found.");
   }
 
-  let id: unknown;
-  try {
-    ({ id } = await req.json());
-  } catch {
-    return reject(400, "Invalid request.");
-  }
-  if (typeof id !== "string" || !id) return reject(400, "Missing id.");
+  const body = await readJson(req, 1024, z.strictObject({ id: z.string().min(1).max(128) }));
+  if (body instanceof Response) return body;
+  const { id } = body;
 
   await hideNote(id);
   revalidatePath("/messages");

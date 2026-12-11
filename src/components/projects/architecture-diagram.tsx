@@ -42,7 +42,12 @@ function Line({ d, label, lx, ly, anchor = "middle" }: { d: string; label?: stri
 
 export function ArchitectureDiagram() {
   return (
-    <div className="mt-6 overflow-x-auto rounded-[0.95rem] border border-border/60 bg-surface/40 p-3 md:p-5">
+    <div
+      role="region"
+      aria-labelledby="daybook-arch-title"
+      tabIndex={0}
+      className="mt-6 scroll-mt-24 overflow-x-auto rounded-[0.95rem] border border-border/60 bg-surface/40 p-3 md:p-5"
+    >
       <svg
         viewBox="0 0 840 470"
         className="block w-full min-w-[640px]"

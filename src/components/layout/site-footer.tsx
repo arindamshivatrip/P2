@@ -40,6 +40,10 @@ export function SiteFooter() {
               <Link href="/cv" className="hover:text-foreground">
                 CV
               </Link>
+              <span aria-hidden="true">·</span>
+              <Link href="/privacy" className="hover:text-foreground">
+                Privacy
+              </Link>
             </nav>
             <p className="mt-2 font-body text-caption text-text-muted">{footerContent.availability}</p>
           </div>
