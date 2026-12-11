@@ -9,7 +9,23 @@ type FollowupRule = {
 
 const RULES: FollowupRule[] = [
   {
-    keywords: ["helmet", "scan", "fitment", "light helmets"],
+    keywords: ["piano pal", "guided lesson", "free play", "aruco"],
+    questions: ["How does Piano Pal decide when you can move on?", "What can Piano Pal recognize in Free Play?"]
+  },
+  {
+    keywords: ["agent-to-3dui", "palm-to-fist", "floor chart"],
+    questions: ["How does the palm-to-fist interaction work?", "Why make the chart stand on the floor?"]
+  },
+  {
+    keywords: ["daybook", "return notes"],
+    questions: ["Why do you approve the plan yourself?", "What does the Kindle show?"]
+  },
+  {
+    keywords: ["trove", "embeddinggemma"],
+    questions: ["What runs locally in Trove?", "Why do highlights quote instead of summarize?"]
+  },
+  {
+    keywords: ["helmet", "scan-to-fitment", "fitment"],
     questions: ["How did the head scanning work?", "What was the hardest part of the helmet pipeline?"]
   },
   {
@@ -25,7 +41,7 @@ const RULES: FollowupRule[] = [
     questions: ["What's your thesis question?"]
   },
   {
-    keywords: ["aura desk", "project aura", "android xr", "glasses"],
+    keywords: ["aura desk", "project aura"],
     questions: ["What's Aura Desk?", "What was it like building on unreleased hardware?"]
   },
   {

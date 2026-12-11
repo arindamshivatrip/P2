@@ -153,7 +153,7 @@ All listed in `.env.example` with blank values. The real values live only in `.e
 - Create a free Upstash Redis database before Phase 4 goes live.
 - Delete the old Gemini key that appeared in an earlier screenshot, if not already done.
 - Optional: read `content/voice.md` once more and tweak anything that doesn't sound right.
-- Optional: add the Pico game jam to `ari.md` if you want the bot to talk about it, then add its starters back in `starters.ts`.
+- Added Pico Game Jam knowledge and starter questions on 11 December. See the [Ask Ari update](ARILLM.md#11-december-2026-update).
 - Optional: say what you actually do about the delegation weakness. The bot currently improvises a closing line about "working on it."
 - After Immersed the Bay (November 2026), update its section in `ari.md` with what you built. (Update Dec 2026: Immerse the Bay ran Nov 13 to 15 and is over. The Piano Pal section in `ari.md` already covers it.)
 

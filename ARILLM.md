@@ -89,12 +89,14 @@ Model-specific settings in [`src/app/api/chat/route.ts`](src/app/api/chat/route.
 
 New project page? Add 2 or 3 questions for its slug in `starters.ts` (and keywords in `followups.ts` if you like). Pages without an entry use the general starters.
 
+## 11 December 2026 update
+
+Home and Work now offer questions that help visitors choose a case study. The knowledge base covers Piano Pal’s lesson, feedback and screenless modes, and the Pico flight prototype. Follow-ups for Piano Pal, Agent-to-3DUI, Daybook and Trove use project-specific terms.
+
 ## Open to-dos
 
 - Add the model vars and the Upstash vars in Vercel, then redeploy.
 - Delete the old Gemini key that appeared in an earlier screenshot, if not done already.
-- Immerse the Bay (November 2026) is over. Its Piano Pal section in `ari.md` is already written.
 - Optional: add what INST346 covers and what you do as its TA to `ari.md`. Right now the bot only knows that you're the TA.
-- Optional: add the Pico game jam to `ari.md`, then give it starters in `starters.ts`.
 - Optional: say what you actually do about the delegation weakness. The bot improvises "it's something I'm working on."
 - Migrate `next lint` to the ESLint CLI before Next.js 16 removes it.

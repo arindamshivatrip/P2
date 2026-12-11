@@ -77,6 +77,8 @@ Short version, from my CV: I'm a computer engineer turned HCI researcher. I spen
 
 ## Projects
 
+- Where I'd start: [Reframed](/work/reframed-passthrough-ar) for how I anchor digital content to physical objects, [Agent-to-3DUI](/work/agent-to-3dui) for voice and hand interaction on Android XR, or [Piano Pal](/work/piano-pal) for feedback while you're learning a physical skill. [Daybook](/work/daybook) and [Trove](/work/trove) are the tools I built for my own day, one for planning and one for finding what I've saved.
+
 ### Reframed: Quest 3 passthrough AR (Mar 2026 to present, basis of my M.S. thesis)
 - One line: classic artworks on a real wall come alive in AR, animate beyond their frames, and turn into a treasure hunt through the art.
 - Built independently during UMD's New Works Incubator.
@@ -113,6 +115,8 @@ Short version, from my CV: I'm a computer engineer turned HCI researcher. I spen
 ### Piano Pal: AR piano teacher at Immerse the Bay 2026 (Nov 13 to 15, 2026, Stanford)
 - [Piano Pal](/work/piano-pal) ("what if you could take your piano teacher everywhere you go?") is an AR piano teacher for XREAL Aura on a real Yamaha P71. It locks a virtual keyboard onto the real one, shows the next key and finger, checks what you play over USB MIDI, and gives spoken coaching between attempts. Guided Lesson and Free Play modes.
 - Team of four at Immerse the Bay, Stanford's XR hackathon: me, Jordan Muniz, Canady Mitchem and Nehemiah Oginni. The idea was mine.
+- Guided Lesson teaches each measure right hand, then left, then both, speeding up from 50 to 75 to 100 percent. The real-time evaluator uses MIDI to measure timing and accuracy and decides when to advance. The AI coach runs separately and explains what to try between attempts.
+- Free Play doesn't grade you. Code detects chords, inversions, likely key, rhythm, and openings of songs in the library, including when you start in another key. The coach puts those detections into words. You can call up sheet music by voice or turn the visual cues off for spoken guidance.
 - What I built: the 88-key overlay and all the calibration (two pinches, then four pinches, then two printed ArUco markers with a 1.18 to 1.32 m span check and pinch fallback), hand occlusion so your real hand hides the guides, fingering cues, the hand-tracked wrist menu rebuild, onboarding, and the demo video scaffolding. One marker scan locked in about six seconds on the glasses; rescans moved 8 to 16 mm.
 - Jordan built MIDI, the real-time evaluator, the sheet display and the lesson flow. Canady built the voice coach, curriculum and Free Play. Nehemiah built the song database, MIDI import and the coach orb, plus the original radial menu.
 - People loved it: other hackers, the judges, and Jordan's piano-playing friends all tried it and picked up Für Elise really quickly with the lit keys and the coach.
@@ -133,6 +137,9 @@ Short version, from my CV: I'm a computer engineer turned HCI researcher. I spen
 - Capture is cloud-assisted: Muse extracts and summarizes Instagram posts; X is collected locally. Everything after that is local AI through Ollama: a Qwen 3 4B model categorizes notes twice a day with an evidence quote (30-note pilot: 26 of 30 primary topics agreed with reference labels), EmbeddingGemma Q8 embeddings power optional hybrid search with BM25 and reciprocal rank fusion, and AI highlights copy the saved wording exactly after server-side checks.
 - I compared Q8 and BF16 EmbeddingGemma on 1,621 notes: on eight development questions hybrid search took MRR from 0.917 to 1.000 at about 3.4 s median vs 0.027 s for keywords. Small dev set; a held-out evaluation is next. Q8 shipped Nov 20, keywords stay default.
 - Owner-only through Cloudflare Access since Nov 29.
+
+### Pico Game Jam: VR flight prototype (May 2023)
+- [Pico Game Jam](/experiments/pico-game-jam-vr-flight-game) was a team prototype I worked on as an XR developer. We built it in Unity and deployed it to Pico 3. It maps arm flaps from the controllers to flight. We tuned the physics for stable mid-air control.
 
 ### Social Sprints: SVSD design competition (Oct 2026)
 - [Social Sprints](/experiments/social-sprints) is a storytelling companion for friend groups who only catch up every few months: save stories as face-down coasters, gather by bumping phones or sliding in on a call, a spinner picks whose turn it is, and that person chooses a coaster or passes.

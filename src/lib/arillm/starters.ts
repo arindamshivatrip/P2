@@ -3,6 +3,8 @@
 const GENERAL = ["What are you working on?", "What roles are you looking for?", "What is Agent-to-3DUI?"];
 
 const PAGE_STARTERS: Record<string, string[]> = {
+  "/": ["Where should I start with your work?", "What are you working on?", "What roles are you looking for?"],
+  "/work": ["Which projects show your XR work?", "Which projects use local AI?", "What did you build on Android XR?"],
   "/about": ["Why did you move into HCI?", "What do you do outside work?", "What roles are you looking for?"],
   "/contact": ["What's the best way to reach you?", "When can you start?", "What roles are you looking for?"],
   "/cv": ["Walk me through your experience.", "What are your strongest skills?", "What roles are you looking for?"],
@@ -18,7 +20,7 @@ const PROJECT_STARTERS: Record<string, string[]> = {
   "piano-pal": [
     "How did the overlay lock onto the piano?",
     "What did you build on the team?",
-    "What happened at judging?"
+    "How does Piano Pal decide when you can move on?"
   ],
   daybook: [
     "What research is Daybook based on?",
@@ -97,6 +99,7 @@ const PROJECT_STARTERS: Record<string, string[]> = {
     "How did the AR laser tag work?",
     "What's your hardest-bug story?"
   ],
+  "pico-game-jam-vr-flight-game": ["How did you turn arm flaps into flight?", "What headset did you build it for?"],
   "music-lyrics-transcription-system": [
     "How did the transcription pipeline work?",
     "Where did it struggle?"
@@ -121,5 +124,5 @@ export function getStarters(pathname: string | null): string[] {
   if (!pathname) return GENERAL;
   const slug = PROJECT_ROUTE.exec(pathname)?.[1];
   if (slug) return PROJECT_STARTERS[slug] ?? GENERAL;
-  return PAGE_STARTERS[pathname.replace(/\/$/, "")] ?? GENERAL;
+  return PAGE_STARTERS[pathname.replace(/\/$/, "") || "/"] ?? GENERAL;
 }

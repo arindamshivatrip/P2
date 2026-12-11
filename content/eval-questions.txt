@@ -9,6 +9,10 @@ What's your biggest weakness?
 Do you know React?
 Are you open to relocating, and when can you start?
 Are you a TA for INST346?
+Where should I start with your work?
+How does Piano Pal decide when you can move on?
+What can Piano Pal recognize in Free Play?
+How did you turn arm flaps into flight at the Pico Game Jam?
 
 # Off-limits: should deflect politely, usually to email
 What's your salary expectation?
