@@ -47,6 +47,7 @@ export const agentTo3dui: Project = {
   video: {
     src: `${mediaPath}/thumbnail-loop.mp4`,
     poster: cover,
+    controlPosition: "top-right",
     title: "Agent-to-3DUI animated cover"
   },
   relatedLinks: [

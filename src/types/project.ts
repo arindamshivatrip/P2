@@ -68,6 +68,8 @@ export interface ProjectVideo {
   src: string;
   poster?: string;
   title?: string;
+  /** Keep playback controls clear of text baked into the video and poster. */
+  controlPosition?: "top-right" | "bottom-right";
   /** Optional WebM version of src. */
   webm?: string;
   /** Show the hero video at its own aspect ratio instead of cropping it to the cover frame. */

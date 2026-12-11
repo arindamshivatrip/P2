@@ -15,18 +15,15 @@ Fix failures on the primary visitor path, put evidence on the flagship’s first
 ### 1. Make the first visit reliable
 
 - [ ] **Reframed first paint.** The hero now has a static poster. Re-measure LCP with slow scripts against the 24 Nov baseline of 6.2 s render delay.
-- [ ] **Agent-to-3DUI mobile cover controls.** At 390 px, the play/pause label overlaps the subtitle baked into the loop. Move the control clear of the image text and verify both button states on mobile.
 
 ### 2. Make the strongest work easy to evaluate
 
 - [ ] **Agent-to-3DUI first screen (D4).** The cover loop and walkthrough poster both lead with the project name. Lead with a real frame of the palm interaction or floor chart and put the contribution and award beside it. Keep the demo playable from the Overview.
 - [ ] **Homepage path to work (D1).** Add a quiet direct link from the hero to Selected Work or a flagship case study. Keep the orange rule and contact action. Make the first preview show the Agent-to-3DUI hand gesture or floor chart, with Reframed’s installation footage available as a fallback.
-- [x] **Immerse the Bay status.** Piano Pal is published at /work/piano-pal and Ask Ari's source no longer calls the event upcoming. `ARILLM.md` and `ARILLM_PROGRESS.md` still mention it as upcoming.
 
 ### 3. Check the first batch
 
 - [ ] Re-run Lighthouse mobile on Reframed and About after their media fixes. Their 24 Nov baseline performance scores were 53 and 66. Recheck Home on the published build when the first-paint changes go live.
-- [ ] **Remaining media checks.** Test blocked autoplay separately from reduced motion. Check poster framing and control placement on Home, Agent-to-3DUI, Reframed and SnaPT at desktop and 390 px.
 
 ## P2 · Do next
 
@@ -53,11 +50,10 @@ With the first screens working, improve recruiter paths, case-study comprehensio
 - [ ] Default About's "sound: on" to off.
 - [ ] **Reframed media.** After deferring offscreen videos, initial transfer fell from 15.30 to 5.52 MiB in the local mobile test. Evaluate responsive room photos and a lower-bitrate mobile video.
 - [ ] Check whether prioritizing the About portrait or Reframed poster improves LCP in the trace. Apply high fetch priority where it helps.
-- [ ] Recheck homepage media requests after the Selected Work reorder. Remove any remaining eager requests for hover-only thumbnails or logos.
 - [ ] Long cache for `/images/projects/**` (`thumbnail-loop.mp4` is 3 MB with `max-age=0`).
 - [ ] Convert the two `.otf` display fonts to WOFF2.
 - [ ] A manual NVDA pass through the Experiments bench and the Messages wall.
-- [ ] Triage remaining Hallmark reports for text overlap and responsive content parity. Compare project content across the two responsive layouts before treating the hidden-text report as content loss.
+- [ ] Triage remaining Hallmark text-overlap and content-parity reports outside the verified Home project list.
 - [ ] Field Core Web Vitals (PageSpeed or Search Console). The PSI quota was exhausted during the audit.
 - [ ] **Historical live homepage blocking.** The 24 Nov live audit recorded a 6.1 s unattributed main-thread task and 6,870 ms mobile TBT. The current local production trace did not reproduce it. Check the published build and retain a trace if it recurs.
 
@@ -92,6 +88,16 @@ Start collecting inputs alongside P1. Bring cleared flagship visuals into the ne
 For new projects, collect a pitch, date and context, team and role, technical decisions, outcome, public media, and links. The project content lives in `src/data/projects.ts` and the related About, CV, and Home data files.
 
 ## Completed
+
+- [x] **Agent-to-3DUI cover controls.** Play and Pause now sit above the artwork’s subtitle on Home and the case study. Verified both states at 320, 390, 768, 1024 and 1440 px, including touch and keyboard operation.
+- [x] **Home preview requests.** At 1024 and 1440 px neither logo loaded before interaction. Hovering Aura Desk loaded Android XR and focusing the helmet project loaded LIGHT Helmets. Both logos appeared at 390 px, including after resizing and with JavaScript disabled.
+- [x] **Blocked autoplay and poster review (11 Dec).** With ordinary motion settings and automatic playback denied, Home, Agent-to-3DUI, Reframed and SnaPT showed posters and Play controls at 390 and 1440 px. Manual playback worked on Agent-to-3DUI at 390 px.
+- [x] **Home project parity (11 Dec).** Mobile and desktop showed the same four project destinations in the same order.
+- [x] **Work without JavaScript.** The deployed HTML contains all 18 project links. Filter history, refresh and navigation back from a project passed.
+- [x] **Daybook and Trove accessibility.** Fixed contrast on all nine Daybook labels and verified keyboard scrolling for both diagrams at 320 px.
+- [x] **Chat and guestbook validation.** Regression tests cover malformed input, request sizes, chat history limits, guestbook outages and drawing removal.
+- [x] **Portfolio privacy and framing.** The footer, chat and guestbook link to the separate portfolio notice. The deployed site restricts framing to the same origin.
+- [x] **Immerse the Bay status.** [Piano Pal](https://arindamtripathi.com/work/piano-pal) is published. `ARILLM.md` and the December updates in `ARILLM_PROGRESS.md` confirm the event is over.
 
 - [x] **Media playback.** SnaPT has hero and inline posters. Reframed and SnaPT loops support keyboard play and pause, respect reduced motion and defer offscreen downloads.
 - [x] **Skip link (F4) and case-study metadata.** Tab and Enter move focus to main. The description-list checks passed on all 18 affected pages.

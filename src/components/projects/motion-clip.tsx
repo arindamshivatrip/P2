@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
+import type { ProjectVideo } from "@/types/project";
 
 type MotionClipProps = {
   src: string;
@@ -13,6 +14,7 @@ type MotionClipProps = {
   label?: string;
   className?: string;
   fill?: boolean;
+  controlPosition?: ProjectVideo["controlPosition"];
   threshold?: number;
 };
 
@@ -37,6 +39,7 @@ export function MotionClip({
   label,
   className,
   fill = false,
+  controlPosition = "bottom-right",
   threshold = 0
 }: MotionClipProps) {
   const reduced = usePrefersReducedMotion();
@@ -97,7 +100,10 @@ export function MotionClip({
       <button
         type="button"
         aria-label={action + " " + (label || "video")}
-        className="absolute bottom-3 right-3 z-10 min-h-11 rounded-full bg-black/75 px-3 font-body text-xs text-white hover:bg-black focus-visible:ring-2 focus-visible:ring-white"
+        className={cn(
+          "absolute right-3 z-10 min-h-11 rounded-full bg-black/75 px-3 font-body text-xs text-white hover:bg-black focus-visible:ring-2 focus-visible:ring-white",
+          controlPosition === "top-right" ? "top-3" : "bottom-3"
+        )}
         onClick={togglePlayback}
       >
         {action}

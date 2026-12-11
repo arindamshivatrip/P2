@@ -7,7 +7,7 @@ import { MotionClip } from "@/components/projects/motion-clip";
 import { LogoTile } from "@/components/ui/logo-tile";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
-import type { ProjectLogoTile } from "@/types/project";
+import type { ProjectLogoTile, ProjectVideo } from "@/types/project";
 
 export type SelectedWorkItem = {
   id: string;
@@ -20,6 +20,7 @@ export type SelectedWorkItem = {
   fallbackGradient: string;
   cover?: string;
   video?: string;
+  controlPosition?: ProjectVideo["controlPosition"];
   poster?: string;
   logo?: ProjectLogoTile;
 };
@@ -33,7 +34,15 @@ type HomeSelectedProjectsProps = {
 // themed gradient with a typographic overlay (never a broken/blank frame).
 function PreviewMedia({ item, playVideo }: { item: SelectedWorkItem; playVideo: boolean }) {
   if (item.video && playVideo) {
-    return <MotionClip fill src={item.video} poster={item.poster ?? item.cover} label={item.title} />;
+    return (
+      <MotionClip
+        fill
+        src={item.video}
+        poster={item.poster ?? item.cover}
+        label={item.title}
+        controlPosition={item.controlPosition}
+      />
+    );
   }
 
   const still = item.poster ?? item.cover;
@@ -174,10 +183,23 @@ export function HomeSelectedProjects({ items }: HomeSelectedProjectsProps) {
                 <MotionClip
                   fill
                   threshold={0.9}
+                  controlPosition={item.controlPosition}
                   src={item.video}
                   poster={item.poster ?? item.cover}
                   label={item.title}
                 />
+              ) : previewMode !== "mobile" && item.logo?.src && !item.poster && !item.cover ? (
+                // Match lg:hidden before styles or JS load. The inline fallback
+                // keeps the desktop preload scanner from requesting the logo.
+                <picture className="absolute inset-0 grid place-items-center" style={{ background: item.logo.background }}>
+                  <source media="not all and (min-width: 1024px)" srcSet={item.logo.src} />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                    alt={item.logo.alt}
+                    className="h-[35%] w-[55%] object-contain"
+                  />
+                </picture>
               ) : (
                 <PreviewMedia item={item} playVideo={false} />
               )}

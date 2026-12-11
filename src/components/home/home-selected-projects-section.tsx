@@ -37,6 +37,9 @@ export async function HomeSelectedProjectsSection() {
   const items: SelectedWorkItem[] = await Promise.all(
     featured.map(async (project) => {
       const availability = await getProjectAssetAvailability(project);
+      const clip = availability.previewVideo
+        ? project.previewVideo
+        : availability.video ? project.video : undefined;
       return {
         id: project.id,
         href: getProjectDestinationHref(project),
@@ -47,11 +50,8 @@ export async function HomeSelectedProjectsSection() {
         statusLabel: getStatusLabel(project),
         fallbackGradient: getFallbackCoverImage(project, "standard"),
         cover: availability.coverImage ? project.coverImage : undefined,
-        video: availability.previewVideo
-          ? project.previewVideo?.src
-          : availability.video
-            ? project.video?.src
-            : undefined,
+        video: clip?.src,
+        controlPosition: clip?.controlPosition,
         poster: availability.previewVideo
           ? availability.previewVideoPoster
             ? project.previewVideo?.poster
