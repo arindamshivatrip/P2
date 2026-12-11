@@ -52,18 +52,10 @@
   box-shadow: inset 0 9px 26px #0007, 0 0 0 1px #0005;
 }
 
-.opening::after {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: linear-gradient(180deg, #0000 20%, #0004);
-  content: "";
-}
-
 .collage {
   position: absolute;
   z-index: -2;
-  inset: -14%;
+  inset: -5%;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: repeat(3, minmax(0, 1fr));
@@ -99,7 +91,7 @@
 
 .enter svg, .close svg, .projectTitle svg { width: 1em; height: 1em; flex-shrink: 0; }
 .enter svg { color: rgb(var(--color-accent-strong)); }
-.zero:hover .enter, .zero:focus-visible .enter { text-decoration: underline; text-underline-offset: .3em; }
+.zero:is(:hover, :focus-visible, [data-highlighted]) .enter { text-decoration: underline; text-underline-offset: .3em; }
 
 .copy { display: grid; justify-items: center; gap: .35rem; text-align: center; }
 
@@ -130,15 +122,9 @@
 
 .dialog::backdrop { background: transparent; }
 
-.stage, .veil {
+.stage {
   position: absolute;
   inset: 0;
-}
-
-.veil {
-  pointer-events: none;
-  background: #302642;
-  opacity: 0;
 }
 
 .surface {
@@ -264,22 +250,17 @@
   list-style: none;
 }
 
-.dialog[data-travel] .surface { pointer-events: none; }
+.dialog[data-travel] .surface { pointer-events: none; background: #171717; }
 .dialog[data-travel] .field::before, .dialog[data-travel] .project { animation-play-state: paused; }
 
-.flightPreview, .rim {
-  position: absolute;
-  pointer-events: none;
-  border-radius: 50%;
-  opacity: 0;
-}
+.dialog[data-travel] .tile > * { border-radius: inherit; }
+.dialog[data-travel] .tile { transition: none; }
 
-.flightPreview { z-index: 5; }
-.flightPreview .collage { transition: none; }
-
-.rim {
-  border: 1px solid #ff9b50;
-  box-shadow: 0 2px 8px #b9521d60, inset 0 0 0 1px #fff5e1;
+@media (min-width: 49.01rem) {
+  .collage {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .project {
@@ -396,6 +377,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .zero, .collage { transition: none; }
+  .zero:hover, .zero:focus-visible { transform: none; }
+  .zero:hover .collage, .zero:focus-visible .collage { transform: rotate(-15deg) scale(1.07); }
   .field::before { animation: none; opacity: .16; }
   .projectLink:hover .tile, .projectLink:focus-visible .tile, .project:nth-child(3n + 2) .projectLink:hover .tile { transform: none; }
 }

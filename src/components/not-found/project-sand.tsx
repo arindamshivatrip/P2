@@ -319,19 +319,23 @@ function createLiquid(source: HTMLCanvasElement, canvas: HTMLCanvasElement) {
   };
 }
 
+export const projectImageSizes = "(max-width: 600px) 44vw, (max-width: 1000px) 30vw, 400px";
+
 type ProjectSandProps = {
   src?: string;
   title: string;
   reducedMotion: boolean;
+  eager: boolean;
 };
 
-export function ProjectSand({ src, title, reducedMotion }: ProjectSandProps) {
+export function ProjectSand({ src, title, reducedMotion, eager }: ProjectSandProps) {
   const imageRef = useRef<HTMLImageElement>(null);
   const wordmarkRef = useRef<HTMLSpanElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const liquid = useRef<{ key: string; effect: ReturnType<typeof createLiquid> } | null>(null);
   const previous = useRef<Point | null>(null);
   const [brokenSrc, setBrokenSrc] = useState<string>();
+  const [readySrc, setReadySrc] = useState<string>();
   const showImage = src && brokenSrc !== src;
 
   useEffect(() => () => {
@@ -377,18 +381,22 @@ export function ProjectSand({ src, title, reducedMotion }: ProjectSandProps) {
       onPointerLeave={() => { previous.current = null; }}
     >
       <canvas ref={canvasRef} className={styles.canvas} width={PAINT_SIZE} height={PAINT_SIZE} />
-      {showImage ? (
+      {showImage && (
         <Image
           ref={imageRef}
           className={styles.image}
+          loading={eager ? "eager" : "lazy"}
+          data-ready={readySrc === src}
+          onLoad={() => setReadySrc(src)}
           src={src}
           alt=""
           fill
-          sizes="(max-width: 600px) 44vw, (max-width: 1000px) 30vw, 400px"
+          sizes={projectImageSizes}
           draggable={false}
           onError={() => setBrokenSrc(src)}
         />
-      ) : (
+      )}
+      {(!showImage || readySrc !== src) && (
         <span ref={wordmarkRef} className={styles.wordmark}>{title}</span>
       )}
     </span>

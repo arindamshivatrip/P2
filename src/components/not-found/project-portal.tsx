@@ -1,9 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
-import { ProjectSand } from "./project-sand";
+import { ProjectSand, projectImageSizes } from "./project-sand";
 import styles from "./project-portal.module.css";
 
 type PortalProject = {
@@ -14,17 +15,16 @@ type PortalProject = {
   src?: string;
 };
 
-const previewSlugs = [
-  "reframed-passthrough-ar",
-  "two-ways-of-seeing",
-  "piano-pal",
-  "social-sprints",
-  "agent-to-3dui",
-  "daybook"
-];
+const flightDuration = 760;
+const flightEase = "cubic-bezier(.34,0,.24,1)";
+const previewCount = 6;
 
-const flightDuration = 920;
-const flightEase = "cubic-bezier(.34,.22,.22,1)";
+// Keep each preview in the corresponding grid slot, even after a shuffle.
+// Preserve the relative order of all remaining projects.
+function previewsFirst(projects: PortalProject[]) {
+  const previews = projects.filter((project) => project.src).slice(0, previewCount);
+  return [...previews, ...projects.filter((project) => !previews.includes(project))];
+}
 
 function Arrow() {
   return (
@@ -36,24 +36,20 @@ function Arrow() {
 
 export function ProjectPortal({ projects }: { projects: PortalProject[] }) {
   const reducedMotion = usePrefersReducedMotion() === true;
-  const [projectOrder, setProjectOrder] = useState<PortalProject[]>(projects);
+  const [projectOrder, setProjectOrder] = useState(() => previewsFirst(projects));
   const dialogRef = useRef<HTMLDialogElement>(null);
   const surfaceRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const veilRef = useRef<HTMLDivElement>(null);
-  const portraitRef = useRef<HTMLDivElement>(null);
-  const rimRef = useRef<HTMLDivElement>(null);
   const worldRef = useRef<HTMLDivElement>(null);
   const fieldRef = useRef<HTMLDivElement>(null);
   const wallRef = useRef<HTMLUListElement>(null);
   const openingRef = useRef<HTMLSpanElement>(null);
   const collageRef = useRef<HTMLSpanElement>(null);
-  const flightCollageRef = useRef<HTMLSpanElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const flightRef = useRef<Animation[]>([]);
   const unlockScrollRef = useRef<(() => void) | undefined>(undefined);
-  const portalPosters = previewSlugs.flatMap((slug) => projects.find((project) => project.slug === slug)?.src ?? []);
+  const previews = projectOrder.slice(0, previewCount);
 
   useEffect(() => () => {
     flightRef.current.forEach((animation) => animation.cancel());
@@ -64,12 +60,12 @@ export function ProjectPortal({ projects }: { projects: PortalProject[] }) {
     const dialog = dialogRef.current;
     const opening = openingRef.current;
     const stage = stageRef.current;
-    const veil = veilRef.current;
-    const portrait = portraitRef.current;
-    const rim = rimRef.current;
+    const collage = collageRef.current;
+    const wall = wallRef.current;
+    const field = fieldRef.current;
     const world = worldRef.current;
     const controls = closeRef.current?.parentElement;
-    if (!dialog || !opening || !stage || !veil || !portrait || !rim || !world || !controls) return;
+    if (!dialog || !opening || !stage || !collage || !wall || !field || !world || !controls) return;
 
     // Reverse the active shot from its current frame if Escape interrupts it.
     if (flightRef.current.length) {
@@ -82,7 +78,7 @@ export function ProjectPortal({ projects }: { projects: PortalProject[] }) {
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
     const stageRect = stage.getBoundingClientRect();
-    const worldRect = world.getBoundingClientRect();
+
     const radiusX = rect.width / 2;
     const radiusY = rect.height / 2;
     const fullScale = 1.04 * Math.hypot(
@@ -90,39 +86,94 @@ export function ProjectPortal({ projects }: { projects: PortalProject[] }) {
       Math.max(y - stageRect.top, stageRect.bottom - y) / radiusY
     );
     const aperture = (scale: number) => `ellipse(${radiusX * scale}px ${radiusY * scale}px at ${x - stageRect.left}px ${y - stageRect.top}px)`;
-    const anchor = { left: `${rect.left - stageRect.left}px`, top: `${rect.top - stageRect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` };
-    Object.assign(portrait.style, anchor);
-    Object.assign(rim.style, anchor);
-    if (collageRef.current && flightCollageRef.current) {
-      flightCollageRef.current.style.transform = getComputedStyle(collageRef.current).transform;
-    }
     dialog.dataset.travel = entering ? "in" : "out";
+    wall.getAnimations().forEach((animation) => animation.finish());
 
-    const animate = (element: Element, frames: Keyframe[], easing = flightEase) =>
-      element.animate(frames, { duration: flightDuration, easing, fill: "both" });
-    const origin = `${x - worldRect.left}px ${y - worldRect.top}px`;
-    const reveal = animate(stage, [{ clipPath: aperture(1) }, { clipPath: aperture(fullScale) }]);
+    // Measure before writing transforms. A rotated bounding box is larger
+    // than its image, so recover the two local axes from the collage matrix.
+    const matrix = new DOMMatrixReadOnly(getComputedStyle(collage).transform);
+    const angle = Math.atan2(matrix.b, matrix.a);
+    const zoom = Math.hypot(matrix.a, matrix.b) * rect.width / parseFloat(getComputedStyle(opening).width);
+    const cells = new Map(Array.from(collage.querySelectorAll("img"), (image) => {
+      const box = image.getBoundingClientRect();
+      const style = getComputedStyle(image);
+      return [image.dataset.project, {
+        x: box.left + box.width / 2, y: box.top + box.height / 2,
+        width: parseFloat(style.width) * zoom, height: parseFloat(style.height) * zoom,
+        aspect: image.naturalWidth / image.naturalHeight
+      }];
+    }));
+    const tiles = Array.from(wall.querySelectorAll<HTMLElement>("[data-project]"), (tile) => {
+      const image = tile.querySelector("img");
+      const inset = image ? parseFloat(getComputedStyle(image).paddingLeft) : 0;
+      return { tile, image, inset, box: tile.getBoundingClientRect(), cell: cells.get(tile.dataset.project) };
+    });
+
+    const animate = (element: Element, frames: Keyframe[]) =>
+      element.animate(frames, { duration: flightDuration, easing: flightEase, fill: "both" });
+    // Open just ahead of the outer cards so their corners clear the zero.
+    const reveal = animate(stage, [
+      { clipPath: aperture(1), easing: "cubic-bezier(.33,.58,.67,.91)" },
+      { clipPath: aperture(fullScale) }
+    ]);
     const animations = [
       reveal,
-      animate(rim, [{ transform: "scale(1)" }, { transform: `scale(${fullScale})` }]),
-      animate(rim, [{ opacity: .75 }, { opacity: .46, offset: .22 }, { opacity: 0, offset: .56 }, { opacity: 0 }]),
-      animate(veil, [{ opacity: 0 }, { opacity: .27, offset: .42 }, { opacity: 0 }]),
-      animate(portrait, [
-        { transform: "scale(1)", opacity: 1 },
-        { opacity: 1, offset: .14 },
-        { opacity: 0, offset: .65 },
-        { transform: `scale(${fullScale})`, opacity: 0 }
-      ]),
-      animate(world, [
-        { transform: "scale(.66) rotate(-4deg)", transformOrigin: origin },
-        { transform: "scale(1) rotate(0deg)", transformOrigin: origin }
-      ]),
-      animate(controls, [
-        { opacity: 0, transform: "translateY(-10px)" },
-        { opacity: 0, transform: "translateY(-10px)", offset: .55 },
-        { opacity: 1, transform: "translateY(0)" }
-      ])
+      animate(field, [{ opacity: 0 }, { opacity: 1, offset: .38 }, { opacity: 1 }])
     ];
+    const labels = world.querySelectorAll(`h2, .${styles.projectTitle}`);
+    for (const label of [controls, ...Array.from(labels)]) {
+      animations.push(animate(label, [
+        { opacity: 0 }, { opacity: 0, offset: .72 }, { opacity: 1 }
+      ]));
+    }
+
+    // The preview cards lead. Other projects grow near their slots so
+    // offscreen rows never stream across the middle of the viewport.
+    for (const { tile, image, inset, box, cell } of tiles) {
+      const dx = (cell?.x ?? x) - (box.left + box.width / 2);
+      const dy = (cell?.y ?? y) - (box.top + box.height / 2);
+      const end = "translate(0px, 0px) rotate(0rad) scale(1, 1)";
+      if (!cell) {
+        const start = `translate(${dx * .12}px, ${dy * .12}px) rotate(${angle}rad) scale(0, 0)`;
+        animations.push(animate(tile, [
+          { transform: start }, { transform: start, offset: .48 }, { transform: end }
+        ]));
+        continue;
+      }
+
+      const sx = cell.width / box.width;
+      const sy = cell.height / box.height;
+      const distance = Math.hypot(dx, dy) / Math.hypot(stageRect.width, stageRect.height);
+      // Let nearby cards lead without stopping them early. The outward
+      // bend and the timing adjustment both vanish at the two endpoints.
+      const lead = .24 * (1 - Math.min(1, distance * 2));
+      const bend = Math.min(32, stageRect.width * .038);
+      const path = Array.from({ length: 25 }, (_, step) => {
+        const u = step / 24;
+        const t = u + lead * u * (1 - u);
+        const arc = 4 * t * (1 - t) * bend;
+        const tx = dx * (1 - t) + arc * (cell.x - x) / radiusX;
+        const ty = dy * (1 - t) + arc * (cell.y - y) / radiusY;
+        const scaleX = sx * (1 - t) + t;
+        const scaleY = sy * (1 - t) + t;
+        const transform = `translate(${tx}px, ${ty}px) rotate(${angle * (1 - t)}rad) scale(${scaleX}, ${scaleY})`;
+        return { t, scaleX, scaleY, transform };
+      });
+      const frames: Keyframe[] = path.map(({ transform }) => ({ transform }));
+      frames[0] = { ...frames[0], borderRadius: "0px", boxShadow: "none", borderColor: "transparent" };
+      animations.push(animate(tile, frames));
+
+      // Use the same path for the inverse crop so the image keeps its
+      // proportions while the frame changes from cover to contain.
+      if (image && Number.isFinite(cell.aspect) && cell.aspect > 0) {
+        const fit = Math.min((box.width - 2 - inset * 2) / cell.aspect, box.height - 2 - inset * 2);
+        const cover = Math.max(cell.width / cell.aspect, cell.height);
+        animations.push(animate(image, path.map(({ t, scaleX, scaleY }) => {
+          const size = (1 - t) * cover / fit + t;
+          return { transform: `scale(${size / scaleX}, ${size / scaleY})` };
+        })));
+      }
+    }
     flightRef.current = animations;
     const start = document.timeline.currentTime;
     animations.forEach((animation) => {
@@ -135,20 +186,43 @@ export function ProjectPortal({ projects }: { projects: PortalProject[] }) {
     reveal.onfinish = () => {
       if (flightRef.current[0] !== reveal) return;
       if (dialog.dataset.travel === "out") dialog.close();
+      else releasePreview();
       delete dialog.dataset.travel;
       flightRef.current = [];
       animations.forEach((animation) => animation.cancel());
     };
   }
 
+  // showModal makes the trigger inert. Keep its exact in-progress hover
+  // frame until the gallery covers it, including when Escape reverses early.
+  function holdPreview() {
+    const button = buttonRef.current;
+    const collage = collageRef.current;
+    if (!button || !collage) return;
+    const { transform, backgroundColor } = getComputedStyle(button);
+    button.toggleAttribute("data-highlighted", button.matches(":hover, :focus-visible"));
+    const crop = getComputedStyle(collage).transform;
+    Object.assign(button.style, { transition: "none", transform, backgroundColor });
+    Object.assign(collage.style, { transition: "none", transform: crop });
+  }
+
+  function releasePreview() {
+    const button = buttonRef.current;
+    const collage = collageRef.current;
+    if (!button || !collage) return;
+    button.removeAttribute("data-highlighted");
+    Object.assign(button.style, { transition: "", transform: "", backgroundColor: "" });
+    Object.assign(collage.style, { transition: "", transform: "" });
+  }
+
   function openGallery() {
     const dialog = dialogRef.current;
     if (!dialog || dialog.open) return;
 
+    if (!reducedMotion) holdPreview();
     dialog.showModal();
     if (surfaceRef.current) surfaceRef.current.scrollTop = 0;
     closeRef.current?.focus({ preventScroll: true });
-    if (!reducedMotion) animateFlight(true);
 
     // Preserve the opening's viewport coordinates while locking page scroll.
     const body = document.body;
@@ -161,6 +235,7 @@ export function ProjectPortal({ projects }: { projects: PortalProject[] }) {
       body.style.overflow = previousOverflow;
       body.style.paddingInlineEnd = previousPadding;
     };
+    if (!reducedMotion) animateFlight(true);
   }
 
   function closeGallery() {
@@ -170,6 +245,7 @@ export function ProjectPortal({ projects }: { projects: PortalProject[] }) {
       dialog.close();
       return;
     }
+    if (!flightRef.current.length) holdPreview();
     animateFlight(false);
   }
 
@@ -185,7 +261,7 @@ export function ProjectPortal({ projects }: { projects: PortalProject[] }) {
       const swap = Math.floor(Math.random() * (index + 1));
       [shuffled[index], shuffled[swap]] = [shuffled[swap], shuffled[index]];
     }
-    setProjectOrder(shuffled);
+    setProjectOrder(previewsFirst(shuffled));
     if (!reducedMotion) {
       wallRef.current?.animate(
         [{ opacity: .35, transform: "translateY(18px) scale(.96)" }, { opacity: 1, transform: "none" }],
@@ -201,13 +277,8 @@ export function ProjectPortal({ projects }: { projects: PortalProject[] }) {
     unlockScrollRef.current?.();
     unlockScrollRef.current = undefined;
     buttonRef.current?.focus({ preventScroll: true });
+    releasePreview();
   }
-
-  const previewImages = portalPosters.map((src) => (
-    // The matching crops in the zero and its moving copy use the same source.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img key={src} src={src} alt="" decoding="async" />
-  ));
 
   return (
     <section className={styles.page}>
@@ -223,7 +294,10 @@ export function ProjectPortal({ projects }: { projects: PortalProject[] }) {
         >
           <span ref={openingRef} className={styles.opening}>
             <span ref={collageRef} className={styles.collage} aria-hidden="true">
-              {previewImages}
+              {previews.map(({ id, src }) => src && (
+                <Image key={id} data-project={id} src={src} alt="" width={160} height={120}
+                  sizes={projectImageSizes} loading="eager" />
+              ))}
             </span>
           </span>
           <span className={styles.enter}>Explore projects <Arrow /></span>
@@ -242,7 +316,6 @@ export function ProjectPortal({ projects }: { projects: PortalProject[] }) {
         event.preventDefault();
         closeGallery();
       }}>
-        <div ref={veilRef} className={styles.veil} aria-hidden="true" />
         <div ref={stageRef} className={styles.stage}>
           <div ref={surfaceRef} className={styles.surface} onPointerMove={moveThroughField}>
             <div className={styles.fieldAnchor} aria-hidden="true"><div ref={fieldRef} className={styles.field} /></div>
@@ -266,8 +339,8 @@ export function ProjectPortal({ projects }: { projects: PortalProject[] }) {
                 {projectOrder.map((project) => (
                   <li key={project.id} className={styles.project} data-artwork={Boolean(project.src)}>
                     <Link href={project.href} prefetch={false} className={styles.projectLink}>
-                      <div className={styles.tile}>
-                        <ProjectSand src={project.src} title={project.title} reducedMotion={reducedMotion} />
+                      <div className={styles.tile} data-project={project.id}>
+                        <ProjectSand src={project.src} title={project.title} reducedMotion={reducedMotion} eager={previews.includes(project)} />
                       </div>
                       <span className={styles.projectTitle}>{project.title}<span className={styles.projectArrow}><Arrow /></span></span>
                     </Link>
@@ -276,11 +349,7 @@ export function ProjectPortal({ projects }: { projects: PortalProject[] }) {
               </ul>
             </div>
           </div>
-          <div ref={portraitRef} className={`${styles.opening} ${styles.flightPreview}`} aria-hidden="true">
-            <span ref={flightCollageRef} className={styles.collage}>{previewImages}</span>
-          </div>
         </div>
-        <div ref={rimRef} className={styles.rim} aria-hidden="true" />
       </dialog>
     </section>
   );

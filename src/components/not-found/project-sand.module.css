@@ -14,6 +14,13 @@
   padding: var(--media-inset, .35rem);
   object-fit: contain;
   border-radius: inherit;
+  opacity: 0;
+}
+
+.image[data-ready="true"] { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .image { transition: opacity 180ms ease-out; }
 }
 
 .canvas {
