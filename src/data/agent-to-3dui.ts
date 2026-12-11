@@ -35,7 +35,7 @@ export const agentTo3dui: Project = {
   tech: skills,
   tags: ["Android XR", "XREAL Aura", "Gemini", "Generative UI"],
   featured: true,
-  homeOrder: 1,
+  homeOrder: 2,
   priority: 1,
   cardSize: "xl",
   status: "Completed",

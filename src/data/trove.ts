@@ -44,6 +44,7 @@ export const trove: Project = {
   tech: skills,
   tags: ["Local AI", "RAG", "Search", "Personal knowledge"],
   featured: false,
+  homeOrder: 5,
   priority: 7,
   cardSize: "md",
   status: "Live",

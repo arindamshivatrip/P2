@@ -44,6 +44,7 @@ export const daybook: Project = {
   tech: skills,
   tags: ["Planning", "Calm technology", "MCP", "E-ink"],
   featured: true,
+  homeOrder: 4,
   priority: 6,
   cardSize: "lg",
   status: "Live",

@@ -19,7 +19,7 @@ Fix failures on the primary visitor path, put evidence on the flagship’s first
 ### 2. Make the strongest work easy to evaluate
 
 - [ ] **Agent-to-3DUI first screen (D4).** The cover loop and walkthrough poster both lead with the project name. Lead with a real frame of the palm interaction or floor chart and put the contribution and award beside it. Keep the demo playable from the Overview.
-- [ ] **Homepage path to work (D1).** Add a quiet direct link from the hero to Selected Work or a flagship case study. Keep the orange rule and contact action. Make the first preview show the Agent-to-3DUI hand gesture or floor chart, with Reframed’s installation footage available as a fallback.
+- [ ] **Homepage path to work (D1).** Add a quiet direct link from the hero to Selected Work or a flagship case study. Keep the orange rule and contact action.
 
 ### 3. Check the first batch
 
@@ -89,6 +89,7 @@ For new projects, collect a pitch, date and context, team and role, technical de
 
 ## Completed
 
+- [x] **Selected Work refresh (11 Dec).** Home features Reframed, Agent-to-3DUI, Piano Pal, Daybook, and Trove, in that order. Chromium verified the desktop list and mobile cards at 390, 768, and 1440 px. All five posters decoded and displayed, including in the mobile layout at 390 px with JavaScript disabled.
 - [x] **Agent-to-3DUI cover controls.** Play and Pause now sit above the artwork’s subtitle on Home and the case study. Verified both states at 320, 390, 768, 1024 and 1440 px, including touch and keyboard operation.
 - [x] **Home preview requests.** At 1024 and 1440 px neither logo loaded before interaction. Hovering Aura Desk loaded Android XR and focusing the helmet project loaded LIGHT Helmets. Both logos appeared at 390 px, including after resizing and with JavaScript disabled.
 - [x] **Blocked autoplay and poster review (11 Dec).** With ordinary motion settings and automatic playback denied, Home, Agent-to-3DUI, Reframed and SnaPT showed posters and Play controls at 390 and 1440 px. Manual playback worked on Agent-to-3DUI at 390 px.
@@ -111,7 +112,7 @@ For new projects, collect a pitch, date and context, team and role, technical de
 - [x] **Mobile homepage first paint.** Chrome at 4× CPU confirmed the headline, intro, CTA, and Selected Work heading are visible with external scripts held. The previews keep their posters and start playback when nearly fully visible. Local production Lighthouse LCP improved from 3.7 s to 3.4 s with zero preview video requests at startup. [Before and after](audit/portfolio-2026-11-26/README.md#mobile-homepage-first-paint)
 - [x] **Mobile navigation (F3).** Escape closes the menu and returns focus to its toggle. Tab follows link order, and leaving the header closes the menu. Verified at 320 and 390 px. [Keyboard checks](audit/portfolio-2026-11-26/menu-hero-browser-verification.json) · [Hallmark rerun](audit/portfolio-2026-11-26/hallmark-menu-hero.txt)
 - [x] **Android Dev Summit + the hackathon there.** Published the [Agent-to-3DUI case study](https://arindamtripathi.com/work/agent-to-3dui) and [summit article](https://arindamtripathi.com/writing/android-dev-summit-2026), added a link from Aura Desk, and added the award to About and Ask Ari.
-- [x] **Lead with XR on Home and Work.** The first four projects are Agent-to-3DUI, Reframed, Aura Desk, and LIGHT Helmets. The L’Oréal planning suite moved out of Home’s Selected Work.
+- [x] **Earlier XR lineup.** Agent-to-3DUI, Reframed, Aura Desk, and LIGHT Helmets led Home and Work before the Selected Work refresh. The L’Oréal planning suite moved out of Home’s Selected Work.
 - [x] **Messages wall.** Ari’s pinned notes appear first, including the new note about the floor chart.
 - [x] **Mobile Ask Ari focus (F1).** The sheet keeps Tab and Shift+Tab inside, makes the covered page inert, and restores focus on dismissal. Verified at 390 px and across the desktop breakpoint.
 - [x] **Homepage without JavaScript (F2).** The headline, project previews, and contact link stay visible. Verified at 390 and 1280 px with JavaScript disabled, including navigation to Contact.

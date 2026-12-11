@@ -28,7 +28,7 @@ function getStatusLabel(project: Project): string {
 }
 
 export async function HomeSelectedProjectsSection() {
-  const featured = getHomeFeaturedProjects().slice(0, 4);
+  const featured = getHomeFeaturedProjects();
 
   if (featured.length === 0) {
     return null;

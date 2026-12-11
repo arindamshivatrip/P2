@@ -37,6 +37,7 @@ export const pianoPal: Project = {
   tech: skills,
   tags: ["Android XR", "XREAL Aura", "Hackathon", "Music"],
   featured: true,
+  homeOrder: 3,
   priority: 5,
   cardSize: "lg",
   status: "Completed",
