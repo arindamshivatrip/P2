@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
+import { contactContent } from "@/data/contact";
 import { siteMeta } from "@/data/site";
+import type { Project } from "@/types/project";
+
+const personId = `${siteMeta.url}/#person`;
+const websiteId = `${siteMeta.url}/#website`;
 
 type PageMetadataInput = {
   /** Segment for the <title> template (e.g. "Work"), or a full title when `absolute` is set. */
@@ -79,16 +84,20 @@ export function personJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": personId,
     name: siteMeta.formalName,
     url: siteMeta.url,
+    email: contactContent.primaryCta.href.replace(/^mailto:/, ""),
     jobTitle: "HCI graduate student and product systems builder",
     description: siteMeta.description,
     image: absoluteUrl(siteMeta.ogImage),
     sameAs: siteMeta.sameAs,
     affiliation: {
       "@type": "CollegeOrUniversity",
+      "@id": "https://umd.edu/#organization",
       name: "University of Maryland"
-    }
+    },
+    mainEntityOfPage: { "@id": websiteId }
   };
 }
 
@@ -96,21 +105,92 @@ export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": websiteId,
     name: siteMeta.name,
     url: siteMeta.url,
-    description: siteMeta.description
+    description: siteMeta.description,
+    publisher: { "@id": personId }
   };
 }
 
 export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  const lastItem = items[items.length - 1];
+  const listUrl = absoluteUrl(lastItem?.path ?? "/");
+
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    "@id": `${listUrl}#breadcrumb`,
     itemListElement: items.map((item, index) => ({
       "@type": "ListItem",
+      "@id": `${listUrl}#breadcrumb-item-${index + 1}`,
       position: index + 1,
       name: item.name,
       item: absoluteUrl(item.path)
     }))
+  };
+}
+
+export function projectCreativeWorkJsonLd(project: Project) {
+  const pageUrl = absoluteUrl(`/${project.section}/${project.slug}`);
+  const teamContributors = (project.meta.team ?? [])
+    .filter((name) => ![siteMeta.name, siteMeta.formalName].includes(name))
+    .map((name) => ({ "@type": "Person", "@id": `${pageUrl}#contributor-${encodeURIComponent(name)}`, name }));
+  const contributors = [{ "@id": personId }, ...teamContributors];
+  const hasNamedEvent =
+    project.entryType === "hackathon" || /competition/i.test(project.projectTypeLine ?? "");
+  const event =
+    hasNamedEvent && project.meta.org
+      ? {
+          "@type": "Event",
+          "@id": `${pageUrl}#event`,
+          name: project.meta.org,
+          ...(project.meta.eventDates
+            ? { startDate: project.meta.eventDates.start, endDate: project.meta.eventDates.end }
+            : {}),
+          ...(project.meta.location
+            ? { location: { "@type": "Place", "@id": `${pageUrl}#event-location`, name: project.meta.location } }
+            : {})
+        }
+      : undefined;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "@id": `${pageUrl}#creative-work`,
+    url: pageUrl,
+    name: project.title,
+    description: project.summary,
+    contributor: contributors,
+    temporalCoverage: project.meta.dateRange,
+    ...(event ? { about: event } : {})
+  };
+}
+
+export function articleJsonLd({
+  title,
+  description,
+  path,
+  publishedDate
+}: {
+  title: string;
+  description: string;
+  path: string;
+  publishedDate: string;
+}) {
+  const pageUrl = absoluteUrl(path);
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${pageUrl}#article`,
+    url: pageUrl,
+    mainEntityOfPage: { "@id": pageUrl },
+    headline: title,
+    description,
+    datePublished: publishedDate,
+    author: { "@id": personId },
+    publisher: { "@id": personId },
+    isPartOf: { "@id": websiteId }
   };
 }

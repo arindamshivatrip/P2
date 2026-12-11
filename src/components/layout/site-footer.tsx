@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { VisitorCounter } from "@/components/layout/visitor-counter";
 import { footerContent } from "@/data/home";
+import { AGENT_API_DOCS_PATH } from "@/lib/agent/search-discovery";
 
 export function SiteFooter() {
   return (
@@ -43,6 +44,10 @@ export function SiteFooter() {
               <span aria-hidden="true">·</span>
               <Link href="/privacy" className="hover:text-foreground">
                 Privacy
+              </Link>
+              <span aria-hidden="true">·</span>
+              <Link href={AGENT_API_DOCS_PATH} className="hover:text-foreground">
+                API &amp; MCP
               </Link>
             </nav>
             <p className="mt-2 font-body text-caption text-text-muted">{footerContent.availability}</p>

@@ -9,7 +9,12 @@ import {
   getProjectsBySection
 } from "@/data/projects";
 import { getProjectAssetAvailability } from "@/lib/project-assets.server";
-import { breadcrumbJsonLd, buildPageMetadata, projectOgImage } from "@/lib/seo";
+import {
+  breadcrumbJsonLd,
+  buildPageMetadata,
+  projectCreativeWorkJsonLd,
+  projectOgImage
+} from "@/lib/seo";
 import type { Project } from "@/types/project";
 
 type ExperimentDetailPageProps = {
@@ -86,11 +91,14 @@ export default async function ExperimentDetailPage({ params }: ExperimentDetailP
 
   const breadcrumb = (
     <JsonLd
-      data={breadcrumbJsonLd([
-        { name: "Home", path: "/" },
-        { name: "Experiments", path: "/experiments" },
-        { name: project.title, path: getExperimentDetailHref(project.slug) }
-      ])}
+      data={[
+        breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Experiments", path: "/experiments" },
+          { name: project.title, path: getExperimentDetailHref(project.slug) }
+        ]),
+        projectCreativeWorkJsonLd(project)
+      ]}
     />
   );
 

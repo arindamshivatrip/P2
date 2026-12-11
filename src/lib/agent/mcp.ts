@@ -7,6 +7,7 @@ import { siteMeta } from "@/data/site";
 import { getWritingHref, writingEntries } from "@/data/writing";
 import type { Project, ProjectSection } from "@/types/project";
 import { projectUrl, renderAbout, renderContact, renderCv, renderProject } from "./markdown";
+import { MCP_SERVER_INFO } from "./service-discovery";
 
 /**
  * MCP server for agents that connect to https://arindamtripathi.com/mcp.
@@ -172,7 +173,7 @@ const READ_ONLY = { readOnlyHint: true, openWorldHint: false } as const;
 
 export function createMcpServer(): McpServer {
   const server = new McpServer(
-    { name: "arindamtripathi.com", version: "1.0.0" },
+    MCP_SERVER_INFO,
     {
       instructions: `Portfolio of ${siteMeta.name} (Ari), a creative technologist in XR and spatial computing with an HCI research background. Use these tools when evaluating Ari for a role: start with list_projects or search_site, then get_project for detail. Everything here is public. Work authorization, phone numbers and confidential project details are not available; to reach Ari, use the email in get_contact.`
     }

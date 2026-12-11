@@ -13,6 +13,8 @@ import {
 import { siteMeta } from "@/data/site";
 import { getWritingEntry, getWritingHref, writingEntries, writingIntro } from "@/data/writing";
 import type { Project, ProjectSection } from "@/types/project";
+import { AGENT_API_DOCS_PATH, addAgentSearchFrontMatter } from "./search-discovery";
+import { renderAgentApiDocsMarkdown } from "./service-discovery";
 
 /**
  * Markdown views of the site for agents. The middleware serves these when a
@@ -57,52 +59,68 @@ export type MarkdownResult = { status: 200 | 404; body: string };
  * Markdown for a path: 200 with the page, 404 with an agent-readable error, or
  * null when the path is an HTML-only page that should be served as usual.
  */
-export function renderMarkdownForPath(pathname: string): MarkdownResult | null {
-  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
-
-  if (HTML_ONLY_ROUTES.includes(path)) return null;
-
+function markdownRenderer(path: string): (() => string) | undefined {
   switch (path) {
     case "/":
-      return ok(renderHome());
+      return renderHome;
     case "/work":
-      return ok(renderProjectIndex("work"));
+      return () => renderProjectIndex("work");
     case "/experiments":
-      return ok(renderProjectIndex("experiments"));
+      return () => renderProjectIndex("experiments");
     case "/writing":
-      return ok(join("# Writing", writingIntro, writingEntries.map(writingLine).join("\n")));
+      return () => join("# Writing", writingIntro, writingEntries.map(writingLine).join("\n"));
     case "/about":
-      return ok(renderAbout());
+      return renderAbout;
     case "/contact":
-      return ok(renderContact());
+      return renderContact;
     case "/cv":
-      return ok(renderCv());
+      return renderCv;
+    case AGENT_API_DOCS_PATH:
+      return renderAgentApiDocsMarkdown;
   }
 
   const article = /^\/writing\/([^/]+)$/.exec(path);
   if (article) {
     const entry = getWritingEntry(article[1]);
     if (entry) {
-      return ok(join(
+      return () => join(
         `# ${entry.title}`,
         entry.dateLabel,
         entry.body.replace(/\]\((\/(?!\/)[^)]+)\)/g, (_, href: string) => `](${abs(href)})`)
-      ));
+      );
     }
   }
 
   const detail = /^\/(work|experiments)\/([^/]+)$/.exec(path);
   if (detail) {
-    const project = getProjectBySlug(decodeURIComponent(detail[2]));
+    let slug: string;
+    try {
+      slug = decodeURIComponent(detail[2]);
+    } catch {
+      return;
+    }
+    const project = getProjectBySlug(slug);
     if (project && project.visible && project.section === detail[1]) {
-      return ok(renderProject(project));
+      return () => renderProject(project);
     }
   }
 
-  return { status: 404, body: renderNotFound(path) };
 }
 
-const ok = (body: string): MarkdownResult => ({ status: 200, body });
+const normalizePath = (path: string) => path.replace(/\/+$/, "") || "/";
+
+export function hasMarkdownView(pathname: string): boolean {
+  return Boolean(markdownRenderer(normalizePath(pathname)));
+}
+
+export function renderMarkdownForPath(pathname: string): MarkdownResult | null {
+  const path = normalizePath(pathname);
+  if (HTML_ONLY_ROUTES.includes(path)) return null;
+  const render = markdownRenderer(path);
+  return render
+    ? { status: 200, body: addAgentSearchFrontMatter(render()) }
+    : { status: 404, body: renderNotFound(path) };
+}
 
 const join = (...blocks: (string | false | undefined | null)[]): string =>
   blocks.filter(Boolean).join("\n\n") + "\n";
@@ -117,6 +135,11 @@ export const projectUrl = (project: Project): string => abs(projectHref(project)
 
 const projectLine = (project: Project): string =>
   `- [${project.title}](${abs(projectHref(project))}): ${project.oneLiner}`;
+
+const indexedProjectLine = (project: Project): string => {
+  const context = [project.meta.org, project.meta.dateRange, `Ari’s role: ${project.role}`].filter(Boolean);
+  return `${projectLine(project)} (${context.join(" · ")})`;
+};
 
 const writingLine = (entry: (typeof writingEntries)[number]): string =>
   `- [${entry.title}](${abs(getWritingHref(entry.slug))}): ${entry.dateLabel}. ${entry.description}`;
@@ -136,11 +159,11 @@ export function renderHome(): string {
     `# ${siteMeta.formalName}`,
     `> ${heroContent.supporting}`,
     `**Availability:** ${footerContent.availability}.`,
+    `See [all work and case studies](${abs("/work")}) for the full project list.`,
     "## Selected work",
     getHomeFeaturedProjects().map(projectLine).join("\n"),
     "## More",
     [
-      `- [All work](${abs("/work")})`,
       `- [Experiments](${abs("/experiments")})`,
       `- [Writing](${abs("/writing")})`,
       `- [About](${abs("/about")})`,
@@ -160,7 +183,7 @@ function renderProjectIndex(section: ProjectSection): string {
     isWork
       ? "> Selected case studies across XR, data-driven product systems, UX research, and interactive engineering."
       : "> Smaller builds, coursework, hackathons, and prototypes.",
-    list.map(projectLine).join("\n"),
+    list.map(indexedProjectLine).join("\n"),
     contactBlock
   );
 }
@@ -170,6 +193,7 @@ export function renderProject(project: Project): string {
     project.meta.org && `- Organization: ${project.meta.org}`,
     `- Role: ${project.role}`,
     `- Timeline: ${project.meta.dateRange}`,
+    project.meta.team?.length && `- Team: ${project.meta.team.join(", ")}`,
     project.meta.location && `- Location: ${project.meta.location}`,
     `- Status: ${project.status}`,
     project.categories.length > 0 && `- Areas: ${project.categories.join(", ")}`,
@@ -287,16 +311,17 @@ export function renderLlmsTxt(): string {
       "- UX researcher (mixed methods: diary studies, usability tests, A/B and statistical analysis)",
       "- Full-time roles starting after May 2027, or co-ops starting December 2026; open to relocating anywhere in the US or remote",
       "",
-      "How to use it: every page listed below is also served as Markdown when you send `Accept: text/markdown`. Project pages include role, timeline, tech, outcomes, and the case study. Agents that speak MCP can instead connect to " + abs("/mcp") + " (Streamable HTTP, no auth) for tools that list, search and read projects and the CV. To reach Ari, email aritrip@umd.edu with the role, team, and timeline; replies usually come within a day. Work authorization, phone numbers, and confidential details (L'Oréal, SP Digital, Google Project Aura) are not on the site; ask by email instead of inferring them."
+      "Send `Accept: text/markdown` to read portfolio pages as Markdown. Project pages include role, timeline, tech, outcomes, and the case study. For API search and MCP setup, see the developer documentation below. To reach Ari, email aritrip@umd.edu with the role, team, and timeline. Work authorization, phone numbers, and confidential details (L'Oréal, SP Digital, Google Project Aura) are not on the site; ask by email instead of inferring them."
     ].join("\n"),
     "## When to use",
     [
       `- [Selected work](${abs("/")}): start here for a quick read on fit; lists the strongest projects`,
+      `- [All work](${abs("/work")}): the complete work index, including projects outside the homepage selection`,
       `- [CV](${abs("/cv")}): use when you need dates, education, and a PDF resume, with versions for XR, applied AI, UX research, software engineering, and product roles`,
       `- [Contact](${abs("/contact")}): use when a role matches; email is the preferred channel`
     ].join("\n"),
     "## Work",
-    workProjects.map(projectLine).join("\n"),
+    workProjects.map(indexedProjectLine).join("\n"),
     "## Writing",
     [
       `- [Writing](${abs("/writing")}): ${writingIntro}`,
@@ -308,10 +333,26 @@ export function renderLlmsTxt(): string {
       `- [LinkedIn](${siteMeta.sameAs[0]}): work history`,
       `- [GitHub](${siteMeta.sameAs[1]}): code`
     ].join("\n"),
+    "## Developer resources",
+    [
+      `- [Portfolio API and MCP documentation](${abs(AGENT_API_DOCS_PATH)}): search, tools, and connection examples`,
+      `- [Agent skills index](${abs("/.well-known/agent-skills/index.json")}): instructions for finding and citing portfolio work`,
+      `- [Full Markdown bundle](${abs("/llms-full.txt")}): public case studies, writing, and profile pages in one file`
+    ].join("\n"),
     "## Optional",
     [
-      ...experimentProjects.map(projectLine),
+      ...experimentProjects.map(indexedProjectLine),
       `- [Sitemap](${abs("/sitemap.xml")}): every public page`
     ].join("\n")
   );
+}
+
+export function renderLlmsFullTxt(): string {
+  const articles = writingEntries.map((entry) =>
+    join(`# ${entry.title}`, `Source: ${abs(getWritingHref(entry.slug))}`, entry.body)
+  );
+  const cases = [...workProjects, ...experimentProjects].map(renderProject);
+  return [renderLlmsTxt(), ...cases, ...articles, renderAbout(), renderCv(), renderContact(), renderAgentApiDocsMarkdown()]
+    .map((document) => document.trimEnd())
+    .join("\n\n---\n\n") + "\n";
 }

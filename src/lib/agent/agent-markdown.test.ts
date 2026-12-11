@@ -9,6 +9,7 @@ import { middleware } from "@/middleware";
 import {
   HTML_ONLY_ROUTES,
   prefersMarkdown,
+  renderLlmsFullTxt,
   renderLlmsTxt,
   renderMarkdownForPath
 } from "./markdown";
@@ -33,7 +34,10 @@ test("homepage is served as Markdown with Vary: Accept", async () => {
   assert.match(res.headers.get("content-type") ?? "", /^text\/markdown/);
   assert.match(res.headers.get("vary") ?? "", /Accept/);
   const body = await res.text();
-  assert.match(body, /^# Arindam Shiva Tripathi/);
+  assert.match(body, /^---\nagent:\n/);
+  assert.match(body, /endpoint: "https:\/\/arindamtripathi\.com\/\.well-known\/search\?q=\{query\}"/);
+  assert.match(body, /^# Arindam Shiva Tripathi/m);
+  assert.ok(body.indexOf("all work and case studies") < body.indexOf("## Selected work"));
   assert.match(body, /aritrip@umd\.edu/);
 });
 
@@ -41,6 +45,23 @@ test("browsers still get HTML, with Vary: Accept", () => {
   const res = middleware(req("/", "text/html,application/xhtml+xml,*/*;q=0.8"));
   assert.equal(res.headers.get("x-middleware-next"), "1");
   assert.match(res.headers.get("vary") ?? "", /Accept/);
+  assert.match(res.headers.get("link") ?? "", /<\/index\.md>; rel="alternate"; type="text\/markdown"/);
+  assert.match(res.headers.get("link") ?? "", /rel="api-catalog"/);
+});
+
+test("direct Markdown alternates work with a browser Accept header", async () => {
+  const response = middleware(req("/work/piano-pal.md", "text/html"));
+  assert.equal(response.status, 200);
+  const body = await response.text();
+  assert.match(body, /^# Piano Pal$/m);
+  assert.match(body, /Jordan Muniz/);
+  assert.equal(middleware(req("/work/no-such-project.md", "text/html")).status, 404);
+});
+
+test("Markdown negotiation leaves protocol endpoints to their own handlers", () => {
+  for (const path of ["/mcp", "/mcp/server-card", "/.well-known/search", "/.well-known/api-catalog"]) {
+    assert.equal(middleware(req(path, "text/markdown")).headers.get("x-middleware-next"), "1");
+  }
 });
 
 test("unknown paths return a Markdown 404 that points to llms.txt", async () => {
@@ -65,6 +86,7 @@ test("project pages render; hidden or wrong-section slugs 404", () => {
   assert.ok(ok?.body.includes(`# ${project.title}`));
   assert.equal(renderMarkdownForPath(`/experiments/${project.slug}`)?.status, 404);
   assert.equal(renderMarkdownForPath("/work/not-a-project")?.status, 404);
+  assert.equal(renderMarkdownForPath("/work/%E0%A4")?.status, 404);
   assert.equal(renderMarkdownForPath("/work/")?.status, 200);
 });
 
@@ -107,10 +129,20 @@ test("llms.txt follows the llmstxt.org structure", () => {
   const firstH2 = lines.findIndex((l) => l.startsWith("## "));
   assert.ok(lines.slice(1, firstH2).every((l) => !l.startsWith("#")), "no headings before the first H2");
   assert.match(txt, /When to use/);
+  assert.match(txt, /\[Piano Pal\]\(https:\/\/arindamtripathi\.com\/work\/piano-pal\): .*Immerse the Bay 2026.*November 13.*Original concept, spatial computing and AR systems/);
+  assert.match(txt, /https:\/\/arindamtripathi\.com\/docs\/api/);
 
   // Every non-empty line inside an H2 section is a "- [name](url)" link item.
   for (const line of lines.slice(firstH2)) {
     if (line === "" || line.startsWith("## ")) continue;
     assert.match(line, /^- \[[^\]]+\]\(https?:\/\/[^)]+\)(: .+)?$/, line);
   }
+});
+
+test("full Markdown bundle includes canonical sources and published project detail", () => {
+  const bundle = renderLlmsFullTxt();
+  assert.match(bundle, /^# Piano Pal$/m);
+  assert.match(bundle, /^Source: https:\/\/arindamtripathi\.com\/writing\/android-dev-summit-2026$/m);
+  assert.match(bundle, /^Full case study with media: https:\/\/arindamtripathi\.com\/work\/piano-pal$/m);
+  assert.doesNotMatch(bundle, /^# 404 /m);
 });

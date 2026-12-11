@@ -49,7 +49,7 @@ test("the endpoint initializes and lists read-only tools", async () => {
     capabilities: {},
     clientInfo: { name: "test", version: "0" }
   });
-  assert.equal(init.result?.serverInfo?.name, "arindamtripathi.com");
+  assert.equal(init.result?.serverInfo?.name, "com.arindamtripathi/portfolio");
   assert.match(init.result?.instructions, /^Portfolio of Arindam Tripathi \(Ari\)/);
 
   const { result } = await rpc("tools/list");

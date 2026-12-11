@@ -25,6 +25,7 @@ export const pianoPal: Project = {
     year: "2026",
     sortDate: "2026-11-15",
     dateRange: "November 13 – 15, 2026",
+    eventDates: { start: "2026-11-13", end: "2026-11-15" },
     location: "Stanford, CA"
   },
   detailMetadata: {

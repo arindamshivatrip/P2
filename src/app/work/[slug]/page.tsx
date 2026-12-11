@@ -10,7 +10,12 @@ import {
   getWorkDetailHref
 } from "@/data/projects";
 import { getProjectAssetAvailability } from "@/lib/project-assets.server";
-import { breadcrumbJsonLd, buildPageMetadata, projectOgImage } from "@/lib/seo";
+import {
+  breadcrumbJsonLd,
+  buildPageMetadata,
+  projectCreativeWorkJsonLd,
+  projectOgImage
+} from "@/lib/seo";
 
 type WorkDetailPageProps = {
   params: Promise<{ slug: string }>;
@@ -74,11 +79,14 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
   return (
     <>
       <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "Work", path: "/work" },
-          { name: project.title, path: getWorkDetailHref(project.slug) }
-        ])}
+        data={[
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Work", path: "/work" },
+            { name: project.title, path: getWorkDetailHref(project.slug) }
+          ]),
+          projectCreativeWorkJsonLd(project)
+        ]}
       />
       {project.detailSections?.length ? (
         <ProjectDetailShell {...projectProps} footer={<WorkDetailFooter nextProject={nextProject} />} />

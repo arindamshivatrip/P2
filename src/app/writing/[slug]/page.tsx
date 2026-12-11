@@ -7,7 +7,7 @@ import { Section } from "@/components/layout/section";
 import { JsonLd } from "@/components/seo/json-ld";
 import { DisplayHeading } from "@/components/typography/display-heading";
 import { getWritingEntry, getWritingHref, writingEntries } from "@/data/writing";
-import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { articleJsonLd, breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 type WritingEntryPageProps = {
   params: Promise<{ slug: string }>;
@@ -37,11 +37,19 @@ export default async function WritingEntryPage({ params }: WritingEntryPageProps
   return (
     <Section spacing="hero" className="pb-16 md:pb-24">
       <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "Writing", path: "/writing" },
-          { name: entry.title, path: getWritingHref(slug) }
-        ])}
+        data={[
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Writing", path: "/writing" },
+            { name: entry.title, path: getWritingHref(slug) }
+          ]),
+          articleJsonLd({
+            title: entry.title,
+            description: entry.description,
+            path: getWritingHref(slug),
+            publishedDate: entry.publishedDate
+          })
+        ]}
       />
       <Container size="narrow">
         <article>

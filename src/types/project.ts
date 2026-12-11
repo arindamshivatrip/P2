@@ -127,6 +127,7 @@ export interface ProjectMeta {
   year: string;
   sortDate: string;
   dateRange: string;
+  eventDates?: { start: string; end: string };
   location?: string;
 }
 

@@ -9,6 +9,7 @@ import { useArillm } from "@/components/arillm/chat-provider";
 import { Container } from "@/components/layout/container";
 import { homeHeader } from "@/data/home";
 import { navItems } from "@/data/site";
+import { MOBILE_NAVIGATION_ID, mobileMenuDisclosureProps } from "@/components/layout/mobile-menu-accessibility";
 import { lockBodyScroll } from "@/lib/scroll-lock";
 import { cn } from "@/lib/utils";
 
@@ -151,7 +152,7 @@ export function SiteHeader() {
                 ref={menuToggleRef}
                 type="button"
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
-                aria-expanded={menuOpen}
+                {...mobileMenuDisclosureProps(menuOpen)}
                 className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border/65 text-foreground/90 transition-colors hover:bg-surface md:hidden"
                 onClick={(event) => {
                   event.currentTarget.focus({ preventScroll: true });
@@ -182,50 +183,52 @@ export function SiteHeader() {
               </button>
           </div>
         </Container>
-        <AnimatePresence initial={false}>
-          {menuOpen ? (
-            <motion.div
-              key="mobile-menu"
-              ref={mobileMenuRef}
-              className="relative z-30 overflow-hidden border-t border-border/60 bg-background md:hidden"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: menuDuration, ease: [0.22, 0.61, 0.36, 1] }}
-            >
-              <Container>
-                <motion.nav
-                  aria-label="Mobile primary"
-                  className="flex flex-col py-3"
-                  initial={{ y: prefersReducedMotion ? 0 : -6, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: menuDuration, ease: [0.22, 0.61, 0.36, 1] }}
-                >
-                  {navItems.map((item) => {
-                    const isHome = item.href === "/";
-                    const isActive = isHome ? pathname === "/" : pathname.startsWith(item.href);
+        <div id={MOBILE_NAVIGATION_ID} className="contents">
+          <AnimatePresence initial={false}>
+            {menuOpen ? (
+              <motion.div
+                key="mobile-menu"
+                ref={mobileMenuRef}
+                className="relative z-30 overflow-hidden border-t border-border/60 bg-background md:hidden"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: menuDuration, ease: [0.22, 0.61, 0.36, 1] }}
+              >
+                <Container>
+                  <motion.nav
+                    aria-label="Mobile primary"
+                    className="flex flex-col py-3"
+                    initial={{ y: prefersReducedMotion ? 0 : -6, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: menuDuration, ease: [0.22, 0.61, 0.36, 1] }}
+                  >
+                    {navItems.map((item) => {
+                      const isHome = item.href === "/";
+                      const isActive = isHome ? pathname === "/" : pathname.startsWith(item.href);
 
-                    return (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        aria-current={isActive ? "page" : undefined}
-                        onClick={() => setMenuOpen(false)}
-                        className={cn(
-                          "block py-2.5 font-body text-base text-foreground/85 transition-colors hover:text-foreground",
-                          isActive && "text-foreground"
-                        )}
-                      >
-                        {item.label}
-                      </Link>
-                    );
-                  })}
-                </motion.nav>
-              </Container>
-            </motion.div>
-          ) : null}
-        </AnimatePresence>
+                      return (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          aria-current={isActive ? "page" : undefined}
+                          onClick={() => setMenuOpen(false)}
+                          className={cn(
+                            "block py-2.5 font-body text-base text-foreground/85 transition-colors hover:text-foreground",
+                            isActive && "text-foreground"
+                          )}
+                        >
+                          {item.label}
+                        </Link>
+                      );
+                    })}
+                  </motion.nav>
+                </Container>
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
+        </div>
       </header>
     </>
   );
