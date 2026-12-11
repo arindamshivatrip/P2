@@ -4,6 +4,13 @@
 
 The original review of `984a3f1` scored 12/20 on the manual Impeccable rubric. That score describes the pre-fix site. The follow-up verified individual fixes without assigning a new score.
 
+## Follow-up fixes · 11 December 2026
+
+- **Agent-to-3DUI playback controls.** Moved Play and Pause to the top right of the cover on Home and the project page so the subtitle stays visible. Chromium checks passed at 320, 390, 768, 1024, and 1440 px, including touch and keyboard playback. Both pages passed a live check at 390 px.
+- **Homepage preview logos.** At 1024 and 1440 px, a fresh desktop load requested neither logo. Hovering Aura Desk loaded Android XR and focusing the helmet project loaded LIGHT Helmets. Both logos remained visible at 390 px, including with JavaScript disabled. The live site passed the desktop interaction and mobile loading checks.
+
+A clean production build passed lint, type checking, and all 22 tests. Both items are marked complete in the [website checklist](../../WEBSITE_TODO.md). [Follow-up commit](https://github.com/arindamshivatrip/P2/commit/510027541065d32c71a700121f5812a95d70b26c)
+
 ## Findings and verification
 
 | ID | Priority | Status | Result |

@@ -6,7 +6,7 @@ _Hallmark findings use the F and D identifiers from the [26 Nov 2026 audit](audi
 **Target roles:** XR engineering · creative technology · UX engineering · human-centered AI.
 **The one-line problem:** the site's flow says "generalist with some XR", but the applications say "XR and creative tech". Lead with XR, show proof, and cut the dilution.
 
-The [December audit and verification](audit/portfolio-2026-12-11/REPORT.md) covers the deployed fixes in `85ed17a`. The owner retained the visitor counter’s +300 offset. No change to the displayed total is planned.
+The [December audit and verification](audit/portfolio-2026-12-11/REPORT.md) covers the deployed fixes in `85ed17a` and the [playback and logo follow-up](audit/portfolio-2026-12-11/REPORT.md#follow-up-fixes--11-december-2026) in `5100275`. The owner retained the visitor counter’s +300 offset. No change to the displayed total is planned.
 
 ## P1 · Do first
 
