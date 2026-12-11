@@ -106,7 +106,7 @@ Daybook (`src/data/daybook.ts`) is now the second reference page. These came out
 - **Short and plain**: "The first iteration.", "From the first Home to the current one.", "Daybook on a phone." Never over-specify ("recorded from the original code with sample data").
 
 ### Media
-- **Real motion over stills.** Short silent loops (MP4 only, H.264 yuv420p): WebM caused a pink band at the top of clips in Chrome on Windows. Clips play at their own aspect ratio, tall ones centered, with a hover-only Pause.
+- **Real motion over stills.** Short silent loops (MP4 only, H.264 yuv420p): WebM caused a pink band at the top of clips in Chrome on Windows. Clips play at their own aspect ratio, tall ones centered, with a visible Play/Pause button. Supply a poster for reduced motion and deferred playback.
 - **Real footage beats renders** (a phone video of the Kindle on the desk). Real screen recordings beat replays; label honestly which app is shown.
 - **No real personal data.** Replace schedule items, names and reminders with innocuous text in the same font and colours. Don't blur, it looks bad.
 - **No third-party artwork in renders** (album covers): use placeholders. Real footage of Ari's own device in use is fine.

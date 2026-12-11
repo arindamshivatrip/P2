@@ -66,8 +66,8 @@ apply to every item: if a motion has no job, it doesn't ship.
   spring; media only, never the card layout, never text.
 - All motion is `transform`/`opacity` only. Nothing animates `width`, `height`,
   `top`, or triggers layout.
-- Videos: `muted playsInline preload="metadata"`, play on hover/in-view, pause
-  off-screen.
+- Use `MotionClip` for inline loops. Show a poster, defer video requests until playback,
+  pause offscreen and wait for explicit play when reduced motion is enabled.
 
 ## 5. Scroll behavior
 

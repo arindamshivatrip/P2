@@ -1,5 +1,8 @@
 # Portfolio audit: arindamtripathi.com
 
+> **Historical audit.** The December release addressed video loading, description lists and privacy metadata. Q6 concerns the counter’s accessible name, separate from the accepted +300 offset. See the [11 December verification report](../../audit/portfolio-2026-12-11/REPORT.md) for current results.
+
+
 **Date:** 24 Nov 2026 · **Scope:** live site only. I read no repo code or résumé before judging, and changed nothing.
 **Target roles:** XR engineering, creative technology, UX engineering, human-centered AI.
 **Method:**

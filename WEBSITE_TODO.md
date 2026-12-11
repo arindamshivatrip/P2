@@ -1,4 +1,4 @@
-# Website To-Do (Nov 2026)
+# Website To-Do · Updated 11 December 2026
 _Backlog from the 24 Nov 2026 live-site audit, recruiter review, and the follow-up Unslop review of the published site._
 _Full evidence, scores and screenshots: [Claude outputs/portfolio-audit-2026-11-24/REPORT.md](Claude%20outputs/portfolio-audit-2026-11-24/REPORT.md)._
 _Hallmark findings use the F and D identifiers from the [26 Nov 2026 audit](audit/portfolio-2026-11-26/README.md)._
@@ -6,18 +6,16 @@ _Hallmark findings use the F and D identifiers from the [26 Nov 2026 audit](audi
 **Target roles:** XR engineering · creative technology · UX engineering · human-centered AI.
 **The one-line problem:** the site's flow says "generalist with some XR", but the applications say "XR and creative tech". Lead with XR, show proof, and cut the dilution.
 
+The [December audit and verification](audit/portfolio-2026-12-11/REPORT.md) covers the deployed fixes in `85ed17a`. The owner retained the visitor counter’s +300 offset. No change to the displayed total is planned.
+
 ## P1 · Do first
 
 Fix failures on the primary visitor path, put evidence on the flagship’s first screen, and confirm first-paint behavior before broader polish.
 
 ### 1. Make the first visit reliable
 
-- [ ] **Reframed first paint.** Make the case-study poster visible before hydration, including on slow script loads. The 24 Nov audit measured a 6.2 s LCP render delay on Reframed. Re-measure after the change.
-- [ ] **SnaPT first frame.** The hero showed a blank beige panel in the live Chrome captures. Add a static poster of the extension in use and verify that it displays while video loads, with autoplay blocked, and under reduced motion.
+- [ ] **Reframed first paint.** The hero now has a static poster. Re-measure LCP with slow scripts against the 24 Nov baseline of 6.2 s render delay.
 - [ ] **Agent-to-3DUI mobile cover controls.** At 390 px, the play/pause label overlaps the subtitle baked into the loop. Move the control clear of the image text and verify both button states on mobile.
-- [ ] **Autoplay and reduced motion.** Extend the Agent-to-3DUI hero’s pause control and static fallback to Reframed’s looping figures and SnaPT’s autoplaying media where needed. Audit Home and Work previews for infinite motion and avoid loading motion-only assets when reduced motion is enabled. Verify keyboard operation and WCAG 2.2.2.
-- [ ] **Skip link (F4).** Add a visible-on-focus link to main content and verify focus after activation.
-- [ ] Visitor counter `<p aria-label>` is prohibited ARIA, and it fails on every page. Use `role="img"` or a visually-hidden span.
 
 ### 2. Make the strongest work easy to evaluate
 
@@ -28,7 +26,7 @@ Fix failures on the primary visitor path, put evidence on the flagship’s first
 ### 3. Check the first batch
 
 - [ ] Re-run Lighthouse mobile on Reframed and About after their media fixes. Their 24 Nov baseline performance scores were 53 and 66. Recheck Home on the published build when the first-paint changes go live.
-- [ ] Recheck Home, Agent-to-3DUI, Reframed, and SnaPT at desktop and around 390 px on a cold load, with autoplay blocked and with reduced motion enabled. Confirm that headline text appears immediately, posters are meaningful, and media controls stay clear of captions.
+- [ ] **Remaining media checks.** Test blocked autoplay separately from reduced motion. Check poster framing and control placement on Home, Agent-to-3DUI, Reframed and SnaPT at desktop and 390 px.
 
 ## P2 · Do next
 
@@ -49,11 +47,11 @@ With the first screens working, improve recruiter paths, case-study comprehensio
 
 ### 5. Fix deeper accessibility and measured performance
 
-- [ ] Case-study meta `<dl>` structure (`definition-list`/`dlitem`): A11y is 89 on case studies.
+- [ ] **Counter accessibility.** Recheck the populated footer with a screen reader. The November audit flagged the label on the paragraph. The December scan intercepted the counter request. Keep the displayed numbers unchanged.
 - [ ] **About accessible names.** Fix the label-content mismatch on the polaroid buttons and the rotating “directs attention” chip, which the earlier audit found was announced as “affects well-being.”
 - [ ] **Project graphic contrast (F5).** Improve the small `Faster` label, which measures 2.85:1, or express the comparison in the caption if the overlay is decorative.
 - [ ] Default About's "sound: on" to off.
-- [ ] **Reframed page weight: 15.7 MB on mobile.** Move room photos to `next/image` with AVIF/`srcset` (about 1.5 MB saved), lazy-start videos below the fold, and add a lower-bitrate mobile rendition.
+- [ ] **Reframed media.** After deferring offscreen videos, initial transfer fell from 15.30 to 5.52 MiB in the local mobile test. Evaluate responsive room photos and a lower-bitrate mobile video.
 - [ ] Check whether prioritizing the About portrait or Reframed poster improves LCP in the trace. Apply high fetch priority where it helps.
 - [ ] Recheck homepage media requests after the Selected Work reorder. Remove any remaining eager requests for hover-only thumbnails or logos.
 - [ ] Long cache for `/images/projects/**` (`thumbnail-loop.mp4` is 3 MB with `max-age=0`).
@@ -75,12 +73,10 @@ These changes can follow the accessibility, performance, and project-evidence wo
 - [ ] **About, Contact, CV, and Messages (D10).** Ground About’s headline and object notes in the work and make inline interactions recognizable. Keep Contact and CV easy to reach after reading a case study, with Messages as a personal layer.
 - [ ] **Ask Ari drawer (D9).** Replace the sparkle and “Hey, ask me anything” greeting with a plain, portfolio-specific entry point. Add one short line about what it can answer near the existing starter questions and keep reply status and errors near the composer. Check that opening the drawer on narrower desktops leaves the wordmark and navigation readable.
 - [ ] **Experiments (D8).** Keep the lab tone and honest status names. Reduce repetitive stamps, tracked caps, shadows, and open arrows. Feature SnaPT or another real exhibit.
-- [ ] **Shared labels, tokens, and motion (D11).** Align caption and status styles across Writing, Work, and Experiments. Review shared color literals by role and keep static posters for reduced motion.
+- [ ] **Shared labels, tokens, and motion (D11).** Align caption and status styles across Writing, Work, and Experiments. Review shared color literals by role. Preserve the existing reduced-motion posters.
 - [ ] **Messages moderation.** Review low-signal posts.
-- [ ] Branded 404 (currently the stock Next.js page).
 - [ ] Trim case-study meta descriptions to about 155 chars (currently 213–561).
-- [ ] Canonical on `/privacy-policy`.
-- [ ] Optional: CSP, `X-Content-Type-Options` and `Referrer-Policy` headers in the Vercel config.
+- [ ] **Optional response headers.** Framing protection is deployed. Review a broader CSP, site-wide `X-Content-Type-Options` and `Referrer-Policy`. Drawing responses already use `nosniff`.
 
 ## Waiting on evidence or scope
 
@@ -96,6 +92,11 @@ Start collecting inputs alongside P1. Bring cleared flagship visuals into the ne
 For new projects, collect a pitch, date and context, team and role, technical decisions, outcome, public media, and links. The project content lives in `src/data/projects.ts` and the related About, CV, and Home data files.
 
 ## Completed
+
+- [x] **Media playback.** SnaPT has hero and inline posters. Reframed and SnaPT loops support keyboard play and pause, respect reduced motion and defer offscreen downloads.
+- [x] **Skip link (F4) and case-study metadata.** Tab and Enter move focus to main. The description-list checks passed on all 18 affected pages.
+- [x] **Privacy metadata.** Both privacy pages have canonical URLs. All 36 sitemap entries matched the generated page canonicals.
+- [x] **Branded 404.** The project gallery opened with 25 links. Escape restored focus to Explore projects.
 
 - [x] **Two Ways of Seeing (Dec 2026).** The INST760 Data Visualization project for Prof. Keke Wu (the "Kiki Wu class work" item) is in Experiments at /experiments/two-ways-of-seeing, with the YouTube video linked, Ask Ari knowledge and starters. Friends are not named on the page. The YouTube description should link back to the page once it is live.
 

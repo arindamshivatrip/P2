@@ -1,4 +1,7 @@
 # Website Audit — Arindam Tripathi Portfolio
+
+> **Historical audit.** The Work directory now renders in HTML, and all 36 sitemap pages have canonical URLs. See the [11 December verification report](audit/portfolio-2026-12-11/REPORT.md) for current results.
+
 _Audited 2026-07-07. Stack: Next.js 15, React 19, Tailwind 3, Framer Motion, TS. Typecheck: PASS._
 
 ## 1. Positioning

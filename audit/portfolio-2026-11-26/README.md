@@ -1,5 +1,8 @@
 # Hallmark audit of Arindam Tripathi’s portfolio
 
+> **Historical audit.** F4 is resolved. The skip link takes keyboard focus to main. F5 remains in the website backlog. See the [11 December verification report](../../audit/portfolio-2026-12-11/REPORT.md) for current results.
+
+
 November 26, 2026 · Read-only audit · Hallmark 2.0.0 (`04977e1`) · Portfolio `d813d95` plus existing worktree edits
 
 **Follow-up.** F1 and F2 have been fixed locally and verified in Chrome. The [website to-do list](../../WEBSITE_TODO.md) tracks the remaining findings. [Focused browser verification](fix-browser-verification.json) · [Official Hallmark homepage rerun](hallmark-home-followup.txt)

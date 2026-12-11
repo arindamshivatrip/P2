@@ -29,7 +29,7 @@ Available building blocks (see `src/types/project.ts` and `src/components/projec
 |---|---|
 | Plain section | `type: "text"`, body lines; `### Heading` for sub-headings; `**Label.** text` for a bold lead-in |
 | Image or clip inside a section | `inlineMedia` with `afterParagraph` (1-based, counts every body line including `###` lines) |
-| Looping clip | media `kind: "video"`, MP4 + poster + width/height. Renders with `MotionClip` at its own aspect ratio, hover-only Pause, tall clips centred |
+| Looping clip | media `kind: "video"`, MP4 + poster + width/height. Renders with `MotionClip` at its own aspect ratio, visible Play/Pause controls, tall clips centred |
 | Two side by side | `secondaryMedia` (works with images or videos) |
 | Three or more phone screens | `gallery` |
 | Research or decisions as "this, then that" | `type: "research-map"` with `researchMap` themes (feature label, `finding`, `feature`). Renders as two columns: "The research" / "In <product>" |
@@ -120,7 +120,7 @@ Done: **Two Ways of Seeing**, **Daybook**, **Trove**.
 
 | Page | Format now | Known issues |
 |---|---|---|
-| **SnaPT** (`projects.ts`) | Sections | Featured #1. Ari rewrote it himself, so it's a voice sample: only a light pass (Reflection, hero poster that shows blank beige before the video loads) |
+| **SnaPT** (`projects.ts`) | Sections | Featured #1. Ari rewrote it himself, so it's a voice sample: only a light pass on Reflection. Keep the existing hero and inline posters |
 | **Social Sprints** (`social-sprints.ts`) | Sections | SVSD competition entry. 6 question headings, Reflection |
 | AI-assisted Portfolio Platform | Old | Featured |
 | TrailTales | Old | Featured |
