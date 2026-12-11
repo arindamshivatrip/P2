@@ -66,7 +66,7 @@ export function WorkRowPreview({ item, pointerX, pointerY }: WorkRowPreviewProps
         >
           {item.video ? (
             <video
-              className="absolute inset-0 h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full bg-surface object-contain"
               src={item.video}
               autoPlay
               loop

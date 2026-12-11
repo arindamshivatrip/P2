@@ -50,7 +50,10 @@ function PreviewMedia({ item, playVideo }: { item: SelectedWorkItem; playVideo: 
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        className="absolute inset-0 h-full w-full object-cover"
+        className={cn(
+          "absolute inset-0 h-full w-full",
+          item.video ? "bg-surface object-contain" : "object-cover"
+        )}
         src={still}
         alt=""
         loading="lazy"

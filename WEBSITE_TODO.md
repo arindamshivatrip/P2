@@ -89,6 +89,7 @@ For new projects, collect a pitch, date and context, team and role, technical de
 
 ## Completed
 
+- [x] **Uncropped video previews (11 Dec).** Homepage videos and their posters keep the entire frame. Shared project clips and Work hover videos also fit inside their frames without cropping.
 - [x] **Homepage credentials line (11 Dec).** Removed the short education and employment line beside “Start a conversation” from the homepage and its Markdown version.
 - [x] **Selected Work refresh (11 Dec).** Home features Reframed, Agent-to-3DUI, Piano Pal, Daybook, and Trove, in that order. Chromium verified the desktop list and mobile cards at 390, 768, and 1440 px. All five posters decoded and displayed, including in the mobile layout at 390 px with JavaScript disabled.
 - [x] **Agent-to-3DUI cover controls.** Play and Pause now sit above the artwork’s subtitle on Home and the case study. Verified both states at 320, 390, 768, 1024 and 1440 px, including touch and keyboard operation.

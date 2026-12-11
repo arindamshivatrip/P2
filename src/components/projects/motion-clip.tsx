@@ -81,7 +81,7 @@ export function MotionClip({
       <video
         key={src}
         ref={videoRef}
-        className={fill ? "h-full w-full object-cover" : "block h-auto w-full"}
+        className={fill ? "h-full w-full bg-surface object-contain" : "block h-auto w-full"}
         width={width}
         height={height}
         poster={poster}
