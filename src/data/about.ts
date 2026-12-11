@@ -1,4 +1,6 @@
-﻿export type AboutGalleryItem = {
+﻿import { siteMeta } from "@/data/site";
+
+export type AboutGalleryItem = {
   assetName: string;
   src: string;
   caption: string;
@@ -167,7 +169,7 @@ export const aboutContent = {
     }
   ],
   portrait: {
-    src: "/images/about/capitol-main-portrait.jpg",
-    alt: "Arindam at sunset on the National Mall, with the U.S. Capitol behind him"
+    src: siteMeta.portrait,
+    alt: "Arindam Shiva Tripathi at sunset on the National Mall, with the U.S. Capitol behind him"
   }
 } as const;

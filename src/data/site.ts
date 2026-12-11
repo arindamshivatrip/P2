@@ -24,6 +24,7 @@ export const siteMeta = {
   // Sitewide social-preview image, cropped to 1200x630.
   ogImage: "/images/about/capitol-og.jpg",
   ogImageAlt: "Arindam Tripathi",
+  portrait: "/images/about/capitol-main-portrait.jpg",
   sameAs: [
     "https://www.linkedin.com/in/arindamtrip/",
     "https://github.com/arindamshivatrip"

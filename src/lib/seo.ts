@@ -86,11 +86,12 @@ export function personJsonLd() {
     "@type": "Person",
     "@id": personId,
     name: siteMeta.formalName,
+    alternateName: siteMeta.name,
     url: siteMeta.url,
     email: contactContent.primaryCta.href.replace(/^mailto:/, ""),
     jobTitle: "HCI graduate student and product systems builder",
     description: siteMeta.description,
-    image: absoluteUrl(siteMeta.ogImage),
+    image: absoluteUrl(siteMeta.portrait),
     sameAs: siteMeta.sameAs,
     affiliation: {
       "@type": "CollegeOrUniversity",
@@ -98,6 +99,21 @@ export function personJsonLd() {
       name: "University of Maryland"
     },
     mainEntityOfPage: { "@id": websiteId }
+  };
+}
+
+export function aboutProfileJsonLd(description: string) {
+  const { "@context": context, ...person } = personJsonLd();
+  const url = absoluteUrl("/about");
+  return {
+    "@context": context,
+    "@type": "ProfilePage",
+    "@id": `${url}#profile`,
+    url,
+    name: `About ${siteMeta.formalName}`,
+    description,
+    isPartOf: { "@id": websiteId },
+    mainEntity: person
   };
 }
 

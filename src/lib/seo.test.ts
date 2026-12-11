@@ -4,6 +4,7 @@ import { contactContent } from "@/data/contact";
 import { getProjectBySlug } from "@/data/projects";
 import { siteMeta } from "@/data/site";
 import {
+  aboutProfileJsonLd,
   articleJsonLd,
   breadcrumbJsonLd,
   personJsonLd,
@@ -22,6 +23,19 @@ test("person and website JSON-LD entities use stable linked identifiers", () => 
   assert.equal(person.email, contactContent.primaryCta.href.replace(/^mailto:/, ""));
   assert.equal(person["@type"], "Person");
   assert.equal(website["@type"], "WebSite");
+});
+
+test("About profile links both public names and the official portrait to the same Person", () => {
+  const person = personJsonLd();
+  const profile = aboutProfileJsonLd("About the portfolio owner.");
+
+  assert.equal(profile["@type"], "ProfilePage");
+  assert.equal(profile.url, `${siteMeta.url}/about`);
+  assert.equal(profile.mainEntity["@id"], person["@id"]);
+  assert.equal(profile.mainEntity.name, "Arindam Shiva Tripathi");
+  assert.equal(profile.mainEntity.alternateName, "Arindam Tripathi");
+  assert.equal(profile.mainEntity.image, `${siteMeta.url}/images/about/capitol-main-portrait.jpg`);
+  assert.deepEqual(profile.mainEntity.sameAs, siteMeta.sameAs);
 });
 
 test("breadcrumb lists and entries receive page-stable identifiers", () => {
