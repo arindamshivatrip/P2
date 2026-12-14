@@ -130,6 +130,14 @@ These apply to every page.
 - **Teammates are named with what each one built.** Ari's own part is said plainly ("I worked on..."), never "I owned the X side:".
 - **Check facts against the source, not memory.** Example: the glasses track at Immerse the Bay was ManageXR's sponsor prize, which only showed up on the Devpost prize list.
 
+## Rules from the Reframed rewrite (Dec 2026)
+
+- **Hero and preview loops are real footage only.** No burned-in captions ("Fuji rises from the wave"), title cards or HUD corner frames. Cut a short sequence that shows the core loop of the project (Reframed: a painting is recognized, an object is cut out, it becomes 3D) and keep it near 10 s and about 1 MB. The card cover (`previewVideo`) can be stylized, but each project gets its own style (Agent-to-3DUI dark glow, Trove warm editorial, Two Ways poster, Reframed gallery wall). Show Ari two or three stills before animating one, and never change a project's existing cover without asking. Make covers 16:10 (1152×720) or 16:9. The homepage panel and cards are 16:10, and the /work hover panel takes the media's own shape. Use new file names, so caches don't serve the old loop.
+- **One section for showing the work, not one per event.** Put the event stories, the reactions and what the shows taught Ari in one section (Reframed: "Showing it to people"). Name the other events in Background.
+- **The closing can be its own short section** ("Where it stands"): current status, what's next, in Ari's words. Don't write "X is still in progress and it's what my thesis grew out of" or a neat summary line.
+- **Diagrams stack on narrow screens.** Keep the wide SVG at `md` and up, with a stacked version below it, so phones never scroll sideways. See `reframed-diagrams.tsx`, `architecture-diagram.tsx` and `trove-pipeline.tsx`.
+- **Keep Ask Ari in step with the page** (`content/ari.md`): show order, what changed after each show, status. Run `npm.cmd test` before pushing, because the publishing test reads `ari.md`.
+
 ## Pages to revisit with this guide
 
-Per `WEBSITE_TODO.md` and the current data files, these pages still use question headings, Reflection sections, or have known copy issues: Piano Pal, Daybook, Trove, Social Sprints, Agent-to-3DUI, Aura Desk (its Overview repeats its first "What I did" bullet), the L'Oréal pages ("worked on / helped / contributed"), and Reframed. Do them one at a time, and check each with Ari before moving to the next.
+Per `WEBSITE_TODO.md` and the current data files, these pages still use question headings, Reflection sections, or have known copy issues: Piano Pal, Daybook, Trove, Social Sprints, Agent-to-3DUI, Aura Desk (its Overview repeats its first "What I did" bullet), the L'Oréal pages ("worked on / helped / contributed"), and Reframed (done Dec 14). Do them one at a time, and check each with Ari before moving to the next.

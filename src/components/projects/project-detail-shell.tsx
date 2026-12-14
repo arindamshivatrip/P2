@@ -14,6 +14,7 @@ import { MotionClip } from "@/components/projects/motion-clip";
 import { ProjectCoverLoop } from "@/components/projects/project-cover-loop";
 import { ArchitectureDiagram } from "@/components/projects/architecture-diagram";
 import { TrovePipeline } from "@/components/projects/trove-pipeline";
+import { ReframedRecognition, ReframedWandCheck } from "@/components/projects/reframed-diagrams";
 import { SystemMap } from "@/components/projects/system-map";
 import { getProjectCoverSrc } from "@/data/projects";
 import { getFallbackCoverImage } from "@/components/work/tile-media";
@@ -393,19 +394,21 @@ function renderSectionBody(lines: string[], inlineMedia?: ProjectDetailSectionIn
 }
 
 function ProjectDetailSectionBlock({ section }: { section: ProjectDetailSection }) {
-  if (section.type === "research-map" || section.type === "system-map" || section.type === "architecture" || section.type === "trove-pipeline") {
+  if (section.type === "research-map" || section.type === "system-map" || section.type === "architecture" || section.type === "trove-pipeline" || section.type === "reframed-recognition") {
     return (
       <section id={section.id} className="scroll-mt-24 border-t border-border/40 pt-8">
         <h2 className="font-display text-display-xs tracking-tight">
           {section.title}
         </h2>
         {section.type === "trove-pipeline" ? <TrovePipeline /> : null}
+        {section.type === "reframed-recognition" ? <ReframedRecognition /> : null}
         {section.body.length ? (
           <div className="mt-4 max-w-3xl">{renderSectionBody(section.body, section.inlineMedia)}</div>
         ) : null}
         {section.type === "research-map" && section.researchMap ? <ResearchMap themes={section.researchMap} /> : null}
         {section.type === "system-map" && section.systemMap ? <SystemMap map={section.systemMap} /> : null}
         {section.type === "architecture" ? <ArchitectureDiagram /> : null}
+        {section.type === "reframed-recognition" ? <ReframedWandCheck /> : null}
         {section.caption ? <MediaCaption as="p">{section.caption}</MediaCaption> : null}
       </section>
     );

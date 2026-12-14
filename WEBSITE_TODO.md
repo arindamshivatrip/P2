@@ -35,7 +35,7 @@ With the first screens working, improve recruiter paths, case-study comprehensio
 - [ ] **One identity everywhere:** make `<title>`/OG match the hero ("Creative technologist, XR & spatial computing"). Currently "HCI, XR & Product Systems".
 - [ ] **Work index (D3).** Surface the role or outcome on the first two or three projects and make useful preview information reachable on focus and touch. Keep the editorial rows, filters, and announced result count.
 - [ ] **/cv:** show 2–3 public versions (XR/Creative Tech, Applied AI, maybe Software Engineering). Remove PM and UX Research from the public page and send them on request.
-- [ ] **Reframed (D5).** Connect the exhibition image to one implementation decision near the first figure. Keep the caption, Quest 3 reference, and solo role.
+- [x] **Reframed (D5, 14 Dec).** The floor-marker photo now sits next to the setup decision it explains (why sessions started at a marker, and why it was dropped).
 - [ ] **Aura Desk copy:** the Overview repeats bullet 1 of "What I did" word for word. Rewrite.
 - [ ] **L'Oréal copy:** replace "worked on / helped / contributed" with what you owned; define "+24% efficiency" or remove it.
 - [ ] **One hero-media rule for all case studies:** real capture if you own it, a typographic card if confidential, never a client logo.
@@ -48,7 +48,7 @@ With the first screens working, improve recruiter paths, case-study comprehensio
 - [ ] **About accessible names.** Fix the label-content mismatch on the polaroid buttons and the rotating “directs attention” chip, which the earlier audit found was announced as “affects well-being.”
 - [ ] **Project graphic contrast (F5).** Improve the small `Faster` label, which measures 2.85:1, or express the comparison in the caption if the overlay is decorative.
 - [ ] Default About's "sound: on" to off.
-- [ ] **Reframed media.** After deferring offscreen videos, initial transfer fell from 15.30 to 5.52 MiB in the local mobile test. Evaluate responsive room photos and a lower-bitrate mobile video.
+- [x] **Reframed media (14 Dec).** New 1.2 MB hero loop without captions (was 3.7 MB). At 390 px only the hero clip loads up front; inline clips load on scroll. Unused clips and photos removed.
 - [ ] Check whether prioritizing the About portrait or Reframed poster improves LCP in the trace. Apply high fetch priority where it helps.
 - [ ] Long cache for `/images/projects/**` (`thumbnail-loop.mp4` is 3 MB with `max-age=0`).
 - [ ] Convert the two `.otf` display fonts to WOFF2.

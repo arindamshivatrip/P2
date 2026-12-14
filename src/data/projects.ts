@@ -1,6 +1,7 @@
 ﻿import { agentTo3dui } from "@/data/agent-to-3dui";
 import { daybook } from "@/data/daybook";
 import { pianoPal } from "@/data/piano-pal";
+import { reframed } from "@/data/reframed";
 import { socialSprints } from "@/data/social-sprints";
 import { trove } from "@/data/trove";
 import { twoWaysOfSeeing } from "@/data/two-ways-of-seeing";
@@ -10,6 +11,7 @@ export const PROJECT_PLACEHOLDER_THUMBNAIL = "/images/projects/placeholder-thumb
 export const PROJECT_PLACEHOLDER_COVER = "/images/projects/placeholder-cover.png";
 
 export const projects: Project[] = [
+  reframed,
   agentTo3dui,
   pianoPal,
   daybook,
@@ -287,154 +289,6 @@ export const projects: Project[] = [
       showMetrics: true,
       showGallery: true,
       showPdfEmbed: true,
-      showVideo: false,
-      showOutcomeStrip: true
-    }
-  },
-
-  {
-    id: "reframed-passthrough-ar",
-    slug: "reframed-passthrough-ar",
-    title: "Reframed",
-    oneLiner:
-      "A Quest 3 passthrough AR experience where classic artworks animate beyond their frames and become a treasure hunt.",
-    summary:
-      "Developed independently during UMD’s New Works Incubator, Reframed recognizes printed artworks on a wall and anchors animated digital content to each one using on-device computer vision. A hidden-object search across five artworks turns it into a playable experience rather than a technical demo. It went from prototype to a public showcase and is the basis for my master’s thesis.",
-    section: "work",
-    visibility: "public",
-    entryType: "project",
-    role: "Solo Developer & Designer",
-    contributionTag: "M.S. Thesis",
-    meta: {
-      org: "University of Maryland",
-      teamType: "solo",
-      year: "2026",
-      sortDate: "2026-03-01",
-      dateRange: "Mar 2026 – Present",
-      location: "College Park, MD"
-    },
-    metaStrip: {
-      roleValue: "Solo Developer & Designer",
-      timelineValue: "Mar 2026 – Present",
-      teamValue: "Solo; thesis advised by Prof. Ming Lin and Dr. Beth Bonsignore",
-      focusValue: ["Passthrough AR", "Image tracking", "Pose estimation", "Playable experience"]
-    },
-    categories: ["XR / Spatial", "Engineering", "Interaction Design"],
-    tech: ["Unity", "C#", "OpenCV", "Meta XR SDK"],
-    tags: ["Quest 3", "Passthrough AR", "Computer Vision"],
-    featured: true,
-    homeOrder: 1,
-    priority: 2,
-    cardSize: "md",
-    status: "In Progress",
-    caseStudyDepth: "light",
-    visible: true,
-    themeKey: "XR",
-    thumbnail: "/images/projects/reframed-passthrough-ar/hero-loop-poster.jpg",
-    coverImage: "/images/projects/reframed-passthrough-ar/hero-loop-poster.jpg",
-    video: {
-      src: "/images/projects/reframed-passthrough-ar/hero-loop.mp4",
-      poster: "/images/projects/reframed-passthrough-ar/hero-loop-poster.jpg",
-      title: "Reframed highlights: paintings stepping out of their frames"
-    },
-    // 4:3 cut of the same edit, framed for the home and /work preview panels.
-    previewVideo: {
-      src: "/images/projects/reframed-passthrough-ar/thumbnail-loop.mp4",
-      poster: "/images/projects/reframed-passthrough-ar/thumbnail-loop-poster.jpg",
-      title: "Reframed highlights: paintings stepping out of their frames"
-    },
-    heroCaption:
-      "Reframed transforms physical artworks into spatial mixed-reality experiences that animate and extend beyond the frame.",
-    figuresTitle: "The experience",
-    figures: [
-      {
-        kind: "video",
-        src: "/images/projects/reframed-passthrough-ar/vangogh-overlay-activation.mp4",
-        poster: "/images/projects/reframed-passthrough-ar/vangogh-overlay-activation-poster.jpg",
-        alt: "Through the Quest 3 headset, a digital layer registers onto the printed Van Gogh painting on an easel.",
-        caption: "The virtual layer first aligns with the physical composition before extending beyond it.",
-        description:
-          "The augmentation begins with close registration between the digital and physical imagery. This creates visual continuity between the original artwork and its mixed-reality extension, helping the viewer perceive the effect as emerging from the painting itself."
-      },
-      {
-        kind: "video",
-        src: "/images/projects/reframed-passthrough-ar/wave-overlay-activation.mp4",
-        poster: "/images/projects/reframed-passthrough-ar/wave-overlay-activation-poster.jpg",
-        alt: "The printed Great Wave activates in the headset and begins to animate into depth.",
-        caption: "The Great Wave transitions from a static print into a layered spatial scene.",
-        description:
-          "The physical print remains present as the foundation of the experience while digital elements animate and begin to occupy additional depth. The original work is not replaced; it becomes part of the final mixed-reality composition."
-      },
-      {
-        kind: "video",
-        src: "/images/projects/reframed-passthrough-ar/cypress-comes-to-life.mp4",
-        poster: "/images/projects/reframed-passthrough-ar/cypress-comes-to-life-poster.jpg",
-        alt: "Elements of Wheat Field with Cypresses separate from the framed print and extend out into the room.",
-        caption: "Elements of the painting separate from the flat image and emerge into the viewer’s space.",
-        description:
-          "In this sequence, elements from Wheat Field with Cypresses begin to separate from the two-dimensional composition and extend outward into the room. The frame becomes a threshold between the original image and a spatial version of the scene."
-      },
-      {
-        kind: "video",
-        src: "/images/projects/reframed-passthrough-ar/spatial-anchoring-walkaround.mp4",
-        poster: "/images/projects/reframed-passthrough-ar/spatial-anchoring-walkaround-poster.jpg",
-        alt: "Walking sideways around the Great Wave artwork reveals parallax between the print and its virtual layers.",
-        caption: "Moving around the work reveals the depth between the physical painting and its virtual layers.",
-        description:
-          "From the front, the physical and digital imagery can appear closely aligned. As the viewer moves sideways, parallax reveals the separation between virtual layers, making the three-dimensional construction of the scene visible through movement alone."
-      }
-    ],
-    photosTitle: "In the room",
-    photos: [
-      {
-        kind: "image",
-        src: "/images/projects/reframed-passthrough-ar/room-installation.jpg",
-        alt: "Arindam guides a visitor wearing a Quest 3 headset past framed prints of the five artworks on easels.",
-        caption: "The installation at NextNOW Fest, with a visitor starting the hunt.",
-        description:
-          "Reframed ran as a walk-up experience over two days and drew 50+ visitors. I hosted the station, getting each person into the headset and through their first artwork."
-      },
-      {
-        kind: "image",
-        src: "/images/projects/reframed-passthrough-ar/room-floor-marker.jpg",
-        alt: "Arindam points a headset-wearing visitor toward a printed marker on the floor.",
-        caption: "Every session starts at a printed floor marker, which the headset recognizes before the hunt begins."
-      },
-      {
-        kind: "image",
-        src: "/images/projects/reframed-passthrough-ar/room-observing.jpg",
-        alt: "Arindam watches a visitor in a Quest 3 headset move between the easels.",
-        caption: "Watching a visitor work through the hunt."
-      },
-      {
-        kind: "image",
-        src: "/images/projects/reframed-passthrough-ar/room-five-artworks.jpg",
-        alt: "The five printed artworks on easels in a row, with a small floor marker in front.",
-        caption: "The five registered artworks, with the floor marker in front."
-      },
-      {
-        kind: "image",
-        src: "/images/projects/reframed-passthrough-ar/room-lab-test.jpg",
-        alt: "A tester in a Quest 3 headset looks at a print of The Great Wave taped to a wall.",
-        caption: "Testing recognition on a single print on a wall."
-      }
-    ],
-    highlights: [
-      "Built a Quest 3 passthrough AR system that recognizes physical printed artworks and anchors animated content to each one, using on-device ORB feature matching, homography, and 6-DoF solvePnP pose estimation.",
-      "Wove a hidden-object search across five registered artworks so the piece works as a playable experience, not just a technical demo.",
-      "Took it from prototype to a public showcase at UMD’s NextNOW Fest, drawing 50+ visitors over two days.",
-      "Basis for my master’s thesis, advised by Prof. Ming Lin (VR/spatial computing) and Dr. Beth Bonsignore (HCI)."
-    ],
-    metrics: [
-      { label: "Showcase visitors", value: "50+" },
-      { label: "Registered artworks", value: "5" }
-    ],
-    detailPage: {
-      showHeroImage: true,
-      showMetaStrip: true,
-      showMetrics: true,
-      showGallery: false,
-      showPdfEmbed: false,
       showVideo: false,
       showOutcomeStrip: true
     }

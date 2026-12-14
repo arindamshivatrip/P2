@@ -41,7 +41,7 @@ export function TrovePipeline() {
       tabIndex={0}
       className="mt-6 scroll-mt-24 overflow-x-auto rounded-[0.95rem] border border-border/60 bg-surface/40 p-3 md:p-5"
     >
-      <svg viewBox="0 0 840 400" className="block w-full min-w-[640px]" role="img" aria-labelledby="trove-pipe-title trove-pipe-desc">
+      <svg viewBox="0 0 840 400" className="hidden w-full min-w-[640px] md:block" role="img" aria-labelledby="trove-pipe-title trove-pipe-desc">
         <title id="trove-pipe-title">{"How Trove's AI works"}</title>
         <desc id="trove-pipe-desc">
           Posts are captured from Instagram through Muse and from X likes through Firefox, then stored on the mini PC as
@@ -79,6 +79,40 @@ export function TrovePipeline() {
         <Arrow d="M180,304 L220,304" />
         <Arrow d="M362,304 L400,304" />
         <Arrow d="M542,304 L580,304" />
+      </svg>
+      <svg
+        viewBox="0 0 340 778"
+        className="block w-full md:hidden"
+        role="img"
+        aria-labelledby="trove-pipe-m-title trove-pipe-desc"
+      >
+        <title id="trove-pipe-m-title">{"How Trove's AI works"}</title>
+        <defs>
+          <marker id="trove-m-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" className="fill-text-muted" />
+          </marker>
+        </defs>
+
+        <text x={20} y={14} className="fill-text-muted" fontSize={11}>Cloud</text>
+        <Box x={20} y={22} w={300} title="Capture" lines={["Instagram through Muse", "X likes through Firefox"]} />
+        <path d="M170,84 L170,104" fill="none" className="stroke-text-muted" strokeWidth={1} markerEnd="url(#trove-m-arrow)" />
+
+        <text x={20} y={118} className="fill-text-muted" fontSize={11}>Mini PC at home</text>
+        <Box x={20} y={130} w={300} title="Notes" lines={["Full text, source,", "dates, capture gaps"]} />
+        <path d="M170,192 L170,212" fill="none" className="stroke-text-muted" strokeWidth={1} markerEnd="url(#trove-m-arrow)" />
+        <Box x={20} y={212} w={300} title="Passages" lines={["About 1,400 characters,", "exact offsets"]} />
+        <path d="M170,274 L170,294" fill="none" className="stroke-text-muted" strokeWidth={1} markerEnd="url(#trove-m-arrow)" />
+        <Box x={20} y={294} w={300} title="Index" lines={["Keyword search (SQLite FTS5)", "Embeddings (EmbeddingGemma)"]} />
+        <path d="M170,356 L170,376" fill="none" className="stroke-text-muted" strokeWidth={1} markerEnd="url(#trove-m-arrow)" />
+        <Box x={20} y={376} w={300} title="Sorting" lines={["Qwen 3 4B, twice", "a day, with evidence"]} />
+
+        <Box x={20} y={470} w={300} title="Ask" lines={["A question in Trove"]} />
+        <path d="M170,516 L170,536" fill="none" className="stroke-text-muted" strokeWidth={1} markerEnd="url(#trove-m-arrow)" />
+        <Box x={20} y={536} w={300} title="Retrieve" lines={["BM25 and vectors,", "rank fusion"]} />
+        <path d="M170,598 L170,618" fill="none" className="stroke-text-muted" strokeWidth={1} markerEnd="url(#trove-m-arrow)" />
+        <Box x={20} y={618} w={300} title="Pick" lines={["Qwen picks which", "passages answer it"]} />
+        <path d="M170,680 L170,700" fill="none" className="stroke-text-muted" strokeWidth={1} markerEnd="url(#trove-m-arrow)" />
+        <Box x={20} y={700} w={300} title="Verify and quote" lines={["Checked against the saved text,", "copied word for word"]} strong />
       </svg>
     </div>
   );

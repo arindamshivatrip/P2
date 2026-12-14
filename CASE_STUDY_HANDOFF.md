@@ -1,14 +1,14 @@
 # Case study rewrite: handoff
 
-_For any chat picking up the portfolio case-study rewrites on arindamtripathi.com. Written Dec 5, 2026, after Daybook and Trove were rebuilt. Updated Dec 11 after Piano Pal; the next page is Reframed (see "Next up: Reframed" at the end)._
+_For any chat picking up the portfolio case-study rewrites on arindamtripathi.com. Written Dec 5, 2026, after Daybook and Trove were rebuilt. Updated Dec 11 after Piano Pal and Dec 14 after Reframed; the next page is Aura Desk (see "Next up: Aura Desk" at the end)._
 
 ## What this task is
 
-Rewrite each project page on arindamtripathi.com so it tells the story of how the work was made, in Ari's own voice, with real media and only things that are true and built. Two Ways of Seeing, Daybook, Trove and Piano Pal are done and are the reference pages. Everything else still needs the same treatment.
+Rewrite each project page on arindamtripathi.com so it tells the story of how the work was made, in Ari's own voice, with real media and only things that are true and built. Two Ways of Seeing, Daybook, Trove, Piano Pal and Reframed are done and are the reference pages. Everything else still needs the same treatment.
 
 Read these first, in this order:
 
-1. `CASE_STUDY_GUIDE.md` in the repo: the full rules. The "Rules from the Daybook rewrite" and "Rules from the Piano Pal rewrite" sections hold most of what Ari corrected.
+1. `CASE_STUDY_GUIDE.md` in the repo: the full rules. The "Rules from the Daybook rewrite", "Rules from the Piano Pal rewrite" and "Rules from the Reframed rewrite" sections hold most of what Ari corrected.
 2. `src/data/daybook.ts` and `src/data/trove.ts`: the finished pages to copy structure and tone from.
 3. `src/data/two-ways-of-seeing.ts`: the first reference page, which Ari rewrote himself (best voice sample).
 4. `DESIGN_GUARDRAILS.md`: visual rules (no pills, no decorative numbering, motion only with a job).
@@ -93,13 +93,12 @@ Ari runs Codex on his Windows machine with Playwright. Give it a precise prompt:
 
 ## Page queue
 
-Done: **Two Ways of Seeing**, **Daybook**, **Trove**, **Piano Pal** (Dec 11).
+Done: **Two Ways of Seeing**, **Daybook**, **Trove**, **Piano Pal** (Dec 11), **Reframed** (Dec 14).
 
 ### Work, featured first
 
 | Page | Format now | Known issues |
 |---|---|---|
-| **Reframed** (`projects.ts`) | Old | Homepage #1, Ari's HCIM thesis. Connect the exhibition image to an implementation decision (D5). Media weight fixed in the Dec 11 audit (15.3 → 5.5 MB) |
 | **Aura Desk** (`projects.ts`) | Old | Off the homepage since Dec 11. Overview repeats the first "What I did" bullet word for word |
 | **Light Helmets** (`projects.ts`) | Old | Off the homepage since Dec 11 |
 | **Agent-to-3DUI** (`agent-to-3dui.ts`) | Sections | 4 question headings, Reflection. Hero should lead with a real frame, not the project name (D4). Mobile cover-control overlap fixed in the Dec 11 audit |
@@ -126,7 +125,7 @@ Done: **Two Ways of Seeing**, **Daybook**, **Trove**, **Piano Pal** (Dec 11).
 | Pico Game Jam VR Flight | Old | |
 | IntroNUS | Old | |
 
-Suggested order: Reframed, Aura Desk, Agent-to-3DUI, Light Helmets, Social Sprints, then the rest of Work, then Experiments. For the low-priority pages, a lighter version of the structure (Overview, Background, the work, media) is enough.
+Suggested order: Aura Desk, Agent-to-3DUI, Light Helmets, Social Sprints, then the rest of Work, then Experiments. For the low-priority pages, a lighter version of the structure (Overview, Background, the work, media) is enough.
 
 ## After each page
 
@@ -149,37 +148,27 @@ Specific to this page, not general rules:
 - **Ask Ari knowledge and suggested questions refreshed** (`07d1c3b`).
 - `CASE_STUDY_GUIDE.md` gained "Rules from the Piano Pal rewrite" (general rules only). Notes that only apply to Piano Pal are in the section above.
 
-## Next up: Reframed
+## Reframed notes (Dec 14)
 
-Page data: the `reframed-passthrough-ar` entry in `src/data/projects.ts` (around line 297), still in the old format (summary, 4 "experience" clips with long descriptions, 5 "In the room" photos, highlight bullets, metrics). Move it to its own `src/data/reframed.ts` on the section format, the way Piano Pal is built. Keep `homeOrder: 1`.
+- Page moved to `src/data/reframed.ts` on the section format. Sections: Overview, Background, The Reframed experience (Setting up, Finding the paintings, The hunt), Recognizing the paintings (two diagrams in `reframed-diagrams.tsx`), Showing it to people, Where it stands, References.
+- Shows in order: NextNOW Fest (Sept 10–11, with the floor marker), Henson Mania (same version, also with the marker), SVVR #103 in Mountain View (Oct 29, during the Android Dev Summit trip, no marker). The marker was dropped after Henson Mania. The inline clips are Henson Mania footage; visitors in the background are OK with Ari.
+- Thesis: say only that Reframed is its basis and inspiration, and name the advisors (Dr. Elizabeth Bonsignore, Dr. Ming Lin). No thesis question, method or "evaluation matrix" on the site.
+- Status in Ari's words: Reframed is done in its current form, ported to a Pico headset and to XREAL Aura on Android XR; the learnings go into the thesis; galleries and exhibitions after the degree.
+- New hero loop `reframed-hero.mp4` (real headset footage, about 1.2 MB) replaced the captioned `hero-loop`. The home card and /work hover use a stylized cover, `reframed-cover.mp4`: Ari's Great Wave animation on a gallery wall with a museum label, Fuji cut out and lifted off the print. Ari picked this direction (A) from three stills; each project's cover has its own style, so don't copy another project's look. The hero uses `natural: true`. Mobile first load is about 1.2 MB of video plus posters; inline clips load on scroll.
+- Dec 14 also: the homepage desktop panel went from 4:3 to 16:10, and the /work hover panel now sizes itself to the media, so nothing is letterboxed. Agent-to-3DUI, Daybook and Trove keep their original thumbnails: Ari asked only for the crop to be fixed, so don't swap a project's thumbnail content without asking.
+- Old unused media was removed with `git rm` (hero-loop, thumbnail-loop, cypress-comes-to-life, spatial-anchoring-walkaround, vangogh-overlay-activation, room-five-artworks, room-lab-test).
 
-**Project folder:** `C:\Users\Ari\Documents\Projects\Framing_Tests` (Unity project, read-only is enough). Start with `READMEDOCS/README.md`, the index of these docs:
-- `project_framing_tests.md`: the whole pipeline (passthrough camera, background-threaded Android ORB plugin, corner-plane wall-anchored video overlay)
-- `ARCHITECTURE.md`
-- `artworks.md` and `artwork_riddles.md`: the 5 targets (Great Wave, Wheat Field with Cypresses, Oedipus and the Sphinx, a terracotta plaque, Mezzetin) and the riddle object for each (Fuji, cypress, staff, horse, guitar)
-- `project_scissors_video_slice.md`: cutting a freehand piece out of the animated painting with a scissors beam
-- `project_magic_wand.md`: the wand that checks whether the cut piece contains the riddle object
-- `project_extracted_objects.md`: a correct cut becomes a small 3D model of the object
-- `project_museum_plaques.md`, `project_floor_trashcan.md`, `project_detection_tuning.md`, `project_open_issues*.md`
-- `user_role.md` mentions "course 731". Ask Ari whether Reframed started as a class project.
+## Next up: Aura Desk
 
-The docs were written in July 2026. Check what was actually shown at NextNOW Fest (Sept 10–11, 2026) before describing any feature as built.
+Page data: the Aura Desk entry in `src/data/projects.ts`, old format, off the homepage since Dec 11. Known issue: its Overview repeats the first "What I did" bullet word for word. `WEBSITE_TODO.md` D6 wants a real capture of a widget anchored to the desk as the hero (a cleared image or short clip), and explains the device constraints.
 
-**Facts already known (from memory and the current page):**
-- Solo project, built through UMD's New Works Incubator (Immersive Media Design). Quest 3 passthrough AR. Formerly called "Frames That Speak".
-- Shown at NextNOW Fest at the Clarice, 50+ visitors over two days. Many were trying passthrough AR for the first time. An older woman waited about 20 minutes in line and said it was absolutely worth it. v1 was also shown at Henson Mania.
-- It is the basis of Ari's HCIM thesis: whether AR can get people to pay more attention to art. Advisors: Prof. Ming Lin and Dr. Beth Bonsignore.
-- Existing media in `public/images/projects/reframed-passthrough-ar/`: hero loop, 4:3 thumbnail loop, 4 clips (Van Gogh activation, Great Wave activation, cypress coming out of the painting, walk-around parallax), 5 room photos (installation, floor marker, observing, five artworks, lab test).
-- Known gap: connect the exhibition photos to a design decision (for example, why each session starts at a floor marker).
+**Project folders (confirm with Ari):** `C:\Users\Ari\Documents\Projects\android-hack-2026` and `AuraMarkerTest`. Memory and `/areas/awe-2026.md` cover the Project Aura hackathon at AWE USA 2026 (June 15–18, Long Beach), where Ari earned Google Trusted Developer status.
 
-**Ask Ari first (voice notes are fine), before drafting the story sections:**
-1. Why he started it, back when it was "Frames That Speak", and where the idea came from.
-2. Why it became a hunt across five artworks (riddle, scissors, wand, extracted object) instead of only animated paintings.
-3. Decisions behind the setup: the floor marker, why these five artworks, the museum plaques.
-4. NextNOW moments to keep, besides the woman in line.
-5. How he wants the thesis line worded.
-6. A short closing in his words.
+**Ask Ari first (voice notes are fine):**
+1. What Aura Desk is now versus what was built at the AWE hackathon.
+2. Which widgets and voice requests actually run today, and on which device.
+3. What can be shown publicly from pre-release hardware, and whether there is footage.
+4. Why a desk: where the idea came from.
+5. A short closing in his words.
 
-**Media plan:** loops over stills. Check the folder for raw headset captures at a higher resolution than what's on the site, and for footage of the scissors, wand and extracted-object steps, which aren't shown yet. Don't show visitors' faces without Ari's OK. The artworks are public-domain classics, which is fine. The 5.5 MB mobile budget from the audit should not grow by much.
-
-**Working style:** same as Piano Pal. Draft from the docs, have Ari read it on `localhost:3000` (`cd C:\Users\Ari\code\P2` then `npm.cmd run dev`, opened in the built-in browser), and apply every point he dictates, section by section. Codex works in the same repo and deploys too: commit only your own files.
+Same working style as Piano Pal and Reframed: sweep the folder with cheap read-only sub-agents, draft, have Ari read it on `localhost:3000`, apply every dictated point, then update Ask Ari and these docs.

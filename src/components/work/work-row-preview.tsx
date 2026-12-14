@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
@@ -18,7 +19,11 @@ type WorkRowPreviewProps = {
 };
 
 const PANEL_WIDTH = 384;
+// 4:3 until the media reports its own size; then the panel takes the media's
+// shape (16:9 and 16:10 clips fill it with no bars), within these limits.
 const PANEL_HEIGHT = 288;
+const MIN_PANEL_HEIGHT = 200;
+const MAX_PANEL_HEIGHT = 288;
 const POINTER_OFFSET = 32;
 const VIEWPORT_MARGIN = 16;
 
@@ -29,6 +34,17 @@ function clamp(value: number, min: number, max: number) {
 // Floating media panel for the work index. Purely presentational — every piece
 // of information it shows is already visible in the row itself.
 export function WorkRowPreview({ item, pointerX, pointerY }: WorkRowPreviewProps) {
+  const [measured, setMeasured] = useState<{ id: string; height: number } | null>(null);
+  const panelHeight = item && measured?.id === item.id ? measured.height : PANEL_HEIGHT;
+  const heightRef = useRef(panelHeight);
+  heightRef.current = panelHeight;
+
+  const fitTo = (id: string, width: number, height: number) => {
+    if (!width || !height) return;
+    const next = clamp(Math.round((PANEL_WIDTH * height) / width), MIN_PANEL_HEIGHT, MAX_PANEL_HEIGHT);
+    setMeasured((current) => (current?.id === id && current.height === next ? current : { id, height: next }));
+  };
+
   const x = useSpring(
     useTransform(pointerX, (value) => {
       if (typeof window === "undefined") return value;
@@ -43,9 +59,9 @@ export function WorkRowPreview({ item, pointerX, pointerY }: WorkRowPreviewProps
     useTransform(pointerY, (value) => {
       if (typeof window === "undefined") return value;
       return clamp(
-        value - PANEL_HEIGHT / 2,
+        value - heightRef.current / 2,
         VIEWPORT_MARGIN,
-        window.innerHeight - PANEL_HEIGHT - VIEWPORT_MARGIN
+        window.innerHeight - heightRef.current - VIEWPORT_MARGIN
       );
     }),
     springs.follow
@@ -58,7 +74,7 @@ export function WorkRowPreview({ item, pointerX, pointerY }: WorkRowPreviewProps
           key={item.id}
           aria-hidden="true"
           className="pointer-events-none fixed left-0 top-0 z-40 hidden overflow-hidden rounded-[0.9rem] shadow-card-hover md:block"
-          style={{ width: PANEL_WIDTH, height: PANEL_HEIGHT, x, y, willChange: "transform" }}
+          style={{ width: PANEL_WIDTH, height: panelHeight, x, y, willChange: "transform" }}
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.97 }}
@@ -75,6 +91,9 @@ export function WorkRowPreview({ item, pointerX, pointerY }: WorkRowPreviewProps
               controls={false}
               preload="metadata"
               tabIndex={-1}
+              onLoadedMetadata={(event) =>
+                fitTo(item.id, event.currentTarget.videoWidth, event.currentTarget.videoHeight)
+              }
             />
           ) : item.logo ? (
             <LogoTile logo={item.logo} />
@@ -86,6 +105,9 @@ export function WorkRowPreview({ item, pointerX, pointerY }: WorkRowPreviewProps
               alt=""
               loading="eager"
               decoding="async"
+              onLoad={(event) =>
+                fitTo(item.id, event.currentTarget.naturalWidth, event.currentTarget.naturalHeight)
+              }
             />
           ) : (
             <div

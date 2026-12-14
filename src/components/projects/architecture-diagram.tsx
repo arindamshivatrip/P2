@@ -50,7 +50,7 @@ export function ArchitectureDiagram() {
     >
       <svg
         viewBox="0 0 840 470"
-        className="block w-full min-w-[640px]"
+        className="hidden w-full min-w-[640px] md:block"
         role="img"
         aria-labelledby="daybook-arch-title daybook-arch-desc"
       >
@@ -108,6 +108,50 @@ export function ArchitectureDiagram() {
         <Line d="M595,156 L668,156" label="reminders" lx={632} ly={148} />
         <Line d="M595,376 L668,376" label="focus blocks" lx={632} ly={368} />
         <Line d="M690,348 C680,300 640,262 597,258" label="appointments, read-only" lx={652} ly={312} anchor="start" />
+      </svg>
+      <svg
+        viewBox="0 0 340 960"
+        className="block w-full md:hidden"
+        role="img"
+        aria-labelledby="daybook-arch-m-title daybook-arch-desc"
+      >
+        <title id="daybook-arch-m-title">Daybook architecture</title>
+        <defs>
+          <marker id="daybook-arch-m-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" className="fill-text-muted" />
+          </marker>
+        </defs>
+
+        <text x={20} y={14} className="fill-text-muted" fontSize={11}>Devices</text>
+        <Box x={20} y={22} w={300} h={52} title="Laptop and monitor" sub="Full app" />
+        <Box x={20} y={84} w={300} h={52} title="Phone" sub="App, reminders" />
+        <Box x={20} y={146} w={300} h={52} title="Kindle" sub="Glance and music" />
+        <text x={32} y={220} className="fill-text-muted" fontSize={10.5}>tap and frame ID</text>
+        <Box x={20} y={232} w={300} h={52} title="ChatGPT and Claude" sub="Over MCP" />
+        <text x={32} y={306} className="fill-text-muted" fontSize={10.5}>read, add, propose</text>
+
+        <text x={20} y={328} className="fill-text-muted" fontSize={11}>Mini PC at home</text>
+        <Box x={20} y={336} w={300} h={52} title="Web app and API" sub="Signed-in owner" />
+        <Box x={20} y={400} w={300} h={52} title="Kindle bridge" sub="Renders frames" />
+        <Box x={20} y={464} w={300} h={52} title="MCP server" sub="OAuth" />
+
+        <rect x={20} y={528} width={300} height={152} rx={8} className="fill-accent/15 stroke-accent" strokeWidth={1.5} />
+        <text x={32} y={552} className="fill-foreground" fontSize={13} fontWeight={500}>Daybook core</text>
+        <text x={32} y={578} className="fill-text-muted" fontSize={11}>Tasks, sessions,</text>
+        <text x={32} y={594} className="fill-text-muted" fontSize={11}>reminders, records</text>
+        <text x={32} y={618} className="fill-text-muted" fontSize={11}>Every plan and revision</text>
+        <text x={32} y={642} className="fill-text-muted" fontSize={11}>Versioned writes</text>
+        <text x={32} y={666} className="fill-text-muted" fontSize={11}>SQLite</text>
+
+        <path d="M170,680 L170,700" fill="none" className="stroke-text-muted" strokeWidth={1} markerEnd="url(#daybook-arch-m-arrow)" />
+        <text x={180} y={694} className="fill-text-muted" fontSize={10.5}>reminders</text>
+        <Box x={20} y={700} w={300} h={52} title="Web Push" sub="To the phone" />
+
+        <Box x={20} y={776} w={300} h={52} title="Calendar outbox" sub="Retries until synced" />
+        <path d="M170,828 L170,868" fill="none" className="stroke-text-muted" strokeWidth={1} markerEnd="url(#daybook-arch-m-arrow)" />
+        <text x={180} y={852} className="fill-text-muted" fontSize={10.5}>focus blocks</text>
+        <Box x={20} y={868} w={300} h={52} title="Google Calendar" sub="Two accounts" />
+        <text x={20} y={948} className="fill-text-muted" fontSize={10.5}>appointments, read-only</text>
       </svg>
     </div>
   );

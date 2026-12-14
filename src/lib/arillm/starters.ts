@@ -54,7 +54,7 @@ const PROJECT_STARTERS: Record<string, string[]> = {
   ],
   "reframed-passthrough-ar": [
     "How does Reframed recognize the paintings?",
-    "What's your thesis about?",
+    "How does the treasure hunt work?",
     "How did people react at NextNOW Fest?"
   ],
   "aura-desk-android-xr": [

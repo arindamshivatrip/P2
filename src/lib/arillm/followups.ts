@@ -34,11 +34,11 @@ const RULES: FollowupRule[] = [
   },
   {
     keywords: ["reframed", "passthrough", "artwork", "painting"],
-    questions: ["How does Reframed recognize the paintings?", "What's your thesis about?"]
+    questions: ["How does Reframed recognize the paintings?", "How does the treasure hunt work?"]
   },
   {
     keywords: ["thesis", "advisor", "ming lin", "bonsignore"],
-    questions: ["What's your thesis question?"]
+    questions: ["Who is advising your thesis?"]
   },
   {
     keywords: ["aura desk", "project aura"],

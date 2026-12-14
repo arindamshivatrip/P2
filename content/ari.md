@@ -80,13 +80,18 @@ Short version, from my CV: I'm a computer engineer turned HCI researcher. I spen
 - Where I'd start: [Reframed](/work/reframed-passthrough-ar) for how I anchor digital content to physical objects, [Agent-to-3DUI](/work/agent-to-3dui) for voice and hand interaction on Android XR, or [Piano Pal](/work/piano-pal) for feedback while you're learning a physical skill. [Daybook](/work/daybook) and [Trove](/work/trove) are the tools I built for my own day, one for planning and one for finding what I've saved.
 
 ### Reframed: Quest 3 passthrough AR (Mar 2026 to present, basis of my M.S. thesis)
-- One line: classic artworks on a real wall come alive in AR, animate beyond their frames, and turn into a treasure hunt through the art.
+- One line: printed paintings come alive in passthrough AR and turn into a riddle hunt: cut the hidden object out of a painting with scissors, check it with a magic wand, and it becomes a 3D object you carry to a mission zone for a star.
 - Built independently during UMD's New Works Incubator.
 - How it works: a Quest 3 passthrough AR system that recognizes physical printed artworks and anchors animated content to each one, using OpenCV with on-device ORB feature matching, homography, and 6-DoF solvePnP pose estimation. Stack: Unity, C#, OpenCV, Meta XR SDK.
-- I wove a hidden-object search across five registered artworks so it plays like an experience, not a tech demo.
-- Showcased at UMD's NextNOW Fest: 50+ visitors over two days, playtested on borrowed headsets.
+- I turned the five artworks into a hidden-object hunt, so there's something to do once the paintings come alive.
+- Started as Frames That Speak, an idea for my Advances in XR course (CMSC 731). The original idea was always an interactive story that also teaches you something.
+- The five paintings are from The Met's Open Access collection.
+- Showcased at UMD's NextNOW Fest: 50+ visitors over two days, many trying passthrough AR for the first time. People were most surprised by the haptics. After NextNOW I showed it at Henson Mania, and in October at SVVR #103 (the Silicon Valley VR meetup in Mountain View) while I was out for Android Dev Summit.
+- Sessions at NextNOW started at a printed floor marker, to keep the mission zone and trash can in the same place for everyone. It was the most finicky part and pulled attention to the marker, so I dropped it after Henson Mania and ran it without the marker at SVVR; now you just stand where you want and press Start.
+- What the shows taught me: calibration is a pain at a live show, headsets need to be easy to put on and take off, there needs to be a clear pause and restart, ergonomics need more thought (the plaques sat too low), and motion sickness is much less of an issue in AR than in VR.
+- Status: in its current form Reframed is done. I've ported it to a Pico headset and to XREAL Aura on Android XR, and I'm taking what I learned into my thesis. After my degree I'd like to bring it to art exhibitions and galleries.
 - Thesis (in progress) builds on it, on passthrough mixed reality, advised by Prof. Ming Lin (VR/spatial computing) and Dr. Beth Bonsignore (HCI).
-- Thesis question: with my advisors, I'm exploring how spatial anchoring affects messaging and learning. Still in progress.
+- The thesis itself is still in progress and I'm not sharing its question or details publicly yet. Reframed is its basis and inspiration.
 - Dr. Ming Lin (UMD Computer Science) also taught my VR course.
 - Link: [/work/reframed-passthrough-ar](/work/reframed-passthrough-ar)
 

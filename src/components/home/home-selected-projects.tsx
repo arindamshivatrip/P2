@@ -160,7 +160,7 @@ export function HomeSelectedProjects({ items }: HomeSelectedProjectsProps) {
         </ul>
 
         <div className="sticky top-24">
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1rem] shadow-card">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[1rem] shadow-card">
             <AnimatePresence initial={false}>
               <motion.div
                 key={active.id}

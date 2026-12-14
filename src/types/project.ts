@@ -160,7 +160,8 @@ export type ProjectDetailSectionType =
   | "research-map"
   | "system-map"
   | "architecture"
-  | "trove-pipeline";
+  | "trove-pipeline"
+  | "reframed-recognition";
 
 export type ProjectDetailSectionLayout = "default" | "media-left" | "media-right" | "wide";
 
