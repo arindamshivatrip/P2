@@ -344,8 +344,8 @@ export function ChatPanel() {
                     role="tooltip"
                     className="pointer-events-none absolute left-0 top-full z-10 mt-2 w-64 rounded-button border border-border bg-background p-3 font-body text-caption text-text-secondary opacity-0 shadow-card transition-opacity group-focus-within:opacity-100 group-hover:opacity-100"
                   >
-                    An AI guide to Ari’s public portfolio. To reach Ari directly, email{" "}
-                    <span className="text-foreground">{CONTACT_EMAIL}</span>.
+                    An AI version of Ari, trained on this portfolio. It can be wrong. For the real
+                    thing: <span className="text-foreground">{CONTACT_EMAIL}</span>
                   </div>
                 </div>
               </div>
@@ -374,9 +374,7 @@ export function ChatPanel() {
             >
               {messages.length === 0 ? (
                 <div className="flex flex-col gap-4">
-                  <p className="text-text-secondary">
-                    Ask the portfolio’s AI about Ari’s projects, his role, and what he learned.
-                  </p>
+                  <p className="font-display text-display-xs leading-tight">Hey, ask me anything.</p>
                   <div className="flex flex-wrap gap-2">
                     {starters.map((starter) => (
                       <Chip key={starter} label={starter} onClick={() => ask(starter)} />
@@ -400,6 +398,17 @@ export function ChatPanel() {
                       </li>
                     );
                   })}
+                  {waitingForFirstToken ? (
+                    <li aria-label="Ari is typing" className="flex gap-1 py-1">
+                      {[0, 1, 2].map((dot) => (
+                        <span
+                          key={dot}
+                          className="h-1.5 w-1.5 animate-pulse rounded-full bg-text-muted"
+                          style={{ animationDelay: `${dot * 150}ms` }}
+                        />
+                      ))}
+                    </li>
+                  ) : null}
                   {followups.length && !error ? (
                     <li aria-label="Suggested follow-ups" className="-mt-1 flex flex-wrap gap-2">
                       {followups.map((question) => (
@@ -414,6 +423,20 @@ export function ChatPanel() {
                       ))}
                     </li>
                   ) : null}
+                  {errorInfo ? (
+                    <li className="text-foreground/90">
+                      <p className="mb-2">{errorInfo.message}</p>
+                      {errorInfo.retryable ? (
+                        <button
+                          type="button"
+                          onClick={() => void regenerate()}
+                          className="text-caption text-text-secondary underline decoration-accent/70 underline-offset-[3px] hover:text-foreground"
+                        >
+                          Try again
+                        </button>
+                      ) : null}
+                    </li>
+                  ) : null}
                 </ol>
               )}
             </div>
@@ -422,23 +445,6 @@ export function ChatPanel() {
               onSubmit={submit}
               className="border-t border-border/70 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3"
             >
-              <p role="status" className={cn("px-1 text-caption text-text-secondary", busy && "mb-2")}>
-                {waitingForFirstToken ? "Preparing a reply…" : busy ? "Replying…" : ""}
-              </p>
-              {errorInfo ? (
-                <div className="mb-2 px-1 text-caption text-text-secondary">
-                  <p role="alert">{errorInfo.message}</p>
-                  {errorInfo.retryable ? (
-                    <button
-                      type="button"
-                      onClick={() => void regenerate()}
-                      className="mt-1 underline decoration-accent/70 underline-offset-[3px] hover:text-foreground"
-                    >
-                      Try again
-                    </button>
-                  ) : null}
-                </div>
-              ) : null}
               <div className="flex items-end gap-2 rounded-card border border-border bg-background px-3 py-2 focus-within:border-focus has-[textarea:focus-visible]:ring-1 has-[textarea:focus-visible]:ring-focus">
                 <textarea
                   ref={inputRef}

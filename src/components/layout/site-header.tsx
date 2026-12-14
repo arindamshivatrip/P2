@@ -114,21 +114,21 @@ export function SiteHeader() {
           }
         }}
       >
-        {/* The open chat drawer takes 380px from the page column on desktop, so on narrower displays
+        {/* The open chat drawer takes 380px from the page column on desktop, so below xl
             the header tightens: smaller wordmark, closer nav, and no Home (the wordmark links there). */}
         <Container className="flex h-[4.4rem] items-center justify-between gap-4 sm:max-md:gap-6 md:h-[4.8rem] md:max-[850px]:px-4">
           <Link
             href="/"
             className={cn(
               "min-w-0 max-w-[60%] truncate font-display text-sm tracking-tight sm:text-base md:max-w-none lg:text-lg",
-              chatOpen && "lg:text-base min-[1440px]:text-lg"
+              chatOpen && "lg:text-base xl:text-lg"
             )}
           >
             {homeHeader.wordmark}
           </Link>
           <nav
             aria-label="Primary"
-            className={cn("hidden shrink-0 gap-2.5 md:flex min-[850px]:gap-3.5 lg:gap-8", chatOpen && "lg:gap-3.5 min-[1440px]:gap-8")}
+            className={cn("hidden shrink-0 gap-2.5 md:flex min-[850px]:gap-3.5 lg:gap-8", chatOpen && "lg:gap-3.5 xl:gap-8")}
           >
             {navItems.map((item) => {
               const isHome = item.href === "/";
@@ -140,7 +140,7 @@ export function SiteHeader() {
                   href={item.href}
                   label={item.label}
                   isActive={isActive}
-                  className={isHome && chatOpen ? "lg:hidden min-[1440px]:block" : undefined}
+                  className={isHome && chatOpen ? "lg:hidden xl:block" : undefined}
                 />
               );
             })}

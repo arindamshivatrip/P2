@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { DisplayHeading } from "@/components/typography/display-heading";
@@ -6,8 +5,6 @@ import { Reveal } from "@/components/ui/reveal";
 import { lensesContent, lensesStatement } from "@/data/home";
 
 export function HomeLensesSection() {
-  const { experiment } = lensesContent;
-
   return (
     <Section className="pt-5 md:pt-6 pb-8 md:pb-10">
       <Container>
@@ -34,14 +31,6 @@ export function HomeLensesSection() {
                   <span key={index}>{segment.text}</span>
                 )
               )}
-              {" "}
-              <Link
-                href={experiment.href}
-                className="underline decoration-accent underline-offset-[0.22em] hover:decoration-foreground"
-              >
-                {experiment.title}
-              </Link>
-              {` is ${experiment.description}.`}
             </p>
           </Reveal>
         </div>

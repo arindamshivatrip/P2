@@ -46,12 +46,7 @@ export const projectsContent = {
 
 export const lensesContent = {
   headingLineOne: "The work changes.",
-  headingLineTwo: "The throughline doesn't.",
-  experiment: {
-    title: "SnaPT",
-    href: "/experiments/snapt",
-    description: "a browser extension I built to keep long ChatGPT conversations responsive"
-  }
+  headingLineTwo: "The throughline doesn't."
 };
 
 export type LensStatementSegment = {

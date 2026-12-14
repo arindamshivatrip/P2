@@ -696,15 +696,15 @@ export function AboutBio() {
   const [openIds, setOpenIds] = useState<Set<string>>(new Set());
   const [personal, setPersonal] = useState<PersonalId | null>(null);
   const [photoIndex, setPhotoIndex] = useState(0);
-  const [soundOn, setSoundOn] = useState(false);
+  const [soundOn, setSoundOn] = useState(true);
 
   useEffect(() => {
     try {
-      const enabled = window.localStorage.getItem(SOUND_PREFERENCE_KEY) === "true";
+      const enabled = window.localStorage.getItem(SOUND_PREFERENCE_KEY) !== "false";
       setSoundMuted(!enabled);
       setSoundOn(enabled);
     } catch {
-      setSoundMuted(true);
+      setSoundMuted(false);
     }
   }, []);
 

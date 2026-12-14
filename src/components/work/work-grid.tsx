@@ -29,7 +29,6 @@ function getStatusLabel(project: Project): string {
 
 export async function WorkGrid({ section }: WorkGridProps) {
   const visible = getVisibleProjectsBySection(section);
-  const leadProjects = section === "work" ? visible.filter((project) => project.featured).slice(0, 3) : [];
 
   const items: WorkIndexItem[] = await Promise.all(
     visible.map(async (project) => {
@@ -53,7 +52,7 @@ export async function WorkGrid({ section }: WorkGridProps) {
             ? project.video?.src
             : undefined,
         logo: project.logoTile,
-        role: leadProjects.includes(project) ? project.role : undefined
+        role: project.role
       };
     })
   );

@@ -36,13 +36,12 @@ With the first screens working, improve recruiter paths, case-study comprehensio
 
 - [x] **Homepage headline (14 Dec).** The large headline now names XR experiences and keeps the existing three-line editorial treatment.
 - [x] **One identity everywhere (14 Dec).** Site title, Open Graph description, and Twitter metadata now match the creative technologist, XR and spatial computing positioning.
-- [x] **Work index (D3, 14 Dec).** The first three project links include visible roles for keyboard, touch, and pointer users. Full-row links, desktop hover previews, filters, and the announced result count remain in place.
+- [x] **Work index (D3, 14 Dec).** Every project listed on Work shows its role. Full-row links, desktop hover previews, filters, and the announced result count remain in place.
 - [x] **/cv (14 Dec).** The public page and agent Markdown list XR / Creative Tech, Applied AI, and Software Engineering. Existing PM and UX Research PDF URLs still work directly and are not linked from the public list.
 - [x] **Reframed (D5, 14 Dec).** The floor-marker photo now sits next to the setup decision it explains (why sessions started at a marker, and why it was dropped).
 - [ ] **Aura Desk copy deferred (14 Dec, at Ari’s request).** No rewrite or new media was added in this pass.
-- [x] **L’Oréal planning-suite copy (14 Dec).** The case study and Ask Ari name Ari’s role leading two developers and the suite’s rollout to 200+ analysts and planners in 10+ APAC markets. Removed the undefined 24% efficiency figure and replaced the client logo with an unbranded typographic cover.
-- [ ] **One hero-media rule for all case studies.** Continue reviewing older case studies for real capture when it can be shown and unbranded typographic covers for confidential work. The L’Oréal planning suite now uses the typographic cover.
-- [x] **Human-centered AI story (14 Dec).** Home links to SnaPT and describes its role. Ask Ari now introduces itself as a guide to Ari’s public portfolio and says what questions it can answer.
+- [x] **L’Oréal planning suite (14 Dec).** Restored the previous case-study copy, wordmark, and corresponding Ask Ari facts at Ari’s request.
+- [ ] **Case-study hero media.** Review older case-study covers with Ari before changing them.
 - [x] Ask Ari’s factual Agent-to-3DUI material already matches the existing public demo footage, role, and award. Home-facing portfolio discovery copy is updated.
 - [ ] Keep project knowledge, starter questions, `llms.txt`, and MCP content synchronized when case-study facts change.
 
@@ -52,7 +51,7 @@ With the first screens working, improve recruiter paths, case-study comprehensio
 - [ ] Verify the populated counter with NVDA. The December audit scan did not reach the live counter.
 - [x] **About accessible names (14 Dec).** Polaroid buttons reference their visible caption and note, and the rotating phrase is also its control’s accessible name.
 - [x] **Project graphic contrast (F5, 14 Dec).** The ShopeePay `Faster` label now measures 5.79:1 against its background.
-- [x] About interaction sound starts muted in the local production preview (14 Dec).
+- [x] About interaction sound defaults to on and respects a saved mute preference (14 Dec).
 - [x] **Reframed media (14 Dec).** New 1.2 MB hero loop without captions (was 3.7 MB). At 390 px only the hero clip loads up front; inline clips load on scroll. Unused clips and photos removed.
 - [x] **About portrait (14 Dec).** The pixel effect works with the loaded portrait, which requests high fetch priority. Local Lighthouse recorded one optimized portrait request (141,454 bytes). The live build also requests the 482,580-byte original. Live and preview LCP came from different hosts. Post-deployment LCP is still pending.
 - [ ] Compare post-deployment LCP for About and Reframed to confirm whether image priority improves the result.
@@ -73,7 +72,7 @@ These changes can follow the accessibility, performance, and project-evidence wo
 - [ ] **Curate earlier XR work.** Add media to ShooT IT, VR Heatstroke, Niantic Spatial AR, and Pico VR Flight, or present them together where a short entry is enough.
 - [x] **Writing (D7, 14 Dec).** Shortened the repeated demo recap and gave the Agent-to-3DUI case-study link its own line. The article’s distinct foldables and accessibility content remains.
 - [ ] **About, Contact, CV, and Messages (D10).** The Work case-study footer now links to CV beside Contact. Remaining work covers About’s headline and object notes, discoverable inline interactions, and the Messages page.
-- [x] **Ask Ari drawer (D9, 14 Dec).** Replaced the sparkle and generic greeting with a portfolio-specific opener, added guidance near the starters, moved reply status and errors beside the composer, and extended the compact header treatment while the drawer is open. Opening the drawer focuses the composer in the local production preview.
+- [x] **Ask Ari drawer (14 Dec).** Restored the previous launcher, greeting, reply status and error placement, and open-drawer header spacing at Ari’s request.
 - [x] **Experiments (D8, 14 Dec).** SnaPT remains the first exhibit. Cards now have one clear project link with quieter metadata and reduced card chrome. The mobile production preview shows one visible SnaPT link.
 - [ ] **Shared labels, tokens, and motion (D11).** Align caption and status styles across Writing, Work, and Experiments. Review shared color literals by role. Preserve the existing reduced-motion posters.
 - [ ] **Messages moderation.** Review low-signal posts.

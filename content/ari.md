@@ -49,7 +49,7 @@ Short version, from my CV: I'm a computer engineer turned HCI researcher. I spen
 - Link: [/work/light-helmets-scan-to-fitment](/work/light-helmets-scan-to-fitment)
 
 ### L'Oréal: Data Analytics Specialist, full-time (Jul 2023 to Aug 2025, Singapore)
-- Led 2 developers building a suite of responsive, ML-backed promotion-planning tools (Python, SQL, React) from proof of concept to production. Used by 200+ analysts and planners across 10+ APAC markets.
+- Led 2 developers building a suite of responsive, ML-backed promotion-planning tools (Python, SQL, React) from proof-of-concept to production. Used by 200+ analysts and planners across 10+ APAC markets, contributing to a 24% improvement in promotional efficiency.
 - Wrote PRDs and ran sprint planning before the team's PM was hired and while she was out; co-wrote PRDs after.
 - Structured analytics views to reduce cognitive overhead in campaign planning, iterating on dashboard structure and navigation from stakeholder feedback and market-level pilots of metric and view variants. That lifted real-time analytics adoption by 40%.
 - Implemented core metric calculations, standardized reporting logic, and data-validation rules across shared database views so decisions stayed consistent across markets.

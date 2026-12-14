@@ -26,7 +26,7 @@ export type WorkIndexItem = {
   cover?: string;
   video?: string;
   logo?: ProjectLogoTile;
-  role?: string;
+  role: string;
 };
 
 type WorkIndexProps = {
@@ -139,9 +139,7 @@ export function WorkIndex({ items }: WorkIndexProps) {
             {[item.org, item.statusLabel].filter(Boolean).join(" · ")}
           </span>
         </div>
-        {item.role ? (
-          <p className="mt-2 font-body text-sm font-medium text-foreground">{item.role}</p>
-        ) : null}
+        <p className="mt-2 font-body text-sm font-medium text-foreground">{item.role}</p>
       </Link>
     );
     if (!animateRows) {

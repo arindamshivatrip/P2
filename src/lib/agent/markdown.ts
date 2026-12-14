@@ -1,7 +1,7 @@
 import { aboutJourney, aboutDomainReveals, aboutXrProject } from "@/data/about";
 import { contactContent } from "@/data/contact";
 import { cvPageContent, cvVersions } from "@/data/cv";
-import { footerContent, heroContent, lensesContent } from "@/data/home";
+import { footerContent, heroContent } from "@/data/home";
 import {
   experimentProjects,
   getExperimentDetailHref,
@@ -155,8 +155,6 @@ const contactBlock = join(
 ).trimEnd();
 
 export function renderHome(): string {
-  const { experiment } = lensesContent;
-
   return join(
     `# ${siteMeta.formalName}`,
     `I design and build ${heroContent.headlineSubject}`,
@@ -167,7 +165,6 @@ export function renderHome(): string {
     getHomeFeaturedProjects().map(projectLine).join("\n"),
     "## More",
     [
-      `- [${experiment.title}](${abs(experiment.href)}) is ${experiment.description}.`,
       `- [Experiments](${abs("/experiments")})`,
       `- [Writing](${abs("/writing")})`,
       `- [About](${abs("/about")})`,
