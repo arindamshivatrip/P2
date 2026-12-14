@@ -53,11 +53,7 @@ export async function WorkGrid({ section }: WorkGridProps) {
             ? project.video?.src
             : undefined,
         logo: project.logoTile,
-        leadPreview: leadProjects.includes(project) ? {
-          role: project.role,
-          summary: project.summary,
-          poster: availability.previewVideoPoster ? project.previewVideo?.poster : cover
-        } : undefined
+        role: leadProjects.includes(project) ? project.role : undefined
       };
     })
   );

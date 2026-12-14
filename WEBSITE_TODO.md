@@ -24,7 +24,7 @@ Fix failures on the primary visitor path, put evidence on the flagship’s first
 ### 3. Check the first batch
 
 - [x] Re-ran Lighthouse 13.6 mobile against the published site on 14 Dec. Scores and LCP were Reframed 77 / 5.2 s, About 72 / 5.2 s, and Home 83 / 4.5 s. Home TBT was 130 ms. This single lab sample did not reproduce the historical 6.1 s homepage task. Results are from the pre-change published build.
-- [x] **Local production preview (14 Dec).** The Home hero shortcut moves keyboard focus to Selected Work. At 390 px, the Work preview disclosure opens and the XR filter changes the result count from 18 to 7. Agent-to-3DUI fits at mobile and desktop widths, with the award beside the footage at 1440 px and a real poster and native playback controls in Overview.
+- [x] **Local production preview (14 Dec).** The Home hero shortcut moves keyboard focus to Selected Work. At 390 px, the Work XR filter changes the result count from 18 to 7. Agent-to-3DUI fits at mobile and desktop widths, with the award beside the footage at 1440 px and a real poster and native playback controls in Overview.
 - [x] **Publishing checks on local production preview (14 Dec).** Agent-to-3DUI and Reframed agree across HTML and Open Graph metadata, CreativeWork JSON-LD, Work, Markdown and its `Link` header, sitemap, `llms.txt` and `llms-full.txt`, public search, and MCP.
 - [ ] Recheck Home, About, Reframed, and the changed pages on the production deployment after this batch ships. PageSpeed Insights returned HTTP 429, so field Core Web Vitals remain unavailable.
 
@@ -36,7 +36,7 @@ With the first screens working, improve recruiter paths, case-study comprehensio
 
 - [x] **Homepage headline (14 Dec).** The large headline now names XR experiences and keeps the existing three-line editorial treatment.
 - [x] **One identity everywhere (14 Dec).** Site title, Open Graph description, and Twitter metadata now match the creative technologist, XR and spatial computing positioning.
-- [x] **Work index (D3, 14 Dec).** The first three rows show role and outcome with a keyboard- and touch-operable Preview disclosure. Project links, desktop previews, filters, and the announced result count remain in place.
+- [x] **Work index (D3, 14 Dec).** The first three project links include visible roles for keyboard, touch, and pointer users. Full-row links, desktop hover previews, filters, and the announced result count remain in place.
 - [x] **/cv (14 Dec).** The public page and agent Markdown list XR / Creative Tech, Applied AI, and Software Engineering. Existing PM and UX Research PDF URLs still work directly and are not linked from the public list.
 - [x] **Reframed (D5, 14 Dec).** The floor-marker photo now sits next to the setup decision it explains (why sessions started at a marker, and why it was dropped).
 - [ ] **Aura Desk copy deferred (14 Dec, at Ari’s request).** No rewrite or new media was added in this pass.

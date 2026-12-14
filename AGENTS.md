@@ -1,3 +1,7 @@
+# Portfolio UI approval
+
+Before implementing a visual or interaction change, show Ari the specific proposal and ask for approval. A sketch or existing-page screenshot can clarify the change. Implement and publish the approved changes.
+
 # Portfolio project publishing rule
 
 Every new public project or experiment requires a complete publishing pass in the same change. Apply the relevant checks again when a project is renamed, moved, hidden, or substantially revised. Keep drafts private until the pass is complete.
