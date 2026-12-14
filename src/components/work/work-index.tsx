@@ -26,6 +26,7 @@ export type WorkIndexItem = {
   cover?: string;
   video?: string;
   logo?: ProjectLogoTile;
+  leadPreview?: { role: string; summary: string; poster?: string };
 };
 
 type WorkIndexProps = {
@@ -101,6 +102,7 @@ export function WorkIndex({ items }: WorkIndexProps) {
   };
 
   const renderRow = (item: WorkIndexItem, tier: "featured" | "compact") => {
+    const preview = item.leadPreview;
     const row = (
       <Link
         href={item.href}
@@ -108,8 +110,9 @@ export function WorkIndex({ items }: WorkIndexProps) {
         className={cn(
           "group/row block border-t border-border/60 transition-opacity duration-200",
           tier === "featured" ? "py-6 md:py-8" : "py-4 md:py-5",
+          preview && "pb-1 md:pb-1",
           // sibling dimming: hovering the list quiets every row but the active one
-          finePointer && "group-hover/list:opacity-40 hover:!opacity-100"
+          finePointer && "group-has-[a:hover]/list:opacity-40 hover:!opacity-100 focus-visible:!opacity-100"
         )}
       >
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
@@ -138,11 +141,32 @@ export function WorkIndex({ items }: WorkIndexProps) {
             {[item.org, item.statusLabel].filter(Boolean).join(" · ")}
           </span>
         </div>
+        {preview ? (
+          <p className="mt-2 font-body text-sm font-medium text-foreground">{preview.role}</p>
+        ) : null}
       </Link>
     );
+    const disclosure = preview ? (
+      <details
+        className="group/preview pb-4 md:pb-5"
+        onFocus={previewEnabled ? () => setActiveItem(null) : undefined}
+        onPointerEnter={previewEnabled ? () => setActiveItem(null) : undefined}
+      >
+        <summary className="w-fit cursor-pointer py-3 font-body text-sm text-text-secondary underline underline-offset-4 hover:text-foreground">
+          Preview<span className="sr-only"> {item.title}</span>
+        </summary>
+        <div className="hidden max-w-lg space-y-3 pb-2 group-open/preview:block">
+          {preview.poster ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className="h-auto w-full rounded-[0.85rem]" src={preview.poster} alt="" loading="lazy" decoding="async" />
+          ) : null}
+          <p className="font-body text-sm leading-relaxed text-text-secondary">{preview.summary}</p>
+        </div>
+      </details>
+    ) : null;
 
     if (!animateRows) {
-      return <li key={item.id}>{row}</li>;
+      return <li key={item.id}>{row}{disclosure}</li>;
     }
 
     return (
@@ -154,6 +178,7 @@ export function WorkIndex({ items }: WorkIndexProps) {
         transition={transitions.quick}
       >
         {row}
+        {disclosure}
       </motion.li>
     );
   };

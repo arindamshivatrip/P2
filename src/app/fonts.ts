@@ -16,12 +16,12 @@ export const neueRegrade = localFont({
   display: "swap",
   src: [
     {
-      path: "./fonts/neue-regrade/Neue Regrade Regular.otf",
+      path: "./fonts/neue-regrade/Neue Regrade Regular.woff2",
       weight: "400",
       style: "normal"
     },
     {
-      path: "./fonts/neue-regrade/Neue Regrade Regular Italic.otf",
+      path: "./fonts/neue-regrade/Neue Regrade Regular Italic.woff2",
       weight: "400",
       style: "italic"
     }

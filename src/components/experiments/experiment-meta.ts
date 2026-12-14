@@ -17,12 +17,11 @@ function formatSource(org?: string): string {
 }
 
 export function getExperimentMetaLine(project: Project): string {
-  // status lives on the stamp now — keep the meta line to provenance
   return `${project.meta.year} · ${formatSource(project.meta.org)}`;
 }
 
 // Honest lab vocabulary, derived from data — never hand-assigned per tile.
-export function getExperimentStamp(project: Project): string {
+export function getExperimentStatusLabel(project: Project): string {
   if (project.entryType === "hackathon") {
     return "game jam";
   }

@@ -45,11 +45,18 @@ export const agentTo3dui: Project = {
   thumbnail: cover,
   coverImage: cover,
   video: {
+    src: `${mediaPath}/palm-interaction.mp4`,
+    poster: `${mediaPath}/palm-interaction-poster.jpg`,
+    title: "Summoning Gemini with an open palm on XREAL Aura",
+    natural: true
+  },
+  previewVideo: {
     src: `${mediaPath}/thumbnail-loop.mp4`,
     poster: cover,
     controlPosition: "top-right",
     title: "Agent-to-3DUI animated cover"
   },
+  heroAward: "Innovation Award, Android Dev Summit 2026",
   relatedLinks: [
     { label: "Read my Android Dev Summit write-up", href: "/writing/android-dev-summit-2026" }
   ],
@@ -69,7 +76,7 @@ export const agentTo3dui: Project = {
           media: {
             kind: "video",
             src: `${mediaPath}/agent-to-3dui-demo.mp4`,
-            poster: `${mediaPath}/agent-to-3dui-demo.jpg`,
+            poster: `${mediaPath}/floor-chart-poster.jpg`,
             title: "One-minute walkthrough of Agent-to-3DUI on XREAL Aura",
             controls: true
           },

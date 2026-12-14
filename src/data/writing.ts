@@ -49,9 +49,9 @@ On the second day I joined the hackathon, which asked us to build an app around 
 
 When we started coming up with ideas for Android XR, my first thought was A2UI, short for Agent-to-User Interface. It lets an agent describe an interface the app can render from its own components. I wanted to see what that could look like in a spatial environment, where the app could put different tools around you in the room.
 
-I teamed up with Tejas Shroff and Horacio Torrendell to build Agent-to-3DUI on XREAL Aura. Open your palm and a glass orb appears. Say what you need, then close your fist to send the request. The app can put a teleprompter and a focus timer next to each other or use spreadsheet data to put a 3D bar chart on the floor.
+Tejas Shroff, Horacio Torrendell, and I built Agent-to-3DUI on XREAL Aura. I focused on the interaction design, from summoning the agent to exploring a chart on the floor. We were the only team to demo on Android XR hardware, and we won the Innovation Award.
 
-I focused on the interaction design and making the flow easy to use, from summoning the orb to sending a request and exploring the chart. We were the only team to demo on Android XR hardware, and we won the Innovation Award. The [Agent-to-3DUI case study](/work/agent-to-3dui) has the demo and goes into how we built it.
+[Watch the demo and read the Agent-to-3DUI case study](/work/agent-to-3dui).
 
 ## Picking up where you left off
 

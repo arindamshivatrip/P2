@@ -11,8 +11,7 @@ import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "CV",
-  description:
-    "Download Arindam Tripathi’s CV — creative technologist / XR — and alternate versions for applied AI, UX research, software engineering, and product management roles.",
+  description: cvPageContent.intro,
   path: "/cv"
 });
 

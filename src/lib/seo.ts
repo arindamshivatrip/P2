@@ -80,6 +80,17 @@ export function projectOgImage(
   return undefined;
 }
 
+export function projectMetadataDescription({ summary, oneLiner }: Pick<Project, "summary" | "oneLiner">): string {
+  const maxLength = 155;
+  if (summary.length <= maxLength) return summary;
+  if (oneLiner.length <= maxLength) return oneLiner;
+
+  const lead = oneLiner.slice(0, maxLength).match(/^(.+?)(?:[:;]|, with )/)?.[1];
+  if (lead) return `${lead}.`;
+
+  return `${oneLiner.slice(0, maxLength - 1).replace(/\s+\S*$/, "")}…`;
+}
+
 export function personJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -89,7 +100,7 @@ export function personJsonLd() {
     alternateName: siteMeta.name,
     url: siteMeta.url,
     email: contactContent.primaryCta.href.replace(/^mailto:/, ""),
-    jobTitle: "HCI graduate student and product systems builder",
+    jobTitle: siteMeta.jobTitle,
     description: siteMeta.description,
     image: absoluteUrl(siteMeta.portrait),
     sameAs: siteMeta.sameAs,
@@ -176,7 +187,7 @@ export function projectCreativeWorkJsonLd(project: Project) {
     "@id": `${pageUrl}#creative-work`,
     url: pageUrl,
     name: project.title,
-    description: project.summary,
+    description: projectMetadataDescription(project),
     contributor: contributors,
     temporalCoverage: project.meta.dateRange,
     ...(event ? { about: event } : {})

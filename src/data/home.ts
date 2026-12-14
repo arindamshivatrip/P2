@@ -3,6 +3,7 @@ export const homeHeader = {
 };
 
 export const heroContent = {
+  headlineSubject: "XR experiences.",
   supporting:
     "I'm a creative technologist working in XR and spatial computing — building on real, sometimes unreleased hardware, and using HCI research to test what actually works for people.",
   primaryCta: "Start a conversation"
@@ -45,7 +46,12 @@ export const projectsContent = {
 
 export const lensesContent = {
   headingLineOne: "The work changes.",
-  headingLineTwo: "The throughline doesn't."
+  headingLineTwo: "The throughline doesn't.",
+  experiment: {
+    title: "SnaPT",
+    href: "/experiments/snapt",
+    description: "a browser extension I built to keep long ChatGPT conversations responsive"
+  }
 };
 
 export type LensStatementSegment = {

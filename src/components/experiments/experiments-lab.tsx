@@ -4,7 +4,7 @@ import type { LabItem } from "@/components/experiments/experiment-card";
 import { ExperimentsCanvas } from "@/components/experiments/experiments-canvas";
 import {
   getExperimentMetaLine,
-  getExperimentStamp
+  getExperimentStatusLabel
 } from "@/components/experiments/experiment-meta";
 import { getProjectDestinationHref, getVisibleProjectsBySection } from "@/data/projects";
 import { getProjectAssetAvailability } from "@/lib/project-assets.server";
@@ -29,7 +29,7 @@ export async function ExperimentsLab() {
         title: project.title,
         oneLiner: project.oneLiner,
         metaLine: getExperimentMetaLine(project),
-        stamp: getExperimentStamp(project),
+        statusLabel: getExperimentStatusLabel(project),
         tech: project.tech.slice(0, 3),
         cover
       };

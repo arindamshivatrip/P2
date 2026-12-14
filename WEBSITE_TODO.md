@@ -1,4 +1,4 @@
-# Website To-Do · Updated 11 December 2026
+# Website To-Do · Updated 14 December 2026
 _Backlog from the 24 Nov 2026 live-site audit, recruiter review, and the follow-up Unslop review of the published site._
 _Full evidence, scores and screenshots: [Claude outputs/portfolio-audit-2026-11-24/REPORT.md](Claude%20outputs/portfolio-audit-2026-11-24/REPORT.md)._
 _Hallmark findings use the F and D identifiers from the [26 Nov 2026 audit](audit/portfolio-2026-11-26/README.md)._
@@ -6,7 +6,7 @@ _Hallmark findings use the F and D identifiers from the [26 Nov 2026 audit](audi
 **Target roles:** XR engineering · creative technology · UX engineering · human-centered AI.
 **The one-line problem:** the site's flow says "generalist with some XR", but the applications say "XR and creative tech". Lead with XR, show proof, and cut the dilution.
 
-The [December audit and verification](audit/portfolio-2026-12-11/REPORT.md) covers the deployed fixes in `85ed17a` and the [playback and logo follow-up](audit/portfolio-2026-12-11/REPORT.md#follow-up-fixes--11-december-2026) in `5100275`. The owner retained the visitor counter’s +300 offset. No change to the displayed total is planned.
+The [December audit and verification](audit/portfolio-2026-12-11/REPORT.md) covers the deployed fixes in `85ed17a` and the [playback and logo follow-up](audit/portfolio-2026-12-11/REPORT.md#follow-up-fixes--11-december-2026) in `5100275`. Ari retained the visitor counter’s +300 displayed-total offset. This pass records work through 14 Dec; production checks for the latest changes remain pending.
 
 ## P1 · Do first
 
@@ -14,16 +14,19 @@ Fix failures on the primary visitor path, put evidence on the flagship’s first
 
 ### 1. Make the first visit reliable
 
-- [ ] **Reframed first paint.** The hero now has a static poster. Re-measure LCP with slow scripts against the 24 Nov baseline of 6.2 s render delay.
+- [x] **Reframed first paint measured (14 Dec).** Lighthouse 13.6 measured a 5.7 s mobile LCP under DevTools throttling at 300 ms request latency, 1.5 Mbps download and 4× CPU, with 22 ms element render delay. A standard mobile run measured 5.2 s LCP and 316 ms render delay. The original 6.2 s render delay came from a different November setup, so compare the traces before attributing the difference.
 
 ### 2. Make the strongest work easy to evaluate
 
-- [ ] **Agent-to-3DUI first screen (D4).** The cover loop and walkthrough poster both lead with the project name. Lead with a real frame of the palm interaction or floor chart and put the contribution and award beside it. Keep the demo playable from the Overview.
-- [ ] **Homepage path to work (D1).** Add a quiet direct link from the hero to Selected Work or a flagship case study. Keep the orange rule and contact action.
+- [x] **Agent-to-3DUI first screen (D4, 14 Dec).** The case study leads with real XREAL Aura palm-interaction footage, with role and award beside it. Overview keeps the full demo playable and uses a real floor-chart frame. New cuts are taken from footage already published on the site.
+- [x] **Homepage path to work (D1, 14 Dec).** The hero links to Selected Work and retains the contact action and orange rule.
 
 ### 3. Check the first batch
 
-- [ ] Re-run Lighthouse mobile on Reframed and About after their media fixes. Their 24 Nov baseline performance scores were 53 and 66. Recheck Home on the published build when the first-paint changes go live.
+- [x] Re-ran Lighthouse 13.6 mobile against the published site on 14 Dec. Scores and LCP were Reframed 77 / 5.2 s, About 72 / 5.2 s, and Home 83 / 4.5 s. Home TBT was 130 ms. This single lab sample did not reproduce the historical 6.1 s homepage task. Results are from the pre-change published build.
+- [x] **Local production preview (14 Dec).** The Home hero shortcut moves keyboard focus to Selected Work. At 390 px, the Work preview disclosure opens and the XR filter changes the result count from 18 to 7. Agent-to-3DUI fits at mobile and desktop widths, with the award beside the footage at 1440 px and a real poster and native playback controls in Overview.
+- [x] **Publishing checks on local production preview (14 Dec).** Agent-to-3DUI and Reframed agree across HTML and Open Graph metadata, CreativeWork JSON-LD, Work, Markdown and its `Link` header, sitemap, `llms.txt` and `llms-full.txt`, public search, and MCP.
+- [ ] Recheck Home, About, Reframed, and the changed pages on the production deployment after this batch ships. PageSpeed Insights returned HTTP 429, so field Core Web Vitals remain unavailable.
 
 ## P2 · Do next
 
@@ -31,28 +34,31 @@ With the first screens working, improve recruiter paths, case-study comprehensio
 
 ### 4. Clarify positioning and proof
 
-- [ ] **Homepage headline.** Bring XR, spatial computing, or building for glasses into the large headline so visitors see the specialization before reading the supporting copy. Preserve the editorial typography.
-- [ ] **One identity everywhere:** make `<title>`/OG match the hero ("Creative technologist, XR & spatial computing"). Currently "HCI, XR & Product Systems".
-- [ ] **Work index (D3).** Surface the role or outcome on the first two or three projects and make useful preview information reachable on focus and touch. Keep the editorial rows, filters, and announced result count.
-- [ ] **/cv:** show 2–3 public versions (XR/Creative Tech, Applied AI, maybe Software Engineering). Remove PM and UX Research from the public page and send them on request.
+- [x] **Homepage headline (14 Dec).** The large headline now names XR experiences and keeps the existing three-line editorial treatment.
+- [x] **One identity everywhere (14 Dec).** Site title, Open Graph description, and Twitter metadata now match the creative technologist, XR and spatial computing positioning.
+- [x] **Work index (D3, 14 Dec).** The first three rows show role and outcome with a keyboard- and touch-operable Preview disclosure. Project links, desktop previews, filters, and the announced result count remain in place.
+- [x] **/cv (14 Dec).** The public page and agent Markdown list XR / Creative Tech, Applied AI, and Software Engineering. Existing PM and UX Research PDF URLs still work directly and are not linked from the public list.
 - [x] **Reframed (D5, 14 Dec).** The floor-marker photo now sits next to the setup decision it explains (why sessions started at a marker, and why it was dropped).
-- [ ] **Aura Desk copy:** the Overview repeats bullet 1 of "What I did" word for word. Rewrite.
-- [ ] **L'Oréal copy:** replace "worked on / helped / contributed" with what you owned; define "+24% efficiency" or remove it.
-- [ ] **One hero-media rule for all case studies:** real capture if you own it, a typographic card if confidential, never a client logo.
-- [ ] **Human-centered AI story.** Make SnaPT easier to discover from Home and clarify how Ask Ari helps a visitor explore the work.
-- [ ] Refresh Ask Ari’s knowledge, starter questions, llms.txt, and MCP content as related case studies or positioning changes go live.
+- [ ] **Aura Desk copy deferred (14 Dec, at Ari’s request).** No rewrite or new media was added in this pass.
+- [x] **L’Oréal planning-suite copy (14 Dec).** The case study and Ask Ari name Ari’s role leading two developers and the suite’s rollout to 200+ analysts and planners in 10+ APAC markets. Removed the undefined 24% efficiency figure and replaced the client logo with an unbranded typographic cover.
+- [ ] **One hero-media rule for all case studies.** Continue reviewing older case studies for real capture when it can be shown and unbranded typographic covers for confidential work. The L’Oréal planning suite now uses the typographic cover.
+- [x] **Human-centered AI story (14 Dec).** Home links to SnaPT and describes its role. Ask Ari now introduces itself as a guide to Ari’s public portfolio and says what questions it can answer.
+- [x] Ask Ari’s factual Agent-to-3DUI material already matches the existing public demo footage, role, and award. Home-facing portfolio discovery copy is updated.
+- [ ] Keep project knowledge, starter questions, `llms.txt`, and MCP content synchronized when case-study facts change.
 
 ### 5. Fix deeper accessibility and measured performance
 
-- [ ] **Counter accessibility.** Recheck the populated footer with a screen reader. The November audit flagged the label on the paragraph. The December scan intercepted the counter request. Keep the displayed numbers unchanged.
-- [ ] **About accessible names.** Fix the label-content mismatch on the polaroid buttons and the rotating “directs attention” chip, which the earlier audit found was announced as “affects well-being.”
-- [ ] **Project graphic contrast (F5).** Improve the small `Faster` label, which measures 2.85:1, or express the comparison in the caption if the overlay is decorative.
-- [ ] Default About's "sound: on" to off.
+- [x] **Counter accessibility markup (14 Dec).** Populated counts are now exposed as one plain screen-reader text string; animated number groups are hidden from assistive technology. Displayed values are unchanged, including the accepted +300 total offset.
+- [ ] Verify the populated counter with NVDA. The December audit scan did not reach the live counter.
+- [x] **About accessible names (14 Dec).** Polaroid buttons reference their visible caption and note, and the rotating phrase is also its control’s accessible name.
+- [x] **Project graphic contrast (F5, 14 Dec).** The ShopeePay `Faster` label now measures 5.79:1 against its background.
+- [x] About interaction sound starts muted in the local production preview (14 Dec).
 - [x] **Reframed media (14 Dec).** New 1.2 MB hero loop without captions (was 3.7 MB). At 390 px only the hero clip loads up front; inline clips load on scroll. Unused clips and photos removed.
-- [ ] Check whether prioritizing the About portrait or Reframed poster improves LCP in the trace. Apply high fetch priority where it helps.
-- [ ] Long cache for `/images/projects/**` (`thumbnail-loop.mp4` is 3 MB with `max-age=0`).
-- [ ] Convert the two `.otf` display fonts to WOFF2.
-- [ ] A manual NVDA pass through the Experiments bench and the Messages wall.
+- [x] **About portrait (14 Dec).** The pixel effect works with the loaded portrait, which requests high fetch priority. Local Lighthouse recorded one optimized portrait request (141,454 bytes). The live build also requests the 482,580-byte original. Live and preview LCP came from different hosts. Post-deployment LCP is still pending.
+- [ ] Compare post-deployment LCP for About and Reframed to confirm whether image priority improves the result.
+- [x] The local production response for project media returned a seven-day cache header (`max-age=604800`). Verify the deployed header after release.
+- [x] Converted the two active Neue Regrade Regular OTFs to WOFF2 (14 Dec). Font names, units per em, and glyph sets match. Files dropped from 33,044 to 19,000 bytes and 35,036 to 20,688 bytes. Source OTFs remain available.
+- [ ] Manual NVDA review of the populated visitor counter, Experiments bench, and Messages wall.
 - [ ] Triage remaining Hallmark text-overlap and content-parity reports outside the verified Home project list.
 - [ ] Field Core Web Vitals (PageSpeed or Search Console). The PSI quota was exhausted during the audit.
 - [ ] **Historical live homepage blocking.** The 24 Nov live audit recorded a 6.1 s unattributed main-thread task and 6,870 ms mobile TBT. The current local production trace did not reproduce it. Check the published build and retain a trace if it recurs.
@@ -63,15 +69,15 @@ These changes can follow the accessibility, performance, and project-evidence wo
 
 ### 6. Refine secondary pages and site details
 
-- [ ] **Work tiers.** Review whether the “More work” split still helps with XR projects already first. Consider “Earlier work” if that describes the group accurately.
+- [x] **Work tiers reviewed (14 Dec).** “More work” still fits the mix of recent and earlier projects.
 - [ ] **Curate earlier XR work.** Add media to ShooT IT, VR Heatstroke, Niantic Spatial AR, and Pico VR Flight, or present them together where a short entry is enough.
-- [ ] **Writing (D7).** Shorten the Agent-to-3DUI walkthrough in the summit article and make the case-study link easy to spot. Preserve the article’s distinct material on foldables, accessibility, and continuing a task across devices. Keep the index simple while it contains one article.
-- [ ] **About, Contact, CV, and Messages (D10).** Ground About’s headline and object notes in the work and make inline interactions recognizable. Keep Contact and CV easy to reach after reading a case study, with Messages as a personal layer.
-- [ ] **Ask Ari drawer (D9).** Replace the sparkle and “Hey, ask me anything” greeting with a plain, portfolio-specific entry point. Add one short line about what it can answer near the existing starter questions and keep reply status and errors near the composer. Check that opening the drawer on narrower desktops leaves the wordmark and navigation readable.
-- [ ] **Experiments (D8).** Keep the lab tone and honest status names. Reduce repetitive stamps, tracked caps, shadows, and open arrows. Feature SnaPT or another real exhibit.
+- [x] **Writing (D7, 14 Dec).** Shortened the repeated demo recap and gave the Agent-to-3DUI case-study link its own line. The article’s distinct foldables and accessibility content remains.
+- [ ] **About, Contact, CV, and Messages (D10).** The Work case-study footer now links to CV beside Contact. Remaining work covers About’s headline and object notes, discoverable inline interactions, and the Messages page.
+- [x] **Ask Ari drawer (D9, 14 Dec).** Replaced the sparkle and generic greeting with a portfolio-specific opener, added guidance near the starters, moved reply status and errors beside the composer, and extended the compact header treatment while the drawer is open. Opening the drawer focuses the composer in the local production preview.
+- [x] **Experiments (D8, 14 Dec).** SnaPT remains the first exhibit. Cards now have one clear project link with quieter metadata and reduced card chrome. The mobile production preview shows one visible SnaPT link.
 - [ ] **Shared labels, tokens, and motion (D11).** Align caption and status styles across Writing, Work, and Experiments. Review shared color literals by role. Preserve the existing reduced-motion posters.
 - [ ] **Messages moderation.** Review low-signal posts.
-- [ ] Trim case-study meta descriptions to about 155 chars (currently 213–561).
+- [x] Work and Experiments detail pages now use concise registry-backed descriptions for HTML, social previews, and CreativeWork JSON-LD. The longer visible case-study summaries remain in place.
 - [ ] **Optional response headers.** Framing protection is deployed. Review a broader CSP, site-wide `X-Content-Type-Options` and `Referrer-Policy`. Drawing responses already use `nosniff`.
 
 ## Waiting on evidence or scope
@@ -82,8 +88,8 @@ Start collecting inputs alongside P1. Bring cleared flagship visuals into the ne
 
 - [ ] **LIGHT Helmets internship visuals.** Gather assets cleared for publication for the hero and figures below.
 - [ ] **LIGHT Helmets hero and figures (D6).** Lead with a cleared before-and-after head/helmet mesh showing the change from 141 penetrating points to zero. Add a seven-stage pipeline diagram and an ARCore scanner screenshot if available. Use a typographic hero if the project assets cannot be published.
-- [ ] **Aura Desk: add real capture (D6).** Lead with a cleared image or short clip of a widget anchored to the desk. A photo of the glasses or a demo of an offline voice request can support it. Explain the device constraints and the limits on public material where applicable.
-- [ ] **Thesis.** Either its own case study or a major upgrade to Reframed. Current copy is a single line ("how spatial anchoring affects messaging and learning"). Needs: research question, method, study status, advisors (Prof. Ming Lin, Dr. Beth Bonsignore), and any results or exhibitions.
+- [ ] **Aura Desk media deferred (14 Dec, at Ari’s request).** Gather cleared material only when this case study returns to the active queue.
+- [ ] **Thesis.** No expansion is approved for public copy. Reframed’s current case study states only that it is the thesis basis and names the advisors, following the 14 Dec handoff. Revisit thesis details only when Ari supplies the scope and facts.
 
 For new projects, collect a pitch, date and context, team and role, technical decisions, outcome, public media, and links. The project content lives in `src/data/projects.ts` and the related About, CV, and Home data files.
 

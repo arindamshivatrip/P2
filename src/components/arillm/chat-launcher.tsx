@@ -23,16 +23,15 @@ export function ChatLauncher({ variant }: ChatLauncherProps) {
     return (
       <button
         type="button"
-        aria-label={open ? "Close Ask Ari chat" : "Open Ask Ari chat"}
+        aria-label="Ask Ari about the portfolio"
         aria-expanded={open}
         aria-controls="arillm-panel"
         onClick={(event) => setOpen(!open, event.currentTarget)}
         className={cn(
-          "inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-md border border-border/65 px-3 font-body text-sm text-foreground/90 transition-colors hover:bg-surface md:hidden",
+          "inline-flex h-10 items-center whitespace-nowrap rounded-md border border-border/65 px-3 font-body text-sm text-foreground/90 transition-colors hover:bg-surface md:hidden",
           open && "border-accent/60 bg-surface"
         )}
       >
-        <SparkIcon className="h-3.5 w-3.5 text-accent" />
         Ask Ari
       </button>
     );
@@ -41,18 +40,18 @@ export function ChatLauncher({ variant }: ChatLauncherProps) {
   return (
     <button
       type="button"
+      aria-label="Ask Ari about the portfolio"
       aria-expanded={open}
       aria-controls="arillm-panel"
       aria-keyshortcuts="/ Control+K Meta+K"
-      title="Chat with an AI version of Ari (press /)"
+      title="Explore the portfolio with Ask Ari (press /)"
       onClick={(event) => setOpen(!open, event.currentTarget)}
       className={cn(
-        "group relative inline-flex items-center gap-1.5 whitespace-nowrap pb-1 font-body text-[0.9375rem] text-foreground/80 lg:text-base hover:text-foreground",
+        "relative inline-flex items-center whitespace-nowrap pb-1 font-body text-[0.9375rem] text-foreground/80 lg:text-base hover:text-foreground",
         // On desktop the open drawer's own "Ask Ari" header sits right beside this, so step aside.
         open && "text-foreground lg:hidden"
       )}
     >
-      <SparkIcon className="h-3.5 w-3.5 text-accent transition-transform duration-300 group-hover:rotate-45" />
       <span>Ask Ari</span>
       {open ? (
         <span aria-hidden="true" className="absolute -bottom-[2px] left-0 h-px w-full bg-accent" />

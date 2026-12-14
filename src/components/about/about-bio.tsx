@@ -16,6 +16,7 @@ import { interactionSounds, setSoundMuted } from "@/lib/interaction-sound";
 import { cn } from "@/lib/utils";
 
 const EASE = [0.22, 0.61, 0.36, 1] as const;
+const SOUND_PREFERENCE_KEY = "about-sound-enabled";
 
 const galleryByName = new Map(aboutGalleryItems.map((item) => [item.assetName, item] as const));
 
@@ -297,21 +298,18 @@ function Redaction({ reduced }: { reduced: boolean }) {
 // cycles slowly on its own; click freezes it and opens the detail clause for
 // whatever it is showing. Fixed width so the sentence never reflows.
 function BehaviorBoard({ reduced }: { reduced: boolean }) {
-  const [index, setIndex] = useState(0);
+  const [step, setStep] = useState(0);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
     if (reduced || open) {
       return;
     }
-    const timer = setInterval(
-      () => setIndex((value) => (value + 1) % aboutBehaviorBoard.length),
-      3800
-    );
+    const timer = setInterval(() => setStep((value) => value + 1), 3800);
     return () => clearInterval(timer);
   }, [reduced, open]);
 
-  const state = aboutBehaviorBoard[index];
+  const state = aboutBehaviorBoard[step % aboutBehaviorBoard.length];
 
   const handleClick = () => {
     interactionSounds.flap();
@@ -327,21 +325,17 @@ function BehaviorBoard({ reduced }: { reduced: boolean }) {
         onClick={handleClick}
         className="mx-[0.1em] inline-flex min-w-[12.5em] items-center justify-center rounded-[0.28rem] bg-foreground px-[0.55em] py-[0.14em] align-[0.08em] font-body text-[max(11px,0.62em)] uppercase tracking-[0.1em] text-background transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
-        <span className="sr-only">{state.phrase}</span>
-        <span aria-hidden="true" className="overflow-hidden [perspective:400px]">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span
-              key={state.phrase}
-              className="inline-block [backface-visibility:hidden]"
-              style={{ transformOrigin: "50% 100%" }}
-              initial={reduced ? { opacity: 0 } : { rotateX: -88, opacity: 0 }}
-              animate={reduced ? { opacity: 1 } : { rotateX: 0, opacity: 1 }}
-              exit={reduced ? { opacity: 0 } : { rotateX: 88, opacity: 0 }}
-              transition={{ duration: reduced ? 0.12 : 0.3, ease: EASE }}
-            >
-              {state.phrase}
-            </motion.span>
-          </AnimatePresence>
+        <span className="overflow-hidden [perspective:400px]">
+          <motion.span
+            key={state.phrase}
+            className="inline-block [backface-visibility:hidden]"
+            style={{ transformOrigin: "50% 100%" }}
+            initial={reduced || step === 0 ? false : { rotateX: -88, opacity: 0 }}
+            animate={{ rotateX: 0, opacity: 1 }}
+            transition={{ duration: 0.3, ease: EASE }}
+          >
+            {state.phrase}
+          </motion.span>
         </span>
       </button>
       <Clause open={open} reduced={reduced} id="bio-board-detail">
@@ -702,7 +696,28 @@ export function AboutBio() {
   const [openIds, setOpenIds] = useState<Set<string>>(new Set());
   const [personal, setPersonal] = useState<PersonalId | null>(null);
   const [photoIndex, setPhotoIndex] = useState(0);
-  const [soundOn, setSoundOn] = useState(true);
+  const [soundOn, setSoundOn] = useState(false);
+
+  useEffect(() => {
+    try {
+      const enabled = window.localStorage.getItem(SOUND_PREFERENCE_KEY) === "true";
+      setSoundMuted(!enabled);
+      setSoundOn(enabled);
+    } catch {
+      setSoundMuted(true);
+    }
+  }, []);
+
+  const toggleSound = () => {
+    const enabled = !soundOn;
+    setSoundMuted(!enabled);
+    setSoundOn(enabled);
+    try {
+      window.localStorage.setItem(SOUND_PREFERENCE_KEY, String(enabled));
+    } catch {
+      // The current page can still play sounds when storage is unavailable.
+    }
+  };
 
   // Ordinary phrase opens/closes are silent. Sound is reserved for the special
   // microinteractions (terminal, board, crossroads, intentional, overwhelming).
@@ -834,12 +849,7 @@ export function AboutBio() {
         <button
           type="button"
           aria-pressed={soundOn}
-          onClick={() =>
-            setSoundOn((value) => {
-              setSoundMuted(value);
-              return !value;
-            })
-          }
+          onClick={toggleSound}
           className="underline decoration-dotted underline-offset-2 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
         >
           sound: {soundOn ? "on" : "off"}

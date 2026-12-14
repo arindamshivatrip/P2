@@ -14,13 +14,16 @@ export const navItems: NavItem[] = [
   { href: "/cv", label: "CV" }
 ];
 
+const jobTitle = "Creative Technologist, XR & Spatial Computing";
+
 export const siteMeta = {
   url: "https://arindamtripathi.com",
   name: "Arindam Tripathi",
   formalName: "Arindam Shiva Tripathi",
-  title: "Arindam Tripathi — HCI, XR & Product Systems",
+  title: `Arindam Tripathi — ${jobTitle}`,
+  jobTitle,
   description:
-    "Portfolio of Arindam Tripathi, an HCI graduate student and builder working across XR, human-AI interaction, data-driven tools, and accessible product systems.",
+    "Portfolio of Arindam Tripathi, a creative technologist working in XR and spatial computing, using HCI research to test what works for people.",
   // Sitewide social-preview image, cropped to 1200x630.
   ogImage: "/images/about/capitol-og.jpg",
   ogImageAlt: "Arindam Tripathi",

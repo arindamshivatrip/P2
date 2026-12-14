@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { contactContent } from "@/data/contact";
-import { getProjectBySlug } from "@/data/projects";
+import { getProjectBySlug, getVisibleProjectsBySection } from "@/data/projects";
 import { siteMeta } from "@/data/site";
 import {
   aboutProfileJsonLd,
@@ -9,6 +9,7 @@ import {
   breadcrumbJsonLd,
   personJsonLd,
   projectCreativeWorkJsonLd,
+  projectMetadataDescription,
   websiteJsonLd
 } from "./seo";
 
@@ -67,7 +68,7 @@ test("project CreativeWork schema links Ari and includes published team and even
   assert.equal(schema["@id"], `${siteMeta.url}/work/piano-pal#creative-work`);
   assert.equal(schema.url, `${siteMeta.url}/work/piano-pal`);
   assert.equal(schema.name, pianoPal.title);
-  assert.equal(schema.description, pianoPal.summary);
+  assert.equal(schema.description, "An AR piano teacher on XREAL Aura glasses that turns a real keyboard into the lesson.");
   assert.equal(schema.temporalCoverage, pianoPal.meta.dateRange);
   assert.ok(contributors.some((contributor) => contributor["@id"] === `${siteMeta.url}/#person`));
   assert.ok(contributors.some((contributor) => contributor.name === "Jordan Muniz"));
@@ -94,6 +95,21 @@ test("non-event project schema omits event and retains the linked contributor", 
   assert.equal(schema.temporalCoverage, daybook.meta.dateRange);
   assert.deepEqual(schema.contributor, [{ "@id": `${siteMeta.url}/#person` }]);
   assert.equal("about" in schema, false);
+});
+
+test("public case study descriptions use concise copy from the project registry", () => {
+  for (const project of [...getVisibleProjectsBySection("work"), ...getVisibleProjectsBySection("experiments")]) {
+    const description = projectMetadataDescription(project);
+    assert.ok(description.length > 0 && description.length <= 155, project.slug);
+    assert.equal(projectCreativeWorkJsonLd(project).description, description);
+    if (project.summary.length <= 155) {
+      assert.equal(description, project.summary);
+    } else if (project.oneLiner.length <= 155) {
+      assert.equal(description, project.oneLiner);
+    } else {
+      assert.ok(project.oneLiner.startsWith(description.slice(0, -1)), project.slug);
+    }
+  }
 });
 
 test("article schema uses the published month and linked author and website", () => {

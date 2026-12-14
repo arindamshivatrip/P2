@@ -9,7 +9,7 @@ export const cvPageContent = {
   eyebrow: "Resume / CV",
   title: "CV",
   intro:
-    "A focused view of my work across AI systems, interaction design, and engineering.",
+    "Download my CV for creative technology and XR, applied AI, or software engineering.",
   primaryLabel: "Primary version",
   primaryTitle: "Creative Technologist / XR",
   primaryDescription:
@@ -34,24 +34,10 @@ export const cvVersions: CvVersion[] = [
     cta: "Download"
   },
   {
-    title: "UX Research / UX Analytics",
-    description:
-      "For mixed-methods research and insights roles.",
-    href: "/files/arindam-tripathi-ux-research-cv.pdf",
-    cta: "Download"
-  },
-  {
     title: "Software Engineering",
     description:
       "For shipping-focused software roles.",
     href: "/files/arindam-tripathi-software-product-engineering-cv.pdf",
-    cta: "Download"
-  },
-  {
-    title: "Product Management",
-    description:
-      "For APM roles — product decisions, stakeholder work, and metric-driven outcomes.",
-    href: "/files/arindam-tripathi-product-management-cv.pdf",
     cta: "Download"
   }
 ];

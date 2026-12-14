@@ -14,6 +14,7 @@ import {
   breadcrumbJsonLd,
   buildPageMetadata,
   projectCreativeWorkJsonLd,
+  projectMetadataDescription,
   projectOgImage
 } from "@/lib/seo";
 
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }: WorkDetailPageProps): Promise
 
   return buildPageMetadata({
     title: project.title,
-    description: project.summary,
+    description: projectMetadataDescription(project),
     path: getWorkDetailHref(project.slug),
     image,
     imageAlt: project.title

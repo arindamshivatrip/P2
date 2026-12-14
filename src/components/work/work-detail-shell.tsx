@@ -23,12 +23,17 @@ type WorkDetailShellProps = {
 export function WorkDetailFooter({ nextProject }: Pick<WorkDetailShellProps, "nextProject">) {
   return (
     <footer className="mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-border/55 pt-6">
-      <Link
-        href="/contact"
-        className="font-body text-sm text-text-secondary transition-colors hover:text-foreground"
-      >
-        Questions about this project? <span className="text-foreground underline decoration-accent underline-offset-[3px]">Get in touch</span>
-      </Link>
+      <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2 font-body text-sm">
+        <Link href="/contact" className="text-text-secondary transition-colors hover:text-foreground">
+          Questions about this project? <span className="text-foreground underline decoration-accent underline-offset-[3px]">Get in touch</span>
+        </Link>
+        <Link
+          href="/cv"
+          className="text-text-secondary underline decoration-border underline-offset-[3px] transition-colors hover:text-foreground hover:decoration-current"
+        >
+          View CV
+        </Link>
+      </div>
       {nextProject ? (
         <Link href={nextProject.href} className="group text-right">
           <span className="block font-body text-label uppercase text-text-muted">

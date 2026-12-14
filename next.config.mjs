@@ -9,6 +9,10 @@ const nextConfig = {
           { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" }
         ]
+      },
+      {
+        source: "/images/projects/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800" }]
       }
     ];
   },

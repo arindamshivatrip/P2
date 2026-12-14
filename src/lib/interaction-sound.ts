@@ -5,7 +5,7 @@
 // always optional: no interaction depends on hearing them.
 
 let context: AudioContext | null = null;
-let muted = false;
+let muted = true;
 let lastPlayedAt = 0;
 
 const THROTTLE_MS = 90;

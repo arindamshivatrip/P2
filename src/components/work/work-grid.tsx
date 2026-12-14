@@ -29,10 +29,12 @@ function getStatusLabel(project: Project): string {
 
 export async function WorkGrid({ section }: WorkGridProps) {
   const visible = getVisibleProjectsBySection(section);
+  const leadProjects = section === "work" ? visible.filter((project) => project.featured).slice(0, 3) : [];
 
   const items: WorkIndexItem[] = await Promise.all(
     visible.map(async (project) => {
       const availability = await getProjectAssetAvailability(project);
+      const cover = availability.coverImage ? project.coverImage : undefined;
       return {
         id: project.id,
         href: getProjectDestinationHref(project),
@@ -44,13 +46,18 @@ export async function WorkGrid({ section }: WorkGridProps) {
         categories: project.categories,
         featured: project.featured,
         fallbackGradient: getFallbackCoverImage(project, "standard"),
-        cover: availability.coverImage ? project.coverImage : undefined,
+        cover,
         video: availability.previewVideo
           ? project.previewVideo?.src
           : availability.video
             ? project.video?.src
             : undefined,
-        logo: project.logoTile
+        logo: project.logoTile,
+        leadPreview: leadProjects.includes(project) ? {
+          role: project.role,
+          summary: project.summary,
+          poster: availability.previewVideoPoster ? project.previewVideo?.poster : cover
+        } : undefined
       };
     })
   );

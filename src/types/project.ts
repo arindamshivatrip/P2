@@ -284,6 +284,7 @@ export interface Project {
   previewVideo?: ProjectVideo;
   // Captions the hero as Figure 1; `figures` then continue the numbering.
   heroCaption?: string;
+  heroAward?: string;
   figures?: ProjectFigure[];
   figuresTitle?: string;
   // A second figure section (e.g. event photos); numbering continues on.

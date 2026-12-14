@@ -583,47 +583,61 @@ export function ProjectDetailShell({
                 </div>
               ) : null}
 
-              {project.youtube ? (
-                <div className="mt-6">
+              <div className={project.heroAward ? "mt-6 grid gap-x-5 gap-y-3 sm:grid-cols-[minmax(0,1fr)_9.5rem] sm:items-start" : "mt-6"}>
+                {project.youtube ? (
                   <YouTubeEmbed id={project.youtube.id} title={project.youtube.title} poster={cover} />
-                </div>
-              ) : hasVideoAsset && project.video?.src && project.video.natural ? (
-                <figure className="mt-6">
-                  <MotionClip
-                    src={project.video.src}
-                    webm={project.video.webm}
-                    poster={project.video.poster}
-                    label={project.video.title}
-                  />
-                  {project.heroCaption ? <MediaCaption>{project.heroCaption}</MediaCaption> : null}
-                </figure>
-              ) : hasRealCover && !(hasVideoAsset && project.video?.src) ? (
-                // Image covers keep their own aspect ratio, so nothing is cropped at any width.
-                <figure className="mt-6">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    className="block h-auto w-full rounded-[0.95rem] bg-surface"
-                    src={cover}
-                    alt={project.heroCaption ?? ""}
-                  />
-                  {project.heroCaption ? <MediaCaption>{project.heroCaption}</MediaCaption> : null}
-                </figure>
-              ) : (
-              <div
-                className="relative mt-6 min-h-[280px] overflow-hidden rounded-[0.95rem] bg-cover bg-center md:min-h-[460px]"
-                style={{ backgroundImage: mediaBackground }}
-              >
-                {hasVideoAsset && project.video?.src ? (
-                  <ProjectCoverLoop video={project.video} title={project.title} />
+                ) : hasVideoAsset && project.video?.src && project.video.natural ? (
+                  <figure>
+                    <MotionClip
+                      src={project.video.src}
+                      webm={project.video.webm}
+                      poster={project.video.poster}
+                      label={project.video.title}
+                    />
+                    {project.heroCaption ? <MediaCaption>{project.heroCaption}</MediaCaption> : null}
+                  </figure>
+                ) : hasRealCover && !(hasVideoAsset && project.video?.src) ? (
+                  // Image covers keep their own aspect ratio, so nothing is cropped at any width.
+                  <figure>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      className="block h-auto w-full rounded-[0.95rem] bg-surface"
+                      src={cover}
+                      alt={project.heroCaption ?? ""}
+                    />
+                    {project.heroCaption ? <MediaCaption>{project.heroCaption}</MediaCaption> : null}
+                  </figure>
+                ) : (
+                  <div
+                    className="relative min-h-[280px] overflow-hidden rounded-[0.95rem] bg-cover bg-center md:min-h-[460px]"
+                    style={{ backgroundImage: mediaBackground }}
+                  >
+                    {hasVideoAsset && project.video?.src ? (
+                      <ProjectCoverLoop video={project.video} title={project.title} />
+                    ) : null}
+                  </div>
+                )}
+                {project.heroAward ? (
+                  <dl className="grid grid-cols-2 gap-4 border-t border-border/45 pt-3 font-body text-sm sm:grid-cols-1">
+                    <div>
+                      <dt className="text-label uppercase text-text-muted">Role</dt>
+                      <dd className="mt-1.5 text-foreground/88">{meta.role}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-label uppercase text-text-muted">Award</dt>
+                      <dd className="mt-1.5 text-foreground/88">{project.heroAward}</dd>
+                    </div>
+                  </dl>
                 ) : null}
               </div>
-              )}
 
               <dl className="mt-4 grid max-w-3xl gap-x-8 gap-y-4 border-t border-border/45 pt-3 font-body text-sm text-text-secondary sm:grid-cols-2">
-                <div>
-                  <dt className="text-label uppercase text-text-muted">Role</dt>
-                  <dd className="mt-1.5 text-foreground/88">{meta.role}</dd>
-                </div>
+                {project.heroAward ? null : (
+                  <div>
+                    <dt className="text-label uppercase text-text-muted">Role</dt>
+                    <dd className="mt-1.5 text-foreground/88">{meta.role}</dd>
+                  </div>
+                )}
                 <div>
                   <dt className="text-label uppercase text-text-muted">Team</dt>
                   <dd className="mt-1.5 text-foreground/88">{meta.team}</dd>

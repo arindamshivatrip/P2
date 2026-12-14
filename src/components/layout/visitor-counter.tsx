@@ -133,17 +133,15 @@ export function VisitorCounter() {
   if (!counts) return <div aria-hidden="true" className="h-6" />;
 
   return (
-    <p
-      className="flex flex-wrap items-center gap-x-4 gap-y-2 font-body text-caption text-text-muted"
-      aria-label={`${counts.total} visitors so far, ${counts.online} here now`}
-    >
-      <span className="inline-flex items-center gap-2">
+    <p className="flex flex-wrap items-center gap-x-4 gap-y-2 font-body text-caption text-text-muted">
+      <span className="sr-only">{counts.total} visitors so far, {counts.online} here now</span>
+      <span aria-hidden="true" className="inline-flex items-center gap-2">
         <FlapNumber value={counts.total} minDigits={4} />
-        <span aria-hidden="true">visitors so far</span>
+        <span>visitors so far</span>
       </span>
-      <span className="inline-flex items-center gap-2">
+      <span aria-hidden="true" className="inline-flex items-center gap-2">
         <FlapNumber value={counts.online} minDigits={2} />
-        <span aria-hidden="true">here now</span>
+        <span>here now</span>
       </span>
     </p>
   );

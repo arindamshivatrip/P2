@@ -69,7 +69,9 @@ export async function HomeSelectedProjectsSection() {
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2 max-md:[&_[data-motion-reveal]]:!transform-none max-md:[&_[data-motion-reveal]]:!opacity-100">
           <Reveal>
-            <DisplayHeading as="h2">{projectsContent.title}</DisplayHeading>
+            <DisplayHeading as="h2" id="selected-work" tabIndex={-1} className="scroll-mt-24">
+              {projectsContent.title}
+            </DisplayHeading>
           </Reveal>
           <Reveal delay={0.04}>
             <Link

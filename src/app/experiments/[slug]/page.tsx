@@ -13,6 +13,7 @@ import {
   breadcrumbJsonLd,
   buildPageMetadata,
   projectCreativeWorkJsonLd,
+  projectMetadataDescription,
   projectOgImage
 } from "@/lib/seo";
 import type { Project } from "@/types/project";
@@ -71,7 +72,7 @@ export async function generateMetadata({
 
   return buildPageMetadata({
     title: project.title,
-    description: project.summary,
+    description: projectMetadataDescription(project),
     path: getExperimentDetailHref(project.slug),
     image,
     imageAlt: project.title

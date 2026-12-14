@@ -1,7 +1,7 @@
 import { aboutJourney, aboutDomainReveals, aboutXrProject } from "@/data/about";
 import { contactContent } from "@/data/contact";
 import { cvPageContent, cvVersions } from "@/data/cv";
-import { footerContent, heroContent } from "@/data/home";
+import { footerContent, heroContent, lensesContent } from "@/data/home";
 import {
   experimentProjects,
   getExperimentDetailHref,
@@ -155,8 +155,11 @@ const contactBlock = join(
 ).trimEnd();
 
 export function renderHome(): string {
+  const { experiment } = lensesContent;
+
   return join(
     `# ${siteMeta.formalName}`,
+    `I design and build ${heroContent.headlineSubject}`,
     `> ${heroContent.supporting}`,
     `**Availability:** ${footerContent.availability}.`,
     `See [all work and case studies](${abs("/work")}) for the full project list.`,
@@ -164,6 +167,7 @@ export function renderHome(): string {
     getHomeFeaturedProjects().map(projectLine).join("\n"),
     "## More",
     [
+      `- [${experiment.title}](${abs(experiment.href)}) is ${experiment.description}.`,
       `- [Experiments](${abs("/experiments")})`,
       `- [Writing](${abs("/writing")})`,
       `- [About](${abs("/about")})`,
@@ -317,7 +321,7 @@ export function renderLlmsTxt(): string {
     [
       `- [Selected work](${abs("/")}): start here for a quick read on fit; lists the strongest projects`,
       `- [All work](${abs("/work")}): the complete work index, including projects outside the homepage selection`,
-      `- [CV](${abs("/cv")}): use when you need dates, education, and a PDF resume, with versions for XR, applied AI, UX research, software engineering, and product roles`,
+      `- [CV](${abs("/cv")}): use when you need dates, education, and a PDF resume. Public versions: ${[cvPageContent.primaryTitle, ...cvVersions.map((version) => version.title)].join(", ")}`,
       `- [Contact](${abs("/contact")}): use when a role matches; email is the preferred channel`
     ].join("\n"),
     "## Work",

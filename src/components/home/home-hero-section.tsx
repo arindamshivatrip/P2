@@ -27,7 +27,7 @@ export function HomeHeroSection() {
                   I <span className="font-serif italic text-accent-strong">design</span> and{" "}
                   <span className="font-serif italic text-accent-strong">build</span>
                 </span>,
-                <span key="line-3">systems for people.</span>
+                <span key="line-3">{heroContent.headlineSubject}</span>
               ]}
             />
           </DisplayHeading>
@@ -47,10 +47,16 @@ export function HomeHeroSection() {
           </Reveal>
 
           <Reveal delay={0.5}>
-            <div data-hero-protect="cta" className="mt-8">
+            <div data-hero-protect="cta" className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2">
               <Button asChild className="whitespace-nowrap">
                 <Link href="/contact">{heroContent.primaryCta}</Link>
               </Button>
+              <a
+                href="#selected-work"
+                className="inline-flex min-h-10 items-center font-body text-sm text-text-secondary underline decoration-border underline-offset-4 hover:text-foreground hover:decoration-current"
+              >
+                See selected work
+              </a>
             </div>
           </Reveal>
         </div>

@@ -41,71 +41,41 @@ const STUD_STYLE: CSSProperties = {
 
 // One-time pixelation: draw the same crop the visitor sees into a tiny canvas
 // (each canvas pixel = one block), then let CSS upscale it crisp.
-function usePixelatedPortrait(src: string): string | null {
-  const [dataUrl, setDataUrl] = useState<string | null>(null);
+function pixelatePortrait(image: HTMLImageElement): string | null {
+  const imageWidth = image.naturalWidth;
+  const imageHeight = image.naturalHeight;
+  if (!imageWidth || !imageHeight) return null;
 
-  useEffect(() => {
-    let cancelled = false;
-    const image = new window.Image();
-    image.decoding = "async";
-    image.src = src;
-    image.onload = () => {
-      if (cancelled) {
-        return;
-      }
-      const iw = image.naturalWidth;
-      const ih = image.naturalHeight;
-      // Reproduce the base layer's CSS exactly: object-fit cover places the
-      // image at a scale s0 with an offset given by object-position, and the
-      // ZOOM transform then magnifies about the frame's center. Nominal
-      // frame units cancel out; only the 4:5 aspect matters.
-      const frameW = 800;
-      const frameH = 1000;
-      const s0 = Math.max(frameW / iw, frameH / ih);
-      const offX = (frameW - iw * s0) * ANCHOR_X;
-      const offY = (frameH - ih * s0) * ANCHOR_Y;
-      // the region of the (pre-transform) frame visible after scaling about center
-      const visW = frameW / ZOOM;
-      const visH = frameH / ZOOM;
-      const x0 = (frameW - visW) / 2;
-      const y0 = (frameH - visH) / 2;
-      // map that region back into source-image pixels
-      const sx = (x0 - offX) / s0;
-      const sy = (y0 - offY) / s0;
-      const sw = visW / s0;
-      const sh = visH / s0;
+  // Match the base image's crop from object-fit and object-position.
+  const scale = Math.max(COLS / imageWidth, ROWS / imageHeight);
+  const width = COLS / (scale * ZOOM);
+  const height = ROWS / (scale * ZOOM);
+  const x = (imageWidth - width) * ANCHOR_X;
+  const y = (imageHeight - height) * ANCHOR_Y;
 
-      const canvas = document.createElement("canvas");
-      canvas.width = COLS;
-      canvas.height = ROWS;
-      const context = canvas.getContext("2d");
-      if (!context) {
-        return;
-      }
-      context.imageSmoothingEnabled = true;
-      context.drawImage(image, sx, sy, sw, sh, 0, 0, COLS, ROWS);
-      setDataUrl(canvas.toDataURL());
-    };
-    return () => {
-      cancelled = true;
-    };
-  }, [src]);
+  const canvas = document.createElement("canvas");
+  canvas.width = COLS;
+  canvas.height = ROWS;
+  const context = canvas.getContext("2d");
+  if (!context) return null;
 
-  return dataUrl;
+  context.imageSmoothingEnabled = true;
+  context.drawImage(image, x, y, width, height, 0, 0, COLS, ROWS);
+  return canvas.toDataURL();
 }
 
 // Live-action portrait that reveals a block/pixel translation of itself.
 // Desktop hover shows the block layer through a cursor-following circular
 // window; keyboard focus and mobile tap reveal the full block portrait.
 // Reduced motion: no moving mask, instant full-layer fade. The block layer is
-// produced once on mount (a 56×70 canvas draw), so there is no per-frame work.
+// drawn from the displayed image after it loads, with no per-frame work.
 export function PortraitPixel({ src, alt }: PortraitPixelProps) {
   const prefersReducedMotion = useReducedMotion();
   const [finePointer, setFinePointer] = useState(false);
   const [active, setActive] = useState(false);
   const [full, setFull] = useState(false);
   const frameRef = useRef<HTMLButtonElement>(null);
-  const pixelUrl = usePixelatedPortrait(src);
+  const [pixelUrl, setPixelUrl] = useState<string | null>(null);
 
   useEffect(() => {
     const query = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -184,6 +154,8 @@ export function PortraitPixel({ src, alt }: PortraitPixelProps) {
         sizes={IMAGE_SIZES}
         quality={95}
         priority
+        fetchPriority="high"
+        onLoad={(event) => setPixelUrl(pixelatePortrait(event.currentTarget))}
         className="object-cover object-center"
       />
 

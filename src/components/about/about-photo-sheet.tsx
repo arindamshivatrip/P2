@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { cn } from "@/lib/utils";
 import type { AboutGalleryItem } from "@/data/about";
 
@@ -21,6 +21,7 @@ const OFFSETS = ["md:mt-0", "md:mt-10", "md:mt-3", "md:mt-12", "md:mt-1", "md:mt
 // screen readers always reach it and keyboard focus always surfaces it. Motion
 // path is a CSS 3D flip; reduced motion swaps to a plain opacity reveal.
 function Polaroid({ item, rotation }: { item: AboutGalleryItem; rotation: number }) {
+  const id = useId();
   const prefersReducedMotion = useReducedMotion();
   const [finePointer, setFinePointer] = useState(false);
   // Hover, keyboard focus, and tap are tracked separately so they never fight:
@@ -50,7 +51,8 @@ function Polaroid({ item, rotation }: { item: AboutGalleryItem; rotation: number
           <button
             type="button"
             aria-expanded={revealed}
-            aria-label={`${item.caption} — reveal note`}
+            aria-labelledby={`${id}-caption`}
+            aria-describedby={`${id}-note`}
             onPointerEnter={finePointer ? () => setHovered(true) : undefined}
             onPointerLeave={finePointer ? () => setHovered(false) : undefined}
             onFocus={finePointer ? () => setFocused(true) : undefined}
@@ -92,14 +94,14 @@ function Polaroid({ item, rotation }: { item: AboutGalleryItem; rotation: number
                     : "[transform:rotateY(180deg)] [backface-visibility:hidden]"
                 )}
               >
-                <span className="font-body text-[0.95rem] leading-relaxed text-text-secondary">
+                <span id={`${id}-note`} className="font-body text-[0.95rem] leading-relaxed text-text-secondary">
                   {item.note}
                 </span>
               </div>
             </div>
           </button>
 
-          <figcaption className="px-1 pb-3 pt-3 text-center font-body text-caption tracking-[0.02em] text-text-secondary">
+          <figcaption id={`${id}-caption`} className="px-1 pb-3 pt-3 text-center font-body text-caption tracking-[0.02em] text-text-secondary">
             {item.caption}
           </figcaption>
         </div>

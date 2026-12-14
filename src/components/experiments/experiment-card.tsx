@@ -7,7 +7,7 @@ export type LabItem = {
   title: string;
   oneLiner: string;
   metaLine: string;
-  stamp: string;
+  statusLabel: string;
   tech: string[];
   cover?: string;
 };
@@ -33,13 +33,14 @@ export function ExperimentCard({
   return (
     <article
       className={cn(
-        "rounded-[0.85rem] border border-border/60 p-4 shadow-card",
+        "rounded-[0.85rem] border border-border/60 p-4",
+        featured && "shadow-card",
         paperTints[tint % paperTints.length],
         className
       )}
     >
-      <p className="font-body text-label-xs uppercase text-text-secondary">
-        {item.metaLine} · {item.stamp}
+      <p className="font-body text-xs text-text-secondary">
+        {item.metaLine} · {item.statusLabel}
       </p>
 
       {featured && item.cover ? (
@@ -54,7 +55,7 @@ export function ExperimentCard({
         <Link
           href={item.href}
           draggable={false}
-          className="transition-colors hover:text-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+          className="underline decoration-border underline-offset-4 transition-colors hover:text-accent-strong hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
           onFocus={onLinkFocus}
         >
           {item.title}
@@ -63,20 +64,11 @@ export function ExperimentCard({
 
       <p className="mt-2 font-body text-sm leading-relaxed text-text-secondary">{item.oneLiner}</p>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-        <span className="font-body text-label-xs uppercase text-text-secondary">
+      {item.tech.length ? (
+        <p className="mt-3 font-body text-xs text-text-secondary">
           {item.tech.join(" · ")}
-        </span>
-        <Link
-          href={item.href}
-          draggable={false}
-          tabIndex={-1}
-          aria-hidden="true"
-          className="font-body text-label-lg uppercase text-foreground"
-        >
-          Open <span className="text-accent-strong">→</span>
-        </Link>
-      </div>
+        </p>
+      ) : null}
     </article>
   );
 }

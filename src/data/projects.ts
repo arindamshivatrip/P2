@@ -23,9 +23,9 @@ export const projects: Project[] = [
     slug: "loreal-ml-planning-suite",
     title: "ML Planning Suite for APAC Markets",
     oneLiner:
-      "A decision-support tool suite for promotion planning, used by 200+ commercial users across APAC markets.",
+      "ML-backed promotion-planning tools used by 200+ analysts and planners across 10+ APAC markets.",
     summary:
-      "At L’Oréal, I worked on ML-backed planning tools and analytics interfaces that helped commercial teams make faster, more consistent planning decisions across multiple APAC markets. The public version focuses on scope, contribution, and outcomes rather than internal product details.",
+      "At L’Oréal Singapore, I led two developers building ML-backed promotion-planning tools from proof of concept through production. The suite served 200+ analysts and planners across 10+ APAC markets.",
     section: "work",
     visibility: "confidential-summary",
     entryType: "professional",
@@ -46,7 +46,7 @@ export const projects: Project[] = [
       focusValue: ["ML systems", "Decision support", "Analytics interfaces", "Workflow design"]
     },
     categories: ["AI Systems", "Engineering", "Data", "Interaction Design", "Analytics"],
-    tech: ["ML", "Analytics Interfaces", "Dashboards", "Agile"],
+    tech: ["Python", "SQL", "React", "ML", "Dashboards"],
     tags: ["Enterprise", "Decision Support"],
     featured: false,
     priority: 9,
@@ -55,25 +55,21 @@ export const projects: Project[] = [
     caseStudyDepth: "light",
     visible: true,
     themeKey: "AI",
-    thumbnail: "/images/projects/loreal-ml-planning-suite/thumbnail.jpg",
-    coverImage: "/images/projects/loreal-ml-planning-suite/cover.jpg",
     logoTile: {
-      motion: "dashboard",
-      src: "/images/logos/loreal-wordmark.png",
-      alt: "L'Oréal",
-      wordmark: "L'ORÉAL",
-      background: "linear-gradient(160deg, #fcf8f3 0%, #f4ede6 100%)"
+      alt: "ML Planning Suite for APAC Markets",
+      wordmark: "ML Planning Suite",
+      background: "linear-gradient(160deg, #fcf8f3 0%, #f4ede6 100%)",
+      foreground: "#1f1f1f"
     },
     tileMediaAspect: "widescreen-16-9",
     highlights: [
-      "Worked on ML-backed promotion planning tools for regional business users.",
-      "Helped translate stakeholder requirements into workflows and analytics interfaces.",
-      "Contributed to self-serve systems that reduced dependency on central data teams."
+      "Wrote product requirements and ran sprint planning for the suite.",
+      "Piloted dashboard layouts in individual markets and used stakeholder feedback to refine navigation.",
+      "Implemented metric calculations and standardized reporting and data validation across markets."
     ],
     metrics: [
       { label: "Users", value: "200+" },
-      { label: "Markets", value: "10+ APAC" },
-      { label: "Efficiency", value: "+24%" }
+      { label: "Markets", value: "10+ APAC" }
     ],
     nda: {
       isRestricted: true,
