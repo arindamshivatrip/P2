@@ -18,6 +18,7 @@ import { ReframedRecognition, ReframedWandCheck } from "@/components/projects/re
 import { LightHelmetsPipeline } from "@/components/projects/light-helmets-pipeline";
 import { LightHelmetsModel } from "@/components/projects/light-helmets-model";
 import { LightHelmetsLandmarks } from "@/components/projects/light-helmets-landmarks";
+import { LightHelmetsStations } from "@/components/projects/light-helmets-stations";
 import { SystemMap } from "@/components/projects/system-map";
 import { getProjectCoverSrc } from "@/data/projects";
 import { getFallbackCoverImage } from "@/components/work/tile-media";
@@ -405,7 +406,8 @@ function ProjectDetailSectionBlock({ section }: { section: ProjectDetailSection 
     section.type === "reframed-recognition" ||
     section.type === "light-helmets-pipeline" ||
     section.type === "light-helmets-model" ||
-    section.type === "light-helmets-landmarks"
+    section.type === "light-helmets-landmarks" ||
+    section.type === "light-helmets-stations"
   ) {
     return (
       <section id={section.id} className="scroll-mt-24 border-t border-border/40 pt-8">
@@ -424,6 +426,7 @@ function ProjectDetailSectionBlock({ section }: { section: ProjectDetailSection 
         {section.type === "reframed-recognition" ? <ReframedWandCheck /> : null}
         {section.type === "light-helmets-model" ? <LightHelmetsModel /> : null}
         {section.type === "light-helmets-landmarks" ? <LightHelmetsLandmarks /> : null}
+        {section.type === "light-helmets-stations" ? <LightHelmetsStations /> : null}
         {section.caption ? <MediaCaption as="p">{section.caption}</MediaCaption> : null}
       </section>
     );

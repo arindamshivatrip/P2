@@ -138,6 +138,19 @@ These apply to every page.
 - **Diagrams stack on narrow screens.** Keep the wide SVG at `md` and up, with a stacked version below it, so phones never scroll sideways. See `reframed-diagrams.tsx`, `architecture-diagram.tsx` and `trove-pipeline.tsx`.
 - **Keep Ask Ari in step with the page** (`content/ari.md`): show order, what changed after each show, status. Run `npm.cmd test` before pushing, because the publishing test reads `ari.md`.
 
+## Rules from the LIGHT Helmets rewrite (Dec 2026)
+
+- **Don't overwrite.** Keep each section condensed and straightforward. Cut file formats, library names and side details unless the point depends on them, and explain any term that stays in a few words. Ari repeated this on almost every section.
+- **No personified or dramatic phrasing.** Things don't "arrive", an axis isn't "sneaky", a bug isn't a villain. Say what the problem was and what Ari did about it.
+- **Let the excitement through.** Background should sound like Ari choosing the work because he wanted it (what drew him in, why they picked him), not like a routine account.
+- **Order sections the way the work happened.** Check the project's own logs before deciding (LIGHT Helmets: the pads were painted before the frame was set, because the frame came from the painted pads). Move "how it spread to other versions" to its own section after the main method.
+- **Never show a client's internal documents.** No fitment sheets, filled-in maps or paint keys drawn on the client's form, even cropped. For the station map, use Ari's original paint colors and station labels with schematic positions and an independently drawn liner.
+- **Diagrams use the house style.** Outlined boxes on the framed panel, small muted labels, dashed lanes, and the accent only on the one box that matters, as in `trove-pipeline.tsx`, `reframed-diagrams.tsx` and `light-helmets-pipeline.tsx`. Filled tan cards with orange edges read as rough. When Ari asks for alternatives, build them on a temporary preview route in the real site, then delete it after he picks.
+- **Render from the real source files when you can.** The cloud workspace can install Blender as a Python module (`pip install bpy`) and open the `.blend`/`.glb` files under `docs/projects/<project>/source-material/`. Render with a fixed camera and transparent background, export markers as 2D positions, and put labels on as SVG or HTML so they stay sharp (`light-helmets-landmarks.tsx`).
+- **Responsive means checked, not assumed.** Verify every diagram at 390, 768, 1024, 1100 and 1440 px with no sideways scroll. At 1024 to 1099 px the sidebar squeezes the column, so wide diagrams switch to their stacked version there too (`lg:max-[1099px]`).
+- **Describe methods accurately.** A search that scores poses is a search, not machine learning. Mark any line that is a guess and ask Ari.
+- **Check which dev server you are looking at.** Codex runs its own worktrees on other ports (`127.0.0.1:3100` was Codex's `light-helmets` worktree), so confirm the page shows the `P2` folder's edits before judging them.
+
 ## Pages to revisit with this guide
 
-Agent-to-3DUI is next for a copy pass. The L'Oréal pages have known ownership wording issues, and the Aura Desk rewrite is deferred. Reframed and Social Sprints were completed on Dec 14. Use `CASE_STUDY_HANDOFF.md` for the current queue and check each case study with Ari before moving to the next.
+LIGHT Helmets is mid-rewrite (Ari's section-by-section pass, Dec 15). Agent-to-3DUI is next for a copy pass after it. The L'Oréal pages have known ownership wording issues, and the Aura Desk rewrite is deferred. Reframed and Social Sprints were completed on Dec 14. Use `CASE_STUDY_HANDOFF.md` for the current queue and check each case study with Ari before moving to the next.

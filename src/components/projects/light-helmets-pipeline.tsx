@@ -1,177 +1,207 @@
-import type { CSSProperties } from "react";
+// How the scan-to-fitment pipeline runs: the helmet and the head are each prepared
+// once, a search loop seats and scores every head in every helmet, and the best
+// pose becomes fitment maps for an in-person fitting. Static SVG in the same style
+// as the Trove and Reframed diagrams. The stacked version shows on phones and at
+// 1024-1099 px, where the sidebar leaves the column too narrow for the wide one.
 
-const preparation = [
-  { title: "Assess the scan", detail: "Check scale, openings, and scan damage. Preserve the original files." },
-  { title: "Clean the working mesh", detail: "Repair small holes and smooth the mesh into a working PLY with the real openings intact." },
-  { title: "Set the helmet frame", detail: "Use Blender landmarks to record wearer left, up, front, and the ear midpoint." },
-  { title: "Mark the pad stations", detail: "Paint the liner in Procreate. Read the texture back onto the Blender mesh as named faces." }
-];
+type BoxProps = { x: number; y: number; w: number; title: string; lines: string[]; strong?: boolean };
 
-const evaluation = [
-  { title: "Find a head pose", detail: "Search inside the fixed shell. Check clearance with Open3D and verify collisions and landmarks in Blender." },
-  { title: "Measure each gap", detail: "Cast the saved station rays. Record their first hit on the head to measure the space for padding." },
-  { title: "Test the pad stacks", detail: "Check which pads and shims fill the gaps and still fit after small pose changes." }
-];
-
-// Column centres for the desktop connectors. Each matches a grid below: 2fr/1fr with gap-6,
-// three equal columns with gap-6, and two equal columns with gap-6.
-const PREP_CENTER = "calc((100% - 1.5rem) / 3)";
-const HEAD_CENTER = "calc(100% - (100% - 1.5rem) / 6)";
-const EVAL_FIRST_CENTER = "calc((100% - 3rem) / 6)";
-const EVAL_LAST_CENTER = "calc(100% - (100% - 3rem) / 6)";
-const FAIL_CENTER = "calc((100% - 1.5rem) / 4)";
-const PASS_CENTER = "calc(100% - (100% - 1.5rem) / 4)";
-
-function ArrowHead({ style }: { style: CSSProperties }) {
+function Box({ x, y, w, title, lines, strong = false }: BoxProps) {
+  const h = 30 + lines.length * 16;
   return (
-    <svg
-      className="absolute bottom-1 -translate-x-1/2"
-      style={style}
-      width="12"
-      height="6"
-      viewBox="0 0 12 6"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-    >
-      <path d="m2 1 4 4 4-4" />
-    </svg>
-  );
-}
-
-function Connector({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      className={className}
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M8 2v11m-4-4 4 4 4-4" />
-    </svg>
-  );
-}
-
-function Stage({
-  title,
-  detail,
-  number,
-  layout,
-  first = false
-}: {
-  title: string;
-  detail: string;
-  number: number;
-  layout: "preparation" | "evaluation";
-  first?: boolean;
-}) {
-  const connectorClass = layout === "evaluation"
-    ? "md:left-[-1.1875rem] md:top-1/2 md:-translate-y-1/2 md:-rotate-90"
-    : "";
-
-  return (
-    <li className="relative min-w-0 border-l-2 border-accent bg-surface px-3 py-2.5 sm:px-4 sm:py-3">
-      {!first && (
-        <Connector className={`absolute -top-5 left-3 text-text-secondary sm:left-4 ${connectorClass}`} />
-      )}
-      <p className="flex items-baseline gap-2 font-semibold leading-snug text-foreground">
-        <span aria-hidden="true" className="tabular-nums text-text-secondary">{number}.</span>
+    <g>
+      <rect
+        x={x}
+        y={y}
+        width={w}
+        height={h}
+        rx={8}
+        className={strong ? "fill-accent/15 stroke-accent" : "fill-background stroke-border"}
+        strokeWidth={strong ? 1.5 : 1}
+      />
+      <text x={x + 12} y={y + 21} className="fill-foreground" fontSize={13} fontWeight={500}>
         {title}
-      </p>
-      <p className="mt-1 text-body-sm leading-snug text-text-secondary">{detail}</p>
-    </li>
+      </text>
+      {lines.map((line, index) => (
+        <text key={line} x={x + 12} y={y + 39 + index * 16} className="fill-text-muted" fontSize={11}>
+          {line}
+        </text>
+      ))}
+    </g>
   );
 }
+
+function Arrow({ d, marker }: { d: string; marker?: string }) {
+  return (
+    <path d={d} fill="none" className="stroke-text-muted" strokeWidth={1} markerEnd={marker ? `url(#${marker})` : undefined} />
+  );
+}
+
+function ArrowMarker({ id }: { id: string }) {
+  return (
+    <marker id={id} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" className="fill-text-muted" />
+    </marker>
+  );
+}
+
+function Lane({ y, w, h, label }: { y: number; w: number; h: number; label: string }) {
+  return (
+    <g>
+      <text x={20} y={y - 8} className="fill-text-muted" fontSize={11}>
+        {label}
+      </text>
+      <rect x={10} y={y} width={w} height={h} rx={12} className="fill-none stroke-border" strokeDasharray="4 4" />
+    </g>
+  );
+}
+
+type Step = { title: string; short: string; lines: [string, string]; strong?: boolean };
+
+const helmet: Step[] = [
+  { title: "Assess", short: "Scale, openings and damage", lines: ["Scale, openings,", "damage"] },
+  { title: "Clean", short: "Fill small holes, keep real openings", lines: ["Fill holes, keep", "real openings"] },
+  { title: "Pad stations", short: "Painted in Procreate, read back as faces", lines: ["Painted in Procreate,", "read back as faces"] },
+  { title: "Frame", short: "Wearer left, up, front, ear midpoint", lines: ["Wearer left, up,", "front, ear midpoint"] },
+  { title: "Ray registry", short: "Inward rays on every station", lines: ["Inward rays on", "every station"] }
+];
+
+const head: Step[] = [
+  { title: "Scan", short: "Ferret Pro, or a reference headform", lines: ["Ferret Pro, or a", "reference headform"] },
+  { title: "Clean", short: "Holes, neck, smoothing, flattened hair", lines: ["Holes, neck, smooth,", "flatten facial hair"] },
+  { title: "Landmarks", short: "Crown, ear canals, nose tip, occiput", lines: ["Crown, ear canals,", "nose tip, occiput"] }
+];
+
+const loop: Step[] = [
+  { title: "Seat the head", short: "Propose a pose, reject collisions", lines: ["Propose a pose,", "reject collisions"] },
+  { title: "Measure gaps", short: "First hit along each station's rays", lines: ["First hit along each", "station's rays"] },
+  { title: "Score the pose", short: "Clearance, ears, eyes, balance, pad stacks", lines: ["Clearance, ears, eyes,", "balance, pad stacks"] }
+];
+
+const output: Step[] = [
+  { title: "Fitment maps", short: "Pad and shims per station, a few options", lines: ["Pad and shims per", "station, a few options"] },
+  { title: "Pose shift check", short: "Fails send it back to the search", lines: ["Fails send it back", "to the search"] },
+  { title: "In-person fitting", short: "Candidate map, fitted on the person", lines: ["Candidate map,", "fitted on the person"], strong: true }
+];
+
+const description =
+  "Each helmet shell is prepared once: the scan is assessed and cleaned, its pad stations are painted in Procreate and read back, it is put in a fixed frame, and inward measuring rays are placed on every station. Each head is prepared once too: a Ferret Pro scan or a reference headform is cleaned and marked with landmarks. Then, for every head in every helmet, a search loop seats the head, measures the gaps along the station rays and scores the pose, refining around the best poses and repeating. The best pose becomes fitment maps, which are checked against small pose shifts and then fitted on the person.";
+
+// Phone layout: one column of single-line boxes, 64 px per step.
+const COL_X = 22;
+const COL_W = 286;
+const COL_MID = 165;
+const stepY = (start: number, index: number) => start + index * 64;
 
 export function LightHelmetsPipeline() {
+  const m = "lh-pipe-arrow";
+  const mm = "lh-pipe-m-arrow";
+
   return (
-    <figure className="my-6 max-w-5xl border-y border-border py-5 sm:my-8 sm:py-7">
-      <figcaption className="font-display text-xl tracking-tight text-foreground">
-        From two scans to a fitment candidate
-      </figcaption>
+    <div
+      role="region"
+      aria-labelledby="lh-pipe-title"
+      tabIndex={0}
+      className="mt-6 scroll-mt-24 overflow-x-auto rounded-[0.95rem] border border-border/60 bg-surface/40 p-3 md:p-5"
+    >
+      <svg viewBox="0 0 840 560" className="hidden w-full md:block lg:max-[1099px]:!hidden" role="img" aria-labelledby="lh-pipe-title lh-pipe-desc">
+        <title id="lh-pipe-title">From two scans to a fitment candidate</title>
+        <desc id="lh-pipe-desc">{description}</desc>
+        <defs>
+          <ArrowMarker id={m} />
+        </defs>
 
-      <div className="mt-5 grid min-w-0 gap-4 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:gap-6">
-        <div className="min-w-0">
-          <p className="mb-2 font-semibold text-foreground">Helmet interior scan</p>
-          <ol className="grid gap-6" aria-label="Prepare the helmet scan">
-            {preparation.map((stage, index) => (
-              <Stage key={stage.title} {...stage} number={index + 1} layout="preparation" first={index === 0} />
-            ))}
-          </ol>
-        </div>
-
-        <div className="relative ml-[36%] min-w-0 self-end border-l-2 border-border bg-surface px-3 py-2.5 sm:px-4 sm:py-3 md:ml-0">
-          <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-[calc(-31.25%-2px)] h-[calc(100%+1rem)] border-l border-text-secondary md:hidden" />
-          <p className="font-semibold leading-snug text-foreground">Head mesh</p>
-          <p className="mt-1 text-body-sm leading-snug text-text-secondary">
-            A reference headform or imported head scan joins the prepared helmet at seating.
-          </p>
-        </div>
-      </div>
-
-      <div aria-hidden="true" className="relative h-10 text-text-secondary md:hidden">
-        <svg className="block h-full w-full" viewBox="0 0 100 40" preserveAspectRatio="none" fill="none" stroke="currentColor">
-          <path d="M16 0v17h52V0 M16 17v18" vectorEffect="non-scaling-stroke" />
-        </svg>
-        <ArrowHead style={{ left: "16%" }} />
-      </div>
-
-      {/* Desktop: positions follow the grid columns above and below (gap-6 = 1.5rem). */}
-      <div aria-hidden="true" className="relative hidden h-10 text-text-secondary md:block">
-        <span className="absolute top-0 h-1/2 border-l border-current" style={{ left: PREP_CENTER }} />
-        <span className="absolute top-0 h-1/2 border-l border-current" style={{ left: HEAD_CENTER }} />
-        <span className="absolute top-1/2 border-t border-current" style={{ left: EVAL_FIRST_CENTER, right: `calc(100% - ${HEAD_CENTER})` }} />
-        <span className="absolute bottom-1.5 top-1/2 border-l border-current" style={{ left: EVAL_FIRST_CENTER }} />
-        <ArrowHead style={{ left: EVAL_FIRST_CENTER }} />
-      </div>
-
-      <ol start={5} className="grid min-w-0 gap-6 md:grid-cols-3" aria-label="Evaluate the pose and padding">
-        {evaluation.map((stage, index) => (
-          <Stage key={stage.title} {...stage} number={index + 5} layout="evaluation" first={index === 0} />
+        <Lane y={34} w={820} h={92} label="Once per helmet shell" />
+        {helmet.map((step, i) => (
+          <Box key={step.title} x={22 + i * 162} y={46} w={144} title={step.title} lines={step.lines} />
         ))}
-      </ol>
+        {[0, 1, 2, 3].map((i) => (
+          <Arrow key={i} d={`M${166 + i * 162},76 L${182 + i * 162},76`} marker={m} />
+        ))}
 
-      <div aria-hidden="true" className="relative h-10 text-text-secondary md:hidden">
-        <svg className="block h-full w-full" viewBox="0 0 100 40" preserveAspectRatio="none" fill="none" stroke="currentColor">
-          <path d="M50 0v17" vectorEffect="non-scaling-stroke" />
-          <path d="M50 17H25v18" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />
-          <path d="M50 17h25v18" vectorEffect="non-scaling-stroke" />
-        </svg>
-        <ArrowHead style={{ left: "25%" }} />
-        <ArrowHead style={{ left: "75%" }} />
-      </div>
+        <Lane y={160} w={820} h={92} label="Once per head" />
+        {head.map((step, i) => (
+          <Box key={step.title} x={22 + i * 162} y={172} w={144} title={step.title} lines={step.lines} />
+        ))}
+        <Arrow d="M166,202 L182,202" marker={m} />
+        <Arrow d="M328,202 L344,202" marker={m} />
 
-      <div aria-hidden="true" className="relative hidden h-10 text-text-secondary md:block">
-        <span className="absolute top-0 h-1/2 border-l border-current" style={{ left: EVAL_LAST_CENTER }} />
-        <span className="absolute top-1/2 border-t border-current" style={{ left: "50%", right: `calc(100% - ${EVAL_LAST_CENTER})` }} />
-        <span className="absolute top-1/2 border-t border-dashed border-current" style={{ left: FAIL_CENTER, right: "50%" }} />
-        <span className="absolute bottom-1.5 top-1/2 border-l border-dashed border-current" style={{ left: FAIL_CENTER }} />
-        <span className="absolute bottom-1.5 top-1/2 border-l border-current" style={{ left: PASS_CENTER }} />
-        <ArrowHead style={{ left: FAIL_CENTER }} />
-        <ArrowHead style={{ left: PASS_CENTER }} />
-      </div>
+        <Arrow d="M742,108 L742,272 L256,272 L256,300" marker={m} />
+        <Arrow d="M418,234 L418,272" />
 
-      <dl className="grid grid-cols-2 gap-3 sm:gap-6">
-        <div className="min-w-0 border-t border-dashed border-text-secondary px-1 pt-2 sm:px-3">
-          <dt className="font-semibold text-foreground"><span aria-hidden="true" className="mr-1">↶</span>Checks fail</dt>
-          <dd className="mt-1 text-body-sm leading-snug text-text-secondary">
-            Hold the map. Reject the pose or correct its inputs, then return to seating and measure again.
-          </dd>
-        </div>
-        <div className="min-w-0 border-t border-accent px-1 pt-2 sm:px-3">
-          <dt className="font-semibold text-foreground">Checks pass</dt>
-          <dd className="mt-1 text-body-sm leading-snug text-text-secondary">
-            Save the pose, gaps, and proposed pad stacks.
-            <span className="mt-2 block font-medium text-foreground">Candidate fitment map for a physical trial</span>
-          </dd>
-        </div>
-      </dl>
-    </figure>
+        <Lane y={290} w={820} h={130} label="For every head in every helmet, repeated" />
+        {loop.map((step, i) => (
+          <Box key={step.title} x={184 + i * 162} y={302} w={144} title={step.title} lines={step.lines} />
+        ))}
+        <Arrow d="M328,332 L344,332" marker={m} />
+        <Arrow d="M490,332 L506,332" marker={m} />
+        <Arrow d="M580,364 C580,400 256,400 256,366" marker={m} />
+        <text x={418} y={412} textAnchor="middle" className="fill-text-muted" fontSize={11}>
+          Refine around the best poses and repeat
+        </text>
+
+        <Arrow d="M652,332 L742,332 L742,440 L256,440 L256,464" marker={m} />
+        <text x={750} y={390} className="fill-text-muted" fontSize={11}>
+          Best pose
+        </text>
+
+        <Lane y={454} w={820} h={92} label="Output" />
+        {output.map((step, i) => (
+          <Box key={step.title} x={184 + i * 162} y={466} w={144} title={step.title} lines={step.lines} strong={step.strong} />
+        ))}
+        <Arrow d="M328,496 L344,496" marker={m} />
+        <Arrow d="M490,496 L506,496" marker={m} />
+      </svg>
+
+      <svg viewBox="0 0 340 1100" className="mx-auto block w-full max-w-[26rem] md:hidden lg:max-[1099px]:!block" role="img" aria-labelledby="lh-pipe-m-title lh-pipe-desc">
+        <title id="lh-pipe-m-title">From two scans to a fitment candidate</title>
+        <defs>
+          <ArrowMarker id={mm} />
+        </defs>
+
+        <Lane y={24} w={310} h={326} label="Once per helmet shell" />
+        {helmet.map((step, i) => (
+          <Box key={step.title} x={COL_X} y={stepY(36, i)} w={COL_W} title={step.title} lines={[step.short]} />
+        ))}
+        {[0, 1, 2, 3].map((i) => (
+          <Arrow key={i} d={`M${COL_MID},${stepY(36, i) + 46} L${COL_MID},${stepY(36, i) + 62}`} marker={mm} />
+        ))}
+
+        <Lane y={382} w={310} h={198} label="Once per head" />
+        {head.map((step, i) => (
+          <Box key={step.title} x={COL_X} y={stepY(394, i)} w={COL_W} title={step.title} lines={[step.short]} />
+        ))}
+        {[0, 1].map((i) => (
+          <Arrow key={i} d={`M${COL_MID},${stepY(394, i) + 46} L${COL_MID},${stepY(394, i) + 62}`} marker={mm} />
+        ))}
+
+        <Arrow d="M308,315 L330,315 L330,596 L165,596" />
+        <Arrow d="M165,568 L165,640" marker={mm} />
+
+        <Lane y={630} w={310} h={218} label="Repeated for every head" />
+        {loop.map((step, i) => (
+          <Box key={step.title} x={COL_X} y={stepY(642, i)} w={COL_W} title={step.title} lines={[step.short]} />
+        ))}
+        {[0, 1].map((i) => (
+          <Arrow key={i} d={`M${COL_MID},${stepY(642, i) + 46} L${COL_MID},${stepY(642, i) + 62}`} marker={mm} />
+        ))}
+        <text x={22} y={836} className="fill-text-muted" fontSize={11}>
+          ↺ Refine around the best poses and repeat
+        </text>
+
+        <Arrow d="M308,793 L330,793 L330,868 L165,868 L165,898" marker={mm} />
+        <text x={250} y={862} className="fill-text-muted" fontSize={11}>
+          Best pose
+        </text>
+
+        <Lane y={888} w={310} h={198} label="Output" />
+        {output.map((step, i) => (
+          <Box key={step.title} x={COL_X} y={stepY(900, i)} w={COL_W} title={step.title} lines={[step.short]} strong={step.strong} />
+        ))}
+        {[0, 1].map((i) => (
+          <Arrow key={i} d={`M${COL_MID},${stepY(900, i) + 46} L${COL_MID},${stepY(900, i) + 62}`} marker={mm} />
+        ))}
+      </svg>
+    </div>
   );
 }

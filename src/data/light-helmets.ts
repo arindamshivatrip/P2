@@ -68,8 +68,8 @@ export const lightHelmets: Project = {
       title: "Overview",
       type: "text",
       body: [
-        "I spent May to August 2026 interning remotely with LIGHT Helmets, working on the step between scanning someone's head and deciding what padding goes inside their helmet. The pipeline I built takes a 3D head scan and a scan of the helmet's interior, lines them up in the same space, and produces a candidate pad-and-shim layout (a shim is a thin spacer that raises a pad a few millimetres).",
-        "I was the only developer on it, so the mesh cleanup, the pose search, the gap measurements, the fitment maps and the checks that decide whether a map is ready for a reviewer were all mine. It covers two helmet families and five shell sizes, and each of them came with its own geometry and its own pad layout, which made it a lot more interesting than fitting a single helmet would have been."
+        "During the summer of 2026, from May to August, I interned remotely with LIGHT Helmets. LIGHT makes lightweight, modular football helmets, and each one is fitted to the player's head by moving removable foam pads and thin spacers called shims around inside the liner.",
+        "My job was to automate the step between scanning someone's head and fitting their helmet, which is currently done by hand with a lot of trial and error. I started by trying to build a head scanner that ran on an Android phone, so getting a head scan would be as simple as walking around someone with a phone, and then moved on to the fitting itself. I was the only developer on it, so I built the whole pipeline, from the raw scans through to a fitment map that says which pad and how many shims go at each spot inside the helmet."
       ]
     },
     {
@@ -77,8 +77,9 @@ export const lightHelmets: Project = {
       title: "Background",
       type: "text",
       body: [
-        "I applied for the 3D Scanning and Fitment Software Intern role at LIGHT Helmets and went through two rounds of interviews before joining for the summer. What drew me to it was that it sat right where XR and hardware meet. A lot of my XR work comes down to understanding where things are in space, scanning them, anchoring to them and making sure what you see lines up with what is physically there, and this role asked for exactly that kind of thinking. The difference was that the result couldn't stay on a screen or inside a headset. It had to turn into real foam pads and shims sitting inside a real helmet on someone's head, which made every millimetre matter in a way it rarely does in an AR prototype.",
-        "Nothing was broken when I got there, and the team already had a reference fit on the Medium Tomahawk that they had checked against a physical helmet and headform. The hard part was doing all of this remotely. The team, the helmets and the headforms were in Carlsbad while I was working from College Park, so I couldn't just pick up a shell, put it on a headform and look. Almost everything I knew about the physical side reached me through scans, renders and messages, and a scan can look completely convincing while hiding a hole, a flipped axis or a facemask fused to the shell. That's a big part of why I leaned so hard on checks I could run from my own desk, so I could tell whether a measurement was right before I trusted it."
+        "I was really excited when I came across the 3D scanning role at LIGHT Helmets, because it read like it had been written for someone coming from XR. It asked for Unity and Blender, among other things, and the team scanned heads with Scaniverse, Niantic Spatial's scanning app, which I already had experience with from the Niantic Spatial project I'd done with the XR Club. That ended up being a big part of why they thought I'd be a good fit, along with my background in XR and spatial computing. I went through two rounds of interviews, and by the end I really vibed with the team and their mission, which says a lot considering I had absolutely no background in football.",
+        "Right now, fitting a LIGHT helmet starts with measuring the circumference of the player's head, either in person or remotely. For school teams and individual players, that number goes into LIGHT's website to pick a shell size, and then the player gets a set of shims and attaches them themselves until the fit feels right. Bigger, more professional teams have people doing fitment in the locker room, swapping pads and shims by trial and error until it works. LIGHT wanted to automate that, so a player could send in a scan of their head and get back a helmet that fits perfectly. Honestly, if you read through LIGHT's reviews, a lot of the negative ones come down to fit.",
+        "Working on a project that dealt with physical helmets and physical heads while I was remote was a bit of a challenge. The team, the helmets and the headforms were in Carlsbad and I was in College Park, so I used things like 3D printing to make it work, including printing my own copy of the reference headform."
       ]
     },
     {
@@ -86,11 +87,8 @@ export const lightHelmets: Project = {
       title: "The scan-to-fitment pipeline",
       type: "light-helmets-pipeline",
       body: [
-        "Most of the work lived in two places: Blender, where I could look at the meshes, and Python scripts, which made every measurement repeatable. NumPy arrays carried the meshes and rays from one stage to the next, JSON held the frames, poses and settings, and CSV is where I reviewed the results station by station. I kept every script right next to the file it produced, so I could always trace a result back to the code that made it.",
-        "Each stage hands something concrete to the next one. Intake gives an assessed source scan, cleanup turns it into a working mesh, and framing adds a transform and anatomical landmarks. The Procreate paint readback names the pad faces, seating saves a head pose, and raycasting measures the gap at each station. Finally, the padding search turns those gaps into candidate fitment maps and records which checks each map passed.",
-        "### Moving the pipeline between shells",
-        "The Medium Tomahawk was my reference point, because the team had already checked it against a physical helmet and headform. The catch was that its seating code expected a tidy GLB with separate parts and landmarks, and the Creality scan of the XL showed up as one fused PLY with no useful hierarchy at all. So I kept what still worked, the basis alignment and the collision search, and rebuilt the input around an anatomical frame saved as JSON, reconciled metres and millimetres between the two, and moved the headform inside a fixed helmet frame.",
-        "Apache Lightning had its own liner and pad locations, so I reused the method for preparing and verifying stations and built a new paint target, legend and set of labels for that shell. Because every run kept its own geometry and settings, I could carry the method across sizes without dragging the wrong pad layout along with it."
+        "My work was mostly in Blender and Python: Blender to look at the meshes and check things by eye, and Python scripts so every measurement could be repeated.",
+        "Some of it only had to happen once. Each helmet shell and each head got prepared one time. The search loop is the part that runs every time, for every head in every helmet, and it's the part I went through the most iterations on."
       ]
     },
     {
@@ -98,10 +96,20 @@ export const lightHelmets: Project = {
       title: "Scan intake and mesh cleanup",
       type: "text",
       body: [
-        "I kept the Tomahawk XL handheld scan in its original formats and worked from a PLY copy, because PLY keeps the vertex normals (the direction each point on the surface faces). Before touching the mesh, I checked its size, winding, loose pieces and open edges, and I cut a section through the shell to make sure the scan had captured the liner and the round impressions the pads leave in it. In my opinion that told me far more about the scan than whether the outside looked clean.",
-        "The source had 3,849 open boundary edges and a small floating fragment. I deleted the fragment, ran a light six-pass Taubin smooth (a smoothing method that doesn't shrink the mesh the way simple averaging does) so the pad impressions survived, and only filled holes of 60 edges or fewer. That left the crown vents, ear openings and face opening open, which I needed later to check how the head sat inside the shell.",
-        "The scan had fused the facemask to the shell, and deleting that thin connected piece risked taking nearby geometry with it, so I made two working meshes, one with the mask and one without, and compared them. I ended up using the with-mask PLY for painting and gap measurement, since the mask sits outside the cavity and still matters when you check what the wearer can see.",
-        "The bigger headache was a dropout on the side of the jaw. I tried several ways to fill or resurface it, but the mesh there was folded over itself and had no clean edge to rebuild from. In the end I left the damage in the source and excluded those faces from the gap samples, so the station still shows up in the locator while its measurements only come from surface I could trust."
+        "Because I was working remotely, I couldn't just pick up a helmet and measure it, so everything had to come from scans. The original scans of the helmets weren't available, so the team scanned them for me with a handheld Creality Ferret Pro, and cleaning those scans up was the first real job.",
+        "I always kept the raw scan untouched and worked from a copy. Before changing anything, I checked the size, the loose pieces and the open edges, and cut a section through the shell to make sure the scan had picked up the liner and the round dents the pads leave in it. In my opinion that told me far more about a scan than whether the outside looked clean.",
+        "The Medium Tomahawk came in as a clean model with its parts already separated, so most of the real cleanup started with the Tomahawk XL, which was a raw handheld scan. It had 3,849 open edges and a small floating fragment. I deleted the fragment, smoothed it lightly so the pad dents survived, and only filled the small holes. That left the vents, ear openings and face opening open, which I needed later to check how the head sat inside.",
+        "The scanner had also fused the facemask to the shell. I compared a version with the mask and one without, and kept it in, since it sits outside the cavity and still matters when you check what the wearer can see.",
+        "Messy geometry like this showed up in every scan, because that's just how handheld scanning is. On the XL, one example was a hole along the side of the jaw where the mesh had folded over itself. There was no clean edge to rebuild it from, so I left it alone and didn't measure from those faces."
+      ]
+    },
+    {
+      id: "station-definition",
+      title: "Recognizing the pads",
+      type: "light-helmets-stations",
+      body: [
+        "Whether a scan came in clean or messy, I needed to know what each pad was called and exactly where its base sat, since the base is where the rays get cast from. The fitment sheet had no numbering for the pads, so I came up with my own, and it worked really well. What kept tripping me up was reconciling the printed fitment sheet with the physical pad bases in the helmet. Because of perspective, the wearer's right ends up on the left side of the page, so matching the two was a bit tough.",
+        "To find the bases, I painted them. Procreate lets you paint straight onto a 3D model, which is brilliant, so I exported the cleaned helmet, painted each pad base in its own color and brought the texture back. A color key then told me which faces of the mesh belonged to which pad."
       ]
     },
     {
@@ -109,44 +117,18 @@ export const lightHelmets: Project = {
       title: "Coordinate frames and anatomical landmarks",
       type: "light-helmets-landmarks",
       body: [
-        "The head and the helmet arrive as two separate scans, and wearer left has to mean the same thing on the mesh, on the station labels and on the finished form. A flipped axis is sneaky, because everything can look completely plausible on screen while a measurement quietly lands on the wrong side of the helmet.",
-        "For the Apache Lightning Large, I put the origin at the midpoint between the ears and used a right-handed frame in millimetres, with positive X as wearer left, Y as up and Z as forward. I checked the left-right direction against mirror symmetry, the traced ear axis and the chord across the eye bar, and the two landmark directions agreed with it to within a degree.",
-        "For the Tomahawk XL, I started with the painted crown and the front-to-back station centroids as landmarks. I saved the frame as JSON and built a Blender locator with named surface patches, inward normals and axis markers, which let me check the same orientation from inside the liner, from the front and from both sides.",
-        "A later alignment based on markers fell apart in profile. The front marker sat high on the shell, so treating it as the full forward direction bent the up axis when the frame was built (a Gram–Schmidt step, which makes each new axis perpendicular to the ones before it). I rebuilt the frame around the ear axis and the up direction, took the third axis from their cross product, and only used the front marker to confirm which way it pointed. Then I threw out the gap readings from the old alignment and saved the corrected starting pose before running the seating tests again."
-      ]
-    },
-    {
-      id: "station-definition",
-      title: "Blender to Procreate and back",
-      type: "text",
-      body: [
-        "A raw liner scan gives you dents and curves, and the pipeline needed named pad stations it could find again every time. So I unwrapped the cleaned mesh in Blender and exported a USDZ I could paint on in Procreate, along with the OBJ, MTL and a blank texture. For Apache Lightning I also made a target that showed only the interior, so the outside of the shell didn't get in the way of reaching the liner.",
-        "### Making paint readable as geometry",
-        "The shell has an inner and an outer wall, and if a projection puts both on the same pixels of the texture, you can't tell which wall a stroke of paint belongs to. I packed them into separate UV islands, checked for overlap by rasterizing the atlas, and saved the face IDs and UV coordinates in NumPy arrays, so I could read the painted texture straight back without relying on the vertex order surviving the export.",
-        "Every named station got its own color. On the Apache Lightning Large, I made sure stations that sat close together or mirrored each other got colors that looked very different, so they were harder to mix up when reading the paint back. On the Tomahawk XL, I sampled the paint on each mesh face and kept only the largest connected patch of each color to get rid of stray strokes. That pass recovered all 19 painted pad bases and saved their faces, centroids and areas as JSON, with colored PLYs to review them.",
-        "Later edits shifted some of the face numbers on the master mesh, which made the exported face lists stale even though the shell looked identical. From then on I treated the material assigned to each face in the Blender master as the source of truth for which station it belonged to, and read it again after every edit. I also kept the full outline of each pad separate from a smaller area that I sampled, because near a pad edge or a rib the boundary wasn't reliable enough to measure."
-      ],
-      inlineMedia: [
-        {
-          afterParagraph: 4,
-          media: {
-            kind: "image",
-            src: `${mediaPath}/paint-key.webp`,
-            alt: "Apache Lightning Large Procreate paint key assigning a distinct color to each of the 20 named liner stations",
-            width: 1120,
-            height: 1450
-          },
-          caption: "Apache Lightning Large paint key."
-        }
+        "The head and the helmet are two separate 3D models, so wearer left has to mean the same thing on the mesh, on the station labels and on the finished form. If an axis gets flipped, a measurement can end up on the wrong side of the helmet while everything still looks fine on screen.",
+        "So I came up with a small set of landmarks for both. On the helmet, four markers sit on the top, the front and the two ear openings. On the reference headform, matching landmarks sit on the crown, the nose tip and the two ear canals. Lining those up gives a plausible first place for the head to sit. It might not be the right seat, but it's a good enough starting position for the search to find the real one.",
+        "My first version got the front wrong. The helmet's front marker sat high on the shell and tipped the head in profile, so I rebuilt the frame around the ears and the top of the helmet instead."
       ]
     },
     {
       id: "seating",
-      title: "Seating the head",
+      title: "Finding the best head position",
       type: "text",
       body: [
-        "Where the head sits decides every measurement that comes after it. In one early comparison, I read the head overlapping the scanned liner as space the foam would take up when it compressed. Then I checked what the mesh actually represented and found there was no foam in it at all, so those overlaps were rigid surfaces running into each other, and a seat that had looked fine had to go back through the checks.",
-        "The first solver moved one variable at a time and stalled on its very first iteration. I swapped it for a grid search over four axes, testing tilt and position together while the helmet stayed put. The useful trick was that moving the head and moving the points you query against it are the same thing, so I could transform the query points into the head's frame and reuse its geometry for every candidate. In one computational comparison, the search went through 52,052 poses and brought the number of sampled points pushing into rigid geometry from 141 down to zero.",
+        "One early position looked fine until I saw that the head was intersecting the rigid liner.",
+        "The first solver moved one variable at a time and stalled on its first iteration. I switched to a four-axis grid search that tested tilt and position together. The useful trick was that I could keep the head model fixed and move the measurement points into the head's coordinate frame. That gave me the same measurements and let me reuse the head geometry for every position I tested. In one comparison, the search tested 52,052 positions and reduced the number of points inside the rigid liner from 141 to zero.",
         "### Searching quickly and checking closely",
         "For the later Tomahawk XL headform study, I needed a wider range of positions and rotations around the headform's ear midpoint. I defined that range in a config file and used a seeded Sobol sequence (a way of spreading samples evenly across a space) to place 1,536 candidates across it. A cheaper collision check in Open3D screened the whole set before I spent time on the expensive measurements.",
         "I grouped the promising poses by where they landed and refined five separate groups at smaller and smaller steps, which stopped the search from polishing five near-identical copies of the same seat. For the finalists, I measured clearance across every vertex, tried 12 small nudges in position and angle, and used Blender to check for exact intersections between mesh triangles. The run saved the sampled poses and refinement history as CSVs alongside the chosen transforms.",
@@ -230,37 +212,16 @@ export const lightHelmets: Project = {
         "Once the pose was fixed, I used a beam search to combine station choices into complete maps. It builds a map one station at a time and only keeps the most promising partial maps at each step, and I had it hold on to partial maps with different tradeoffs between reference compression, shim count, robustness and left-right balance. The run produced 189 distinct maps, and I carried four into the report: a primary map, one focused on compression, a simpler hardware arrangement, and one with symmetric left and right stacks.",
         "In the primary map, all 15 evaluated circular stations stayed supported across the modeled perturbations, 13 reached the reference compression range, and it used 42 shims in total. The simpler map got by with 18 shims, with 13 stations staying supported and none reaching that compression range. I reported both because that's a tradeoff, and in my opinion it's the reviewer's call to make before deciding what to test, so the pipeline shouldn't make it for them.",
         "The pipeline saves the station feasibility and the alternative maps as CSV and JSON, and renders the four selected maps as PNGs and PDFs on the fitment form. A reviewer can start from the printed map and work back to the pad choice, the gap, the rays and the pose behind any row. The jaw configuration was still uncalibrated, and the map was marked for physical headform validation."
-      ],
-      inlineMedia: [
-        {
-          afterParagraph: 8,
-          media: {
-            kind: "image",
-            src: `${mediaPath}/fitment-map-c11.webp`,
-            alt: "Detail of the primary Tomahawk XL test map with C11 circled. Its x4 label means four shims, and the absence of HT means a full pad.",
-            width: 870,
-            height: 307
-          },
-          caption: "C11 on the primary test map."
-        },
-        {
-          afterParagraph: 12,
-          media: {
-            kind: "image",
-            src: `${mediaPath}/candidate-map.webp`,
-            alt: "Tomahawk XL fitment map showing the computed pad thickness and shim count inside each numbered station",
-            width: 1237,
-            height: 1600
-          },
-          secondaryMedia: {
-            kind: "image",
-            src: `${mediaPath}/candidate-map-simple.webp`,
-            alt: "Tomahawk XL hardware-simple alternative map with fewer shims for the same reference headform and pose",
-            width: 1237,
-            height: 1600
-          },
-          caption: "Primary and hardware-simple Tomahawk XL maps for the same headform pose."
-        }
+      ]
+    },
+    {
+      id: "other-shells",
+      title: "Bringing it to the other shells",
+      type: "text",
+      body: [
+        "I built the first full version on the Medium Tomahawk. It was the simplest of all the shells, with the fewest moving parts, so it was the right one to get everything working on first. The team checked that version against a physical helmet and headform, and it became the reference for everything after it.",
+        "From there I moved to the Tomahawk XL, and then to the Apache Lightning Large and XL. The XL scan came in as one fused file with no separate parts, so I rebuilt the input around a frame I set myself. Apache Lightning had its own liner and pad layout, so it needed a new paint target and new labels. Because every run kept its own geometry and settings, I could reuse the method without carrying over the wrong pad layout.",
+        "Honestly, accounting for the give of the shells ended up being the hardest part of the entire process, and it's the thing I had the toughest time with."
       ]
     },
     {

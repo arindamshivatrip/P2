@@ -85,8 +85,8 @@ Start collecting inputs alongside P1. Bring cleared flagship visuals into the ne
 
 ### 7. Collect project material
 
-- [ ] **LIGHT Helmets internship visuals.** Gather assets cleared for publication for the hero and figures below.
-- [ ] **LIGHT Helmets hero and figures (D6).** Lead with a cleared before-and-after head/helmet mesh showing the change from 141 penetrating points to zero. Add a seven-stage pipeline diagram and an ARCore scanner screenshot if available. Use a typographic hero if the project assets cannot be published.
+- [x] **LIGHT Helmets internship visuals (15 Dec).** LIGHT okayed the page. It uses Ari's pipeline and landmark illustrations, matched liner cutaways, and a schematic station map in his original Lightning XL paint colors. Keep LIGHT's fitment sheet, filled maps, and paint key private.
+- [ ] **LIGHT Helmets remaining figures.** Ari's own recreation of a fitment map for "From gaps to a candidate map" (house style, his numbers, nothing traced from LIGHT's form). Optional: a before-and-after seating render (141 penetrating points to zero) from the source files, and an ARCore scanner screenshot if one exists.
 - [ ] **Aura Desk media deferred (14 Dec, at Ari’s request).** Gather cleared material only when this case study returns to the active queue.
 - [ ] **Thesis.** No expansion is approved for public copy. Reframed’s current case study states only that it is the thesis basis and names the advisors, following the 14 Dec handoff. Revisit thesis details only when Ari supplies the scope and facts.
 

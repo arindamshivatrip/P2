@@ -164,7 +164,8 @@ export type ProjectDetailSectionType =
   | "reframed-recognition"
   | "light-helmets-pipeline"
   | "light-helmets-model"
-  | "light-helmets-landmarks";
+  | "light-helmets-landmarks"
+  | "light-helmets-stations";
 
 export type ProjectDetailSectionLayout = "default" | "media-left" | "media-right" | "wide";
 
