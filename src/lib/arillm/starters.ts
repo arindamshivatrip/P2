@@ -35,7 +35,7 @@ const PROJECT_STARTERS: Record<string, string[]> = {
   "social-sprints": [
     "Why coasters?",
     "Why does the spinner pick people, not topics?",
-    "What did you build for the prototype?"
+    "How did Social Sprints do at SVSD?"
   ],
   "two-ways-of-seeing": [
     "What did the data show about your two cameras?",

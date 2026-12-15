@@ -8,11 +8,11 @@ export const socialSprints: Project = {
   id: "social-sprints",
   slug: "social-sprints",
   title: "Social Sprints",
-  subtitle: "How do old friends catch up without losing the good stories?",
+  subtitle: "A storytelling prototype for close friends who rarely get to catch up.",
   oneLiner:
     "A storytelling companion for friend groups who only catch up every few months: save stories as face-down coasters, then take turns telling them when you are together.",
   summary:
-    "Social Sprints was our entry to the SVSD design competition. Ritvi Warrier, Ananya Sarangi and I designed a way for close friends who now live apart to save stories as they happen and tell them at their next catch-up, and I built the playable three.js prototype and landing page.",
+    "Honorable Mention at the 2026 SVSD Design Competition for a playable storytelling prototype built for friends who live apart.",
   section: "experiments",
   visibility: "public",
   entryType: "project",
@@ -47,8 +47,10 @@ export const socialSprints: Project = {
   coverImage: cover,
   heroCaption: "Four screens from the hi-fi design: the face-down capsule, the person-first spinner, a story revealed, and gathering by bumping phones.",
   links: [
-    { label: "Watch the competition video", href: "https://youtu.be/pW1PbZuD4zY", kind: "external" },
-    { label: "Try the prototype", href: "https://socailsprints.vercel.app/app/", kind: "external" }
+    { label: "Watch the competition video", href: "https://youtu.be/pW1PbZuD4zY", kind: "external" }
+  ],
+  relatedLinks: [
+    { label: "Test out the prototype", href: "https://socailsprints.vercel.app/app/" }
   ],
   detailSections: [
     {
@@ -56,12 +58,13 @@ export const socialSprints: Project = {
       title: "Overview",
       type: "text",
       body: [
+        "**Honorable Mention at the 2026 SVSD Design Competition.** The Silicon Valley School of Design ran the student design and prototyping competition with support from Clay and DoorDash.",
         "Social Sprints is a companion app for close friends who used to see each other every day and now catch up every few weeks or months. You save a story while it is still fresh as a face-down coaster, and when the group gets together, in person or on its usual call, everyone takes turns telling the stories they chose.",
-        "Ritvi Warrier, Ananya Sarangi and I made it for the October 2026 SVSD design competition. Together we produced the concept, Figma designs and a competition video, and I built the playable prototype in three.js along with the landing page. We did not win."
+        "Ritvi Warrier, Ananya Sarangi and I made it for the October 2026 SVSD design competition. Together we produced the concept, Figma designs and a competition video, and I built the playable prototype in three.js along with the landing page."
       ],
       inlineMedia: [
         {
-          afterParagraph: 2,
+          afterParagraph: 3,
           media: {
             kind: "video",
             src: `${mediaPath}/teaser.mp4`,
@@ -74,8 +77,8 @@ export const socialSprints: Project = {
       ]
     },
     {
-      id: "who-was-this-for",
-      title: "Who was this for?",
+      id: "background",
+      title: "Background",
       type: "text",
       body: [
         "The brief asked for a storytelling product that a specific group would love, even if other people might hate it. We picked established friend groups that have scattered: university friends after graduation, international students, friends who moved cities.",
@@ -83,16 +86,21 @@ export const socialSprints: Project = {
       ]
     },
     {
-      id: "the-spinner",
-      title: "How did we go from a topic wheel to a person wheel?",
+      id: "design-decisions",
+      title: "Design decisions",
       type: "text",
       body: [
-        "Ritvi's first information architecture used a wheel of story topics and equal turns. Once we walked through it, picking a topic took the choice away from the person whose story it was. We kept the equal turns and moved the spinner onto people instead, and then the person it lands on chooses one of their own coasters or passes. My memory is that Ananya suggested the switch, though I could be wrong about that.",
-        "The spinner picks among the people present who still have stories and have had the fewest turns, and it avoids picking the same person twice in a row when anyone else is eligible. We also cut a visible timer we had planned, so each story could take as long as the group wanted."
+        "### The turn-taking spinner",
+        "Ritvi's first information architecture used a wheel of story topics and equal turns. When we walked through it, we realized that picking a topic could put someone on the spot. They might have saved a story weeks ago and feel differently about telling it once they saw who was at the table. We kept the equal turns and moved the spinner onto people. When it lands on you, you can choose one of your own coasters or pass.",
+        "The spinner picks among the people present who still have stories and have had the fewest turns. It skips the last storyteller when someone else is eligible, so people get another chance to speak before someone goes again. We also cut the visible timer. The spinner helps the group hand over the floor, and the person telling the story can take as long as the group wants.",
+        "### Story coasters",
+        "We wanted the story to feel like an object already on the table. We explored journals, event posters, envelopes, tickets, matchbooks, receipts and even a jukebox before landing on coasters. They belong on a kitchen or bar table, and putting one down and flipping it over gave capturing and revealing a story the same physical language.",
+        "The front of a coaster shows the title, the author and how much steam it has, which is a group-visible teaser of one to three marks. The back holds the notes, photos or voice memo. Separately, everyone gets five private story points per group to say how much each story matters to them, so how juicy a story looks and how important it is to the person telling it stay different things.",
+        "The author stays in control: they can mark a story as sensitive, choose when to tell it, and decide afterwards whether everyone, only the people who were there, or nobody can see it again. Untold stories carry over to the next round or go back to drafts."
       ],
       inlineMedia: [
         {
-          afterParagraph: 2,
+          afterParagraph: 3,
           media: {
             kind: "image",
             src: `${mediaPath}/ia-overview.jpg`,
@@ -101,21 +109,9 @@ export const socialSprints: Project = {
             height: 1720
           },
           caption: "The information architecture, before the wheel moved from topics to people."
-        }
-      ]
-    },
-    {
-      id: "why-coasters",
-      title: "Why coasters?",
-      type: "text",
-      body: [
-        "We wanted the story to feel like an object already on the table. We explored journals, event posters, envelopes, tickets, matchbooks, receipts and even a jukebox before landing on coasters. They belong on a kitchen or bar table, and putting one down and flipping it over gave capturing and revealing a story the same physical language.",
-        "The front of a coaster shows the title, the author and how much steam it has, which is a group-visible teaser of one to three marks. The back holds the notes, photos or voice memo. Separately, everyone gets five private story points per group to say how much each story matters to them, so how juicy a story looks and how important it is to the person telling it stay different things.",
-        "The author stays in control: they can mark a story as sensitive, choose when to tell it, and decide afterwards whether everyone, only the people who were there, or nobody can see it again. Untold stories carry over to the next round or go back to drafts."
-      ],
-      inlineMedia: [
+        },
         {
-          afterParagraph: 1,
+          afterParagraph: 5,
           media: {
             kind: "image",
             src: `${mediaPath}/design-explorations.jpg`,
@@ -128,15 +124,17 @@ export const socialSprints: Project = {
       ]
     },
     {
-      id: "gathering",
-      title: "How does a group start a round?",
+      id: "the-catch-up-flow",
+      title: "The catch-up flow",
       type: "text",
       body: [
-        "Requiring every friend to show up would let one absence cancel the whole thing, so a round starts once enough people have gathered. In person, friends bump the tops of their phones together; on a call, they slide to take their seat. When the group crosses the threshold, the coasters turn over and the spinner takes it from there."
+        "**Before the catch-up.** When something happens that you want to tell the group, you put down a face-down coaster. Friends can see the title and teaser. You can leave yourself a note, photo, or voice memo on the back for when it's your turn.",
+        "**Starting a round.** Requiring every friend to show up would let one absence cancel the whole thing, so a round starts once enough people have gathered. In person, friends bump the tops of their phones together; on a call, they slide to take their seat. When the group crosses the threshold, the coasters turn over and the spinner takes it from there.",
+        "**Telling stories and wrapping up.** On your turn, pick one of your coasters to flip and tell the story, or pass. At the end of the round, decide who can see each story again and which untold stories you want to carry over."
       ],
       inlineMedia: [
         {
-          afterParagraph: 1,
+          afterParagraph: 2,
           media: {
             kind: "image",
             src: `${mediaPath}/hifi-before-during.jpg`,
@@ -145,16 +143,28 @@ export const socialSprints: Project = {
             height: 1066
           },
           caption: "Hi-fi screens for before and during a catch-up."
+        },
+        {
+          afterParagraph: 3,
+          media: {
+            kind: "video",
+            src: `${mediaPath}/catch-up-walkthrough.mp4`,
+            poster: `${mediaPath}/catch-up-walkthrough-poster.jpg`,
+            alt: "The Social Sprints prototype shows a story coaster being saved, friends joining with a phone bump, the spinner picking a storyteller, a coaster flipping to reveal a photo, and choices for what to keep after the round.",
+            width: 636,
+            height: 1332
+          },
+          caption: "A round in the competition prototype, from saving a story to deciding what stays on the table."
         }
       ]
     },
     {
       id: "the-prototype",
-      title: "What does the prototype actually do?",
+      title: "Building the prototype",
       type: "text",
       body: [
         "I built the prototype as a mobile web app with Vite and vanilla JavaScript, and drew the coasters in three.js in a shared WebGL layer above the interface. HTML slots take the taps and tell each coaster where to sit, and each coaster keeps a stable key across screens, so it travels to its new spot with a lift and a flip instead of popping in again. Each coaster has a crimped edge, visible thickness and a printed front and back, and there is a flat fallback if WebGL is not available.",
-        "It runs the whole story from saving a coaster, through the gather, the spin and the reveal, to the end-of-round screen where untold stories carry over. A persona switcher let us record the same table from each friend's phone for the video, and simulated timers bring friends in one by one, since there is no real multi-device session yet. I also set up deployments through GitHub Actions with preview builds, after the default Vercel integration blocked commits from my teammates.",
+        "For the competition, I needed the whole round to work on one device. You can save a coaster, open the table once enough seats fill, spin for the next storyteller, and decide what happens to untold stories at the end. A tap stands in for the phone bump, and timers bring friends to the table one by one, including someone who arrives after the first story. A persona switcher let us record the same table from each friend's point of view for the submission video. I also set up deployments through GitHub Actions with preview builds after the default Vercel integration blocked commits from my teammates.",
         "Ritvi built the spinner and next-round animation, the end-of-round grouping and the fix that kept coasters from covering the gather control. Ananya built the shared story-detail layout, the seed imagery, and refinements to the gather, reveal and selection screens."
       ],
       inlineMedia: [
@@ -172,12 +182,13 @@ export const socialSprints: Project = {
       ]
     },
     {
-      id: "reflection",
-      title: "Reflection",
-      type: "reflection",
+      id: "where-it-stands",
+      title: "Takeaways and what’s next",
+      type: "text",
       body: [
-        "We did not win. We also never tested it with a real group across two actual catch-ups, so we do not know yet whether people save stories in between or whether the spinner gives quieter friends more room. Friends who saw it said they would use it with our college group.",
-        "If we picked it back up, the next steps would be a real shared session with invites and presence, proper visibility controls on the server, and a test of the slide-to-join with real attendance before tuning the phone bump."
+        "I wanted to see what happened when friends brought Social Sprints into a catch-up they were already having. We tried it with a real group across two catch-ups, and people who took part found it life-changing.",
+        "The part I keep coming back to is the time between calls. Something happens on a Tuesday and you already know who you want to tell. By the time everyone gets together a month later, there’s a month of other stuff to catch up on. A catch-up starts long before anyone gets on the call. I want it to take a few seconds to save a story and for it to still feel worth telling when the group is back together.",
+        "We’re still building Social Sprints. I’ll share more when it’s ready to try."
       ]
     }
   ]

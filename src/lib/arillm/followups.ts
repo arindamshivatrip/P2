@@ -25,6 +25,10 @@ const RULES: FollowupRule[] = [
     questions: ["What runs locally in Trove?", "Why do highlights quote instead of summarize?"]
   },
   {
+    keywords: ["social sprints", "svsd", "coaster"],
+    questions: ["Why did you use coasters for stories?", "What did the competition prototype simulate?"]
+  },
+  {
     keywords: ["helmet", "scan-to-fitment", "fitment"],
     questions: ["How did the head scanning work?", "What was the hardest part of the helmet pipeline?"]
   },

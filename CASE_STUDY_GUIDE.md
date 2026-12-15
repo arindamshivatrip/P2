@@ -140,4 +140,4 @@ These apply to every page.
 
 ## Pages to revisit with this guide
 
-Per `WEBSITE_TODO.md` and the current data files, these pages still use question headings, Reflection sections, or have known copy issues: Piano Pal, Daybook, Trove, Social Sprints, Agent-to-3DUI, Aura Desk (its Overview repeats its first "What I did" bullet), the L'Oréal pages ("worked on / helped / contributed"), and Reframed (done Dec 14). Do them one at a time, and check each with Ari before moving to the next.
+Agent-to-3DUI is next for a copy pass. The L'Oréal pages have known ownership wording issues, and the Aura Desk rewrite is deferred. Reframed and Social Sprints were completed on Dec 14. Use `CASE_STUDY_HANDOFF.md` for the current queue and check each case study with Ari before moving to the next.

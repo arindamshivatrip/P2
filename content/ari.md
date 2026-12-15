@@ -149,7 +149,8 @@ Short version, from my CV: I'm a computer engineer turned HCI researcher. I spen
 ### Social Sprints: SVSD design competition (Oct 2026)
 - [Social Sprints](/experiments/social-sprints) is a storytelling companion for friend groups who only catch up every few months: save stories as face-down coasters, gather by bumping phones or sliding in on a call, a spinner picks whose turn it is, and that person chooses a coaster or passes.
 - Team of three: me, Ritvi Warrier and Ananya Sarangi. I built the playable three.js prototype (3D coasters, persona switching, deployment) and the landing page. Ritvi did the first information architecture and the spinner animation; Ananya built the story-detail layout and refined gather, reveal and selection.
-- We didn't win. Friends who saw it said they'd use it with our college group, but it was never tested with a real group.
+- Social Sprints received an Honorable Mention at the 2026 SVSD Design Competition, run by the Silicon Valley School of Design with support from Clay and DoorDash. We tried it with a real group across two catch-ups. People who took part found it life-changing. We're still building it.
+- Walking through the topic wheel showed that it could pick a story for someone. The person-first spinner gives everyone a turn and lets the storyteller choose what to share or pass. The competition demo showed a complete round on one device with simulated arrivals.
 - Video: https://youtu.be/pW1PbZuD4zY . Prototype: https://socailsprints.vercel.app/app/
 
 ### Two Ways of Seeing: phone vs camera data video (INST760 Data Visualization, Sep to Oct 2026)

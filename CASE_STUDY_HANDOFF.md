@@ -1,6 +1,6 @@
 # Case study rewrite: handoff
 
-_For any chat picking up the portfolio case-study rewrites on arindamtripathi.com. Written Dec 5, 2026, after Daybook and Trove were rebuilt. Updated Dec 11 after Piano Pal and Dec 14 after Reframed; the next page is Aura Desk (see "Next up: Aura Desk" at the end)._
+_For any chat picking up the portfolio case-study rewrites on arindamtripathi.com. Written Dec 5, 2026, after Daybook and Trove were rebuilt. Updated Dec 14 after Reframed and Social Sprints. Agent-to-3DUI is next for a copy pass. Aura Desk is deferred._
 
 ## What this task is
 
@@ -93,7 +93,7 @@ Ari runs Codex on his Windows machine with Playwright. Give it a precise prompt:
 
 ## Page queue
 
-Done: **Two Ways of Seeing**, **Daybook**, **Trove**, **Piano Pal** (Dec 11), **Reframed** (Dec 14).
+Done: **Two Ways of Seeing**, **Daybook**, **Trove**, **Piano Pal** (Dec 11), **Reframed** and **Social Sprints** (Dec 14).
 
 ### Work, featured first
 
@@ -101,7 +101,7 @@ Done: **Two Ways of Seeing**, **Daybook**, **Trove**, **Piano Pal** (Dec 11), **
 |---|---|---|
 | **Aura Desk** (`projects.ts`) | Old | Off the homepage since Dec 11. Overview repeats the first "What I did" bullet word for word |
 | **Light Helmets** (`projects.ts`) | Old | Off the homepage since Dec 11 |
-| **Agent-to-3DUI** (`agent-to-3dui.ts`) | Sections | 4 question headings, Reflection. Hero should lead with a real frame, not the project name (D4). Mobile cover-control overlap fixed in the Dec 11 audit |
+| **Agent-to-3DUI** (`agent-to-3dui.ts`) | Sections | Four question headings and Reflection remain. The hero already uses real headset footage. |
 | L'Oréal ML Planning Suite | Old, confidential | Replace "worked on / helped / contributed" with what Ari owned. Define "+24% efficiency" or remove it |
 | Smartphone Use and Mental Wellbeing | Old | |
 | Shoot-It AR Laser Tag | Old | |
@@ -119,13 +119,13 @@ Done: **Two Ways of Seeing**, **Daybook**, **Trove**, **Piano Pal** (Dec 11), **
 | Page | Format now | Known issues |
 |---|---|---|
 | **SnaPT** (`projects.ts`) | Sections | Featured #1. Ari rewrote it himself, so it's a voice sample: only a light pass on Reflection. Keep the existing hero and inline posters |
-| **Social Sprints** (`social-sprints.ts`) | Sections | SVSD competition entry. 6 question headings, Reflection |
+| **Social Sprints** (`social-sprints.ts`) | Done | SVSD Honorable Mention, playable prototype, full-screen walkthrough, and feedback from two real catch-ups. |
 | AI-assisted Portfolio Platform | Old | Featured |
 | TrailTales | Old | Featured |
 | Pico Game Jam VR Flight | Old | |
 | IntroNUS | Old | |
 
-Suggested order: Aura Desk, Agent-to-3DUI, Light Helmets, Social Sprints, then the rest of Work, then Experiments. For the low-priority pages, a lighter version of the structure (Overview, Background, the work, media) is enough.
+Suggested order: Agent-to-3DUI copy, LIGHT Helmets when cleared material is available, then the remaining Work and Experiments pages. Aura Desk stays deferred. For the low-priority pages, a lighter version of the structure (Overview, Background, the work, media) is enough.
 
 ## After each page
 
@@ -158,7 +158,7 @@ Specific to this page, not general rules:
 - Dec 14 also: the homepage desktop panel went from 4:3 to 16:10, and the /work hover panel now sizes itself to the media, so nothing is letterboxed. Agent-to-3DUI, Daybook and Trove keep their original thumbnails: Ari asked only for the crop to be fixed, so don't swap a project's thumbnail content without asking.
 - Old unused media was removed with `git rm` (hero-loop, thumbnail-loop, cypress-comes-to-life, spatial-anchoring-walkaround, vangogh-overlay-activation, room-five-artworks, room-lab-test).
 
-## Next up: Aura Desk
+## Deferred: Aura Desk
 
 Page data: the Aura Desk entry in `src/data/projects.ts`, old format, off the homepage since Dec 11. Known issue: its Overview repeats the first "What I did" bullet word for word. `WEBSITE_TODO.md` D6 wants a real capture of a widget anchored to the desk as the hero (a cleared image or short clip), and explains the device constraints.
 
