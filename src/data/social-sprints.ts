@@ -148,13 +148,12 @@ export const socialSprints: Project = {
           afterParagraph: 3,
           media: {
             kind: "video",
-            src: `${mediaPath}/catch-up-walkthrough.mp4`,
-            poster: `${mediaPath}/catch-up-walkthrough-poster.jpg`,
+            src: `${mediaPath}/catch-up-walkthrough-wide.mp4`,
+            poster: `${mediaPath}/catch-up-walkthrough-wide-poster.jpg`,
             alt: "The Social Sprints prototype shows a story coaster being saved, friends joining with a phone bump, the spinner picking a storyteller, a coaster flipping to reveal a photo, and choices for what to keep after the round.",
-            width: 636,
-            height: 1332
-          },
-          caption: "A round in the competition prototype, from saving a story to deciding what stays on the table."
+            width: 1280,
+            height: 720
+          }
         }
       ]
     },
