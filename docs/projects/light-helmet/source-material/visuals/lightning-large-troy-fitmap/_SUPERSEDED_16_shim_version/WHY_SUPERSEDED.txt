@@ -1,0 +1,14 @@
+SUPERSEDED - DO NOT USE. 16 shims.
+
+This sheet let the pod give widen each stack band and then took the thickest stack that fit, so
+the give wrongly ADDED shims (11 of the 16 sat on the central column C1-C4). A pod sitting proud
+of the shell fills gap; it does not demand pad thickness.
+
+A second attempt (t11 objective A, 6 shims) went the other way and treated the standoff as
+filling the gap so thinner stacks sufficed. Geometrically sound, mechanically wrong: the pod then
+relies on its own float to reach the head, retreats under load and grips almost nothing - the
+rattle Kodiak reported as a defect.
+
+CORRECT: stacks sized as if standoff = 0 so the pod bottoms against the shell and the foam carries
+the load. 9 shims. See t12_prescription_FINAL.json and TROY_LIGHTNING_L_FITMENT_MAP.png.
+The give's real role is INTERFERENCE HEADROOM at the tight end, not pad sizing.

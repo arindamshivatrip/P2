@@ -1,0 +1,215 @@
+{
+  "sheet": "APACHE_LIGHTNING_NAMED_BLANK_FITMENT_MAP",
+  "source_artwork": "LIGHT Files/Fit Pad Maps/Blank Unlabeled Lightning Fitpad Update.pdf",
+  "artwork_modified": false,
+  "model": "Apache Lightning (form also covers Apache Pro / Apache / Lightning Youth)",
+  "counts": {
+    "round_pads": 14,
+    "forehead_pad_positions": 2,
+    "jaw_pad_positions": 4,
+    "total_named_positions": 20
+  },
+  "round_pads": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "CR1",
+    "CR2",
+    "CR3",
+    "BR1",
+    "BR2",
+    "CL1",
+    "CL2",
+    "CL3",
+    "BL1",
+    "BL2"
+  ],
+  "forehead": [
+    "FR",
+    "FL"
+  ],
+  "jaw": [
+    "JR1",
+    "JR2",
+    "JL1",
+    "JL2"
+  ],
+  "naming": "suffix R = wearer RIGHT (page-left column), L = wearer LEFT (page-right column); C = crown row, B = back row, J = jaw, F = forehead",
+  "matches_kodiak_2026_08_17": "yes - 14 round pads + separate forehead pad + jaw pad set",
+  "geometry": {
+    "dpi": 150,
+    "page_px": [
+      3219,
+      4167
+    ],
+    "circle_radius_px": 168.8,
+    "page_centreline_px": 1599.5,
+    "circles_measured": 18,
+    "circles_mirrored": 2
+  },
+  "stations": {
+    "FR": {
+      "px": [
+        1384.5,
+        1770.5
+      ],
+      "kind": "FOREHEAD",
+      "position_measured": true
+    },
+    "FL": {
+      "px": [
+        1843.5,
+        1771.5
+      ],
+      "kind": "FOREHEAD",
+      "position_measured": true
+    },
+    "C1": {
+      "px": [
+        1605.5,
+        2115.0
+      ],
+      "kind": "ROUND",
+      "position_measured": true
+    },
+    "C2": {
+      "px": [
+        1601.5,
+        2506.0
+      ],
+      "kind": "ROUND",
+      "position_measured": true
+    },
+    "C3": {
+      "px": [
+        1597.5,
+        2929.0
+      ],
+      "kind": "ROUND",
+      "position_measured": true
+    },
+    "C4": {
+      "px": [
+        1590.5,
+        3352.0
+      ],
+      "kind": "ROUND",
+      "position_measured": true
+    },
+    "CR1": {
+      "px": [
+        1130.5,
+        2225.0
+      ],
+      "kind": "ROUND",
+      "position_measured": true
+    },
+    "CR2": {
+      "px": [
+        1053.0,
+        2726.0
+      ],
+      "kind": "ROUND",
+      "position_measured": true
+    },
+    "CR3": {
+      "px": [
+        1243.0,
+        3135.0
+      ],
+      "kind": "ROUND",
+      "position_measured": true
+    },
+    "BR1": {
+      "px": [
+        901.5,
+        3352.0
+      ],
+      "kind": "ROUND",
+      "position_measured": true
+    },
+    "BR2": {
+      "px": [
+        1261.0,
+        3658.0
+      ],
+      "kind": "ROUND",
+      "position_measured": true
+    },
+    "CL1": {
+      "px": [
+        2096.0,
+        2226.5
+      ],
+      "kind": "ROUND",
+      "position_measured": true
+    },
+    "CL2": {
+      "px": [
+        2173.5,
+        2727.0
+      ],
+      "kind": "ROUND",
+      "position_measured": true
+    },
+    "CL3": {
+      "px": [
+        1983.0,
+        3136.0
+      ],
+      "kind": "ROUND",
+      "position_measured": true
+    },
+    "BL1": {
+      "px": [
+        2325.0,
+        3353.5
+      ],
+      "kind": "ROUND",
+      "position_measured": true
+    },
+    "BL2": {
+      "px": [
+        1965.5,
+        3659.0
+      ],
+      "kind": "ROUND",
+      "position_measured": true
+    },
+    "JR1": {
+      "px": [
+        647.5,
+        2454.0
+      ],
+      "kind": "JAW",
+      "position_measured": true
+    },
+    "JR2": {
+      "px": [
+        216.0,
+        2672.5
+      ],
+      "kind": "JAW",
+      "position_measured": true
+    },
+    "JL1": {
+      "px": [
+        2551.5,
+        2454.0
+      ],
+      "kind": "JAW",
+      "position_measured": false
+    },
+    "JL2": {
+      "px": [
+        2983.0,
+        2672.5
+      ],
+      "kind": "JAW",
+      "position_measured": false
+    }
+  },
+  "WEARER_SIDE_RESOLVED": "page-LEFT column = WEARER RIGHT (names *R), page-RIGHT column = WEARER LEFT (names *L). Corrected by the user 2026-08-17; the first annotated copy had these reversed. This now AGREES with the Tomahawk convention (page-left = wearer RIGHT), so the two forms are consistent.",
+  "supersedes": "the earlier L*/R*-prefixed naming, which had the sides reversed"
+}

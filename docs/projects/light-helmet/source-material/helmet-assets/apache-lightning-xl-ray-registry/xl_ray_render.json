@@ -1,0 +1,13 @@
+{
+ "task": "XL x03 - ray render",
+ "ray_length_mm": 40.0,
+ "cutaway": "shell trimmed to the wearer-RIGHT half (x <= 2.0) so the interior is visible",
+ "colour": "one colour per station, deterministic palette cycle - identity is by grouping, not by looking a colour up",
+ "purpose": "a registry can pass every numeric gate and still point at the wrong surface. This is the check no assertion covers.",
+ "renders": [
+  "XL_RAYS_SAGITTAL.png",
+  "XL_RAYS_FRONT.png",
+  "XL_RAYS_REAR.png",
+  "XL_RAYS_TOP.png"
+ ]
+}

@@ -1,0 +1,17 @@
+[
+{
+  "directory": "C:/Users/G14/Documents/LIGHT Internship Tests/ARCORE TEST/app/.cxx/Debug/58373q21/arm64-v8a",
+  "command": "C:\\Users\\G14\\AppData\\Local\\Android\\Sdk\\ndk\\27.0.12077973\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=aarch64-none-linux-android27 --sysroot=C:/Users/G14/AppData/Local/Android/Sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dtsdf_native_EXPORTS -I\"C:/Users/G14/Documents/LIGHT Internship Tests/ARCORE TEST/app/src/main/cpp\" -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O2 -fno-limit-debug-info  -fPIC -std=c++17 -O2 -ffast-math -o CMakeFiles\\tsdf_native.dir\\tsdf_volume.cpp.o -c \"C:\\Users\\G14\\Documents\\LIGHT Internship Tests\\ARCORE TEST\\app\\src\\main\\cpp\\tsdf_volume.cpp\"",
+  "file": "C:\\Users\\G14\\Documents\\LIGHT Internship Tests\\ARCORE TEST\\app\\src\\main\\cpp\\tsdf_volume.cpp"
+},
+{
+  "directory": "C:/Users/G14/Documents/LIGHT Internship Tests/ARCORE TEST/app/.cxx/Debug/58373q21/arm64-v8a",
+  "command": "C:\\Users\\G14\\AppData\\Local\\Android\\Sdk\\ndk\\27.0.12077973\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=aarch64-none-linux-android27 --sysroot=C:/Users/G14/AppData/Local/Android/Sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dtsdf_native_EXPORTS -I\"C:/Users/G14/Documents/LIGHT Internship Tests/ARCORE TEST/app/src/main/cpp\" -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O2 -fno-limit-debug-info  -fPIC -std=c++17 -O2 -ffast-math -o CMakeFiles\\tsdf_native.dir\\marching_cubes.cpp.o -c \"C:\\Users\\G14\\Documents\\LIGHT Internship Tests\\ARCORE TEST\\app\\src\\main\\cpp\\marching_cubes.cpp\"",
+  "file": "C:\\Users\\G14\\Documents\\LIGHT Internship Tests\\ARCORE TEST\\app\\src\\main\\cpp\\marching_cubes.cpp"
+},
+{
+  "directory": "C:/Users/G14/Documents/LIGHT Internship Tests/ARCORE TEST/app/.cxx/Debug/58373q21/arm64-v8a",
+  "command": "C:\\Users\\G14\\AppData\\Local\\Android\\Sdk\\ndk\\27.0.12077973\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=aarch64-none-linux-android27 --sysroot=C:/Users/G14/AppData/Local/Android/Sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dtsdf_native_EXPORTS -I\"C:/Users/G14/Documents/LIGHT Internship Tests/ARCORE TEST/app/src/main/cpp\" -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O2 -fno-limit-debug-info  -fPIC -std=c++17 -O2 -ffast-math -o CMakeFiles\\tsdf_native.dir\\jni_bridge.cpp.o -c \"C:\\Users\\G14\\Documents\\LIGHT Internship Tests\\ARCORE TEST\\app\\src\\main\\cpp\\jni_bridge.cpp\"",
+  "file": "C:\\Users\\G14\\Documents\\LIGHT Internship Tests\\ARCORE TEST\\app\\src\\main\\cpp\\jni_bridge.cpp"
+}
+]

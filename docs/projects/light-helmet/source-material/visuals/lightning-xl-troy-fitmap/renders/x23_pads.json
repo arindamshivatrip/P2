@@ -1,0 +1,217 @@
+{
+ "pose": {
+  "loc": [
+   1.0,
+   -34.0,
+   14.0
+  ],
+  "rotE_deg": [
+   2.013953420651368,
+   -1.3650069023247013,
+   -1.171053115393317
+  ]
+ },
+ "pad_model": "puck per station from the XL ray registry footprint (centroid, area, mean ray direction) at the prescribed NOMINAL stack height. Pads are not modelled in this project; this is a constructed visualisation, not an asset.",
+ "colours": {
+  "green": "gap inside the pad's working band",
+  "red": "gap below the compressed limit",
+  "amber": "gap above nominal - pad never reaches the head",
+  "dark blue": "give 0-5 mm, the conservative figure every verdict here relies on",
+  "pale blue": "give 5-10 mm, measured headroom not leaned on"
+ },
+ "give": {
+  "mm": [
+   5.0,
+   10.0
+  ],
+  "provenance": "measured by Kodiak on an XL - the size under prescription",
+  "drawn_as": "a sleeve of the same footprint extending BACKWARD from the station face, i.e. the standoff the pod retreats through before the foam carries load",
+  "role": "interference headroom only. It does not thin any stack on this sheet.",
+  "intrusions_it_absorbs": {
+   "JL1": 0.252,
+   "JR1": 0.437
+  }
+ },
+ "pads": [
+  {
+   "station": "FR",
+   "stack": "FULL+2",
+   "nominal_mm": 24.0,
+   "compressed_min_mm": 14.69,
+   "gap_mm": 17.325,
+   "state": "in band",
+   "radius_mm": 27.49
+  },
+  {
+   "station": "FL",
+   "stack": "FULL+2",
+   "nominal_mm": 24.0,
+   "compressed_min_mm": 14.69,
+   "gap_mm": 18.198,
+   "state": "in band",
+   "radius_mm": 26.15
+  },
+  {
+   "station": "C1",
+   "stack": "FULL+3",
+   "nominal_mm": 28.0,
+   "compressed_min_mm": 18.69,
+   "gap_mm": 20.132,
+   "state": "in band",
+   "radius_mm": 26.65
+  },
+  {
+   "station": "C2",
+   "stack": "FULL+2",
+   "nominal_mm": 24.0,
+   "compressed_min_mm": 14.69,
+   "gap_mm": 15.329,
+   "state": "in band",
+   "radius_mm": 26.61
+  },
+  {
+   "station": "C3",
+   "stack": "FULL+3",
+   "nominal_mm": 28.0,
+   "compressed_min_mm": 18.69,
+   "gap_mm": 21.459,
+   "state": "in band",
+   "radius_mm": 25.91
+  },
+  {
+   "station": "C4",
+   "stack": "FULL+2",
+   "nominal_mm": 24.0,
+   "compressed_min_mm": 14.69,
+   "gap_mm": 16.533,
+   "state": "in band",
+   "radius_mm": 25.58
+  },
+  {
+   "station": "CR1",
+   "stack": "FULL+2",
+   "nominal_mm": 24.0,
+   "compressed_min_mm": 14.69,
+   "gap_mm": 15.003,
+   "state": "in band",
+   "radius_mm": 24.58
+  },
+  {
+   "station": "CR2",
+   "stack": "FULL",
+   "nominal_mm": 16.0,
+   "compressed_min_mm": 6.69,
+   "gap_mm": 8.556,
+   "state": "in band",
+   "radius_mm": 22.86
+  },
+  {
+   "station": "CR3",
+   "stack": "FULL+2",
+   "nominal_mm": 24.0,
+   "compressed_min_mm": 14.69,
+   "gap_mm": 17.785,
+   "state": "in band",
+   "radius_mm": 23.96
+  },
+  {
+   "station": "CL1",
+   "stack": "FULL+2",
+   "nominal_mm": 24.0,
+   "compressed_min_mm": 14.69,
+   "gap_mm": 18.221,
+   "state": "in band",
+   "radius_mm": 25.0
+  },
+  {
+   "station": "CL2",
+   "stack": "FULL",
+   "nominal_mm": 16.0,
+   "compressed_min_mm": 6.69,
+   "gap_mm": 7.886,
+   "state": "in band",
+   "radius_mm": 24.92
+  },
+  {
+   "station": "CL3",
+   "stack": "FULL+3",
+   "nominal_mm": 28.0,
+   "compressed_min_mm": 18.69,
+   "gap_mm": 18.994,
+   "state": "in band",
+   "radius_mm": 25.96
+  },
+  {
+   "station": "BR1",
+   "stack": "FULL",
+   "nominal_mm": 16.0,
+   "compressed_min_mm": 6.69,
+   "gap_mm": 7.935,
+   "state": "in band",
+   "radius_mm": 23.37
+  },
+  {
+   "station": "BR2",
+   "stack": "HALF",
+   "nominal_mm": 8.0,
+   "compressed_min_mm": 3.16,
+   "gap_mm": 4.184,
+   "state": "in band",
+   "radius_mm": 23.56
+  },
+  {
+   "station": "BL1",
+   "stack": "FULL",
+   "nominal_mm": 16.0,
+   "compressed_min_mm": 6.69,
+   "gap_mm": 7.29,
+   "state": "in band",
+   "radius_mm": 23.53
+  },
+  {
+   "station": "BL2",
+   "stack": "HALF",
+   "nominal_mm": 8.0,
+   "compressed_min_mm": 3.16,
+   "gap_mm": 4.403,
+   "state": "in band",
+   "radius_mm": 26.15
+  },
+  {
+   "station": "JR1",
+   "stack": "HALF",
+   "nominal_mm": 8.0,
+   "compressed_min_mm": 3.16,
+   "gap_mm": 4.739,
+   "state": "in band",
+   "radius_mm": 23.59
+  },
+  {
+   "station": "JR2",
+   "stack": "FULL",
+   "nominal_mm": 16.0,
+   "compressed_min_mm": 6.69,
+   "gap_mm": 8.77,
+   "state": "in band",
+   "radius_mm": 25.28
+  },
+  {
+   "station": "JL1",
+   "stack": "HALF",
+   "nominal_mm": 8.0,
+   "compressed_min_mm": 3.16,
+   "gap_mm": 2.578,
+   "state": "OVER-COMPRESSED",
+   "radius_mm": 25.71
+  },
+  {
+   "station": "JL2",
+   "stack": "FULL",
+   "nominal_mm": 16.0,
+   "compressed_min_mm": 6.69,
+   "gap_mm": 8.172,
+   "state": "in band",
+   "radius_mm": 28.45
+  }
+ ]
+}

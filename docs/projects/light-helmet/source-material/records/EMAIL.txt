@@ -1,0 +1,34 @@
+
+Kodiak Brush
+Attachments
+Fri, Jul 10, 938 PM (4 days ago)
+to me
+
+
+
+Get Outlook for Android
+From Kodiak Brush
+Sent Monday, 22 June 2026 110935
+To Tristan Garbies tgarbies@k3dtechnology.com; Romain Aumeras raumeras@k3dtechnology.com
+Subject Biocore Fit Pressure Report Summary and Planning for July 20th Visit
+ 
+Hi Romain and Tristan,
+
+Alex at Biocore has confirmed that July 20th will work for us to visit Biocore to test fit our helmets - I will be present; please let me know if any representative from K3D will also be attending. 
+
+To prep for this visit, I have created the attached html comparison of the reports that Biocore has provided for our Apache Pro and Gladiator Thunder in sizes small and medium. Small used only the 8mm fitment pads while the Mediums were measured with both 8mm (legacy) and 16mm comfort pads. I have attached these 6 reports from Biocore along with a HTML summary that lets you flip between the heatmaps more easily. 
+
+Our strategy for Apache 2.0 fitment is to update the liner sizing to more directly match the surfaces of the NOCSAE headforms used for NFL testing and fitment pressure mapping. 
+
+To help assist in this resizing effort, we have gone through the exercise of performing fitpad static compression testing at 2 different loading conditions. We also performed this with a few of the pods from a Medium Apache Pro - we didn't observe measurable compression of the pods in this testing. Please see this measurement data in the attached excel document. 
+
+If you have any questions, please let me know. 
+
+All the best,
+Kodiak
+
+KODIAK BRUSH
+
+Director of Product
+
+LIGHT Helmets

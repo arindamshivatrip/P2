@@ -1,0 +1,8 @@
+﻿<resources>
+    <string name="app_name">ARCore Head Scan</string>
+    <string name="scanning">Scanning...</string>
+    <string name="marker_detected">Marker: LOCKED</string>
+    <string name="marker_not_detected">Marker: NOT DETECTED</string>
+    <string name="export_success">Mesh exported successfully</string>
+    <string name="export_failed">Export failed</string>
+</resources>

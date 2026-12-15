@@ -1,0 +1,45 @@
+{
+  "built_from": "LIGHTNING_LARGE_HELMET_MARKER_SOURCE_v3_PATCHED.blend",
+  "why_rebuilt": "user smoothed 6,979 vertices (max 19.5 mm) after the previous export; face indices are byte-identical so the old mapping stayed valid, but there is no reason to paint a stale surface",
+  "master": {
+    "verts": 157052,
+    "faces": 315650,
+    "triangles_only": true
+  },
+  "frame": "TOMAHAWK_CANONICAL_FRAME_V1 - +X wearer LEFT, +Y up, +Z front, mm",
+  "wearer_side_on_this_model": "NOT in question - measured canonical frame. +X = WEARER LEFT.",
+  "wearer_side_on_the_paper_map": "SEPARATE, still open: the annotated map puts L* names on the page-left column while the Tomahawk convention makes page-left wearer RIGHT. Does not affect this file.",
+  "guide_tones": {
+    "wearer_left_grey": 214,
+    "wearer_right_grey": 170,
+    "centreline_grey": 192,
+    "centre_band_mm": 8.0,
+    "all_achromatic": true,
+    "why_safe": "chroma 0; every palette colour has chroma >= 28, so a guide tone can never classify as a station"
+  },
+  "face_counts": {
+    "wearer_left": 171736,
+    "wearer_right": 134175,
+    "centreline": 9739,
+    "inner": 141379,
+    "outer": 174271
+  },
+  "paint_target": "LIGHTNING_LARGE_PAINTABLE_INNER.usdz",
+  "readback": {
+    "texture_only": true,
+    "arrays": [
+      "master_loop_uv.npy",
+      "master_faces.npy",
+      "master_verts_mm.npy",
+      "master_face_side.npy",
+      "inner_master_face_ids.npy"
+    ],
+    "uv_disjointness_verified": true,
+    "texels_mixing_distant_surfaces": 0
+  },
+  "markers": [
+    "MARKER_WEARER_LEFT",
+    "MARKER_WEARER_RIGHT",
+    "MARKER_FRONT"
+  ]
+}

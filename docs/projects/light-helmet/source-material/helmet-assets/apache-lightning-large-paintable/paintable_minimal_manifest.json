@@ -1,0 +1,21 @@
+{
+  "file": "LIGHTNING_LARGE_PAINTABLE.usdz  (fallback: LIGHTNING_LARGE_PAINTABLE_OBJ.zip)",
+  "replaces": "the inner-only export - the full shell is what was wanted",
+  "likely_cause_of_failure": "text-marker objects exported alongside the shell had no UV layer and no material; a mixed set like that is what strict USDZ readers reject",
+  "contents": "ONE object, ONE material, ONE texture. FULL shell - inner AND outer. No markers, no side tint, no extra objects.",
+  "wearer_side": "NOT marked on the model, by request - it lives on the coloured map. For reference the frame is unchanged: +X wearer LEFT, +Y up, +Z front.",
+  "built_from": "LIGHTNING_LARGE_HELMET_MARKER_SOURCE_v3_PATCHED.blend",
+  "faces": 315650,
+  "verts": 157052,
+  "units_in_file": "metres (USDZ convention); source is mm",
+  "scope": "FULL shell, all faces",
+  "uvs": "REUSED from master_loop_uv.npy - not re-unwrapped, so every readback array on disk remains valid byte for byte",
+  "readback_arrays_unchanged": [
+    "master_loop_uv.npy",
+    "master_faces.npy",
+    "master_verts_mm.npy",
+    "master_face_side.npy",
+    "inner_master_face_ids.npy"
+  ],
+  "base_grey": 200
+}

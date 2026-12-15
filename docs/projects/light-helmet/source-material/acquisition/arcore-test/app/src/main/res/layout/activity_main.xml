@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <!-- ARCore GL Surface fills the screen -->
+    <android.opengl.GLSurfaceView
+        android:id="@+id/glSurface"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Marker detection overlay — draws green rectangle around detected LIGHT target -->
+    <com.light.headscan.MarkerOverlayView
+        android:id="@+id/markerOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- HUD overlay (top) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:background="#BB000000"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tap START SCAN"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:fontFamily="monospace" />
+
+        <TextView
+            android:id="@+id/markerStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Marker: searching..."
+            android:textColor="#FF5555"
+            android:textSize="13sp"
+            android:layout_marginTop="4dp"
+            android:padding="4dp"
+            android:background="#33FFFFFF" />
+
+        <TextView
+            android:id="@+id/coverageText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Coverage: 0%"
+            android:textColor="#00FF88"
+            android:textSize="12sp"
+            android:layout_marginTop="6dp"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:layout_marginTop="4dp"
+            android:max="100"
+            android:progress="0"
+            android:progressTint="#00FF88"
+            android:backgroundTint="#444444"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/hintText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textColor="#AAAAAA"
+            android:textSize="11sp"
+            android:layout_marginTop="4dp" />
+
+    </LinearLayout>
+
+    <!-- Scan coverage ring — bottom-right, above buttons -->
+    <com.light.headscan.ScanRingView
+        android:id="@+id/scanRingView"
+        android:layout_width="150dp"
+        android:layout_height="185dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginBottom="88dp"
+        android:layout_marginEnd="12dp"
+        android:visibility="gone" />
+
+    <!-- Reset scan button — top-right corner, visible only during active scan -->
+    <Button
+        android:id="@+id/btnReset"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="10dp"
+        android:text="↺"
+        android:textSize="20sp"
+        android:padding="0dp"
+        android:backgroundTint="#BB333333"
+        android:textColor="#FFFFFF"
+        android:visibility="gone" />
+
+    <!-- Center crosshair -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="+"
+        android:textColor="#66FFFFFF"
+        android:textSize="32sp" />
+
+    <!-- Bottom buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="#BB000000"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:gravity="center">
+
+        <Button
+            android:id="@+id/btnScan"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:text="START SCAN"
+            android:textSize="14sp"
+            android:backgroundTint="#2196F3" />
+
+        <Button
+            android:id="@+id/btnFinish"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="FINISH"
+            android:textSize="14sp"
+            android:backgroundTint="#4CAF50"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+    <!-- ARCore initialisation overlay — covers everything until tracking starts -->
+    <LinearLayout
+        android:id="@+id/arInitOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#DD000000"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp">
+
+        <ProgressBar
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:indeterminateTint="#FFFFFF" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Initializing AR..."
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:fontFamily="monospace" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Slowly move camera around your space"
+            android:textColor="#AAAAAA"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:fontFamily="monospace" />
+
+    </LinearLayout>
+
+</FrameLayout>

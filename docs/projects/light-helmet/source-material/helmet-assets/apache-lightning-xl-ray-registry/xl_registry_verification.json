@@ -1,0 +1,197 @@
+{
+ "task": "XL x02 - registry verification",
+ "reads": "only the saved registry arrays and the source mesh; does not import x01",
+ "rays": 500,
+ "origin_reconstruction_max_mm": 0.0,
+ "direction_reconstruction_max": 0.0,
+ "headward_worst_dot": -0.6343867211812129,
+ "headward_rays_failing": 0,
+ "inverted_face_leak": [],
+ "coverage": [
+  {
+   "station": "FR",
+   "faces": 760,
+   "area_mm2": 2374.7,
+   "coverage_median_mm": 4.215,
+   "coverage_max_mm": 12.216,
+   "extent_mm": 58.6,
+   "coverage_max_over_extent": 0.2084
+  },
+  {
+   "station": "FL",
+   "faces": 732,
+   "area_mm2": 2148.7,
+   "coverage_median_mm": 4.007,
+   "coverage_max_mm": 10.913,
+   "extent_mm": 56.55,
+   "coverage_max_over_extent": 0.193
+  },
+  {
+   "station": "C1",
+   "faces": 826,
+   "area_mm2": 2231.1,
+   "coverage_median_mm": 4.214,
+   "coverage_max_mm": 10.969,
+   "extent_mm": 56.5,
+   "coverage_max_over_extent": 0.1941
+  },
+  {
+   "station": "C2",
+   "faces": 768,
+   "area_mm2": 2225.1,
+   "coverage_median_mm": 4.171,
+   "coverage_max_mm": 10.91,
+   "extent_mm": 57.32,
+   "coverage_max_over_extent": 0.1903
+  },
+  {
+   "station": "C3",
+   "faces": 736,
+   "area_mm2": 2109.0,
+   "coverage_median_mm": 3.855,
+   "coverage_max_mm": 10.522,
+   "extent_mm": 55.11,
+   "coverage_max_over_extent": 0.1909
+  },
+  {
+   "station": "C4",
+   "faces": 793,
+   "area_mm2": 2056.4,
+   "coverage_median_mm": 4.046,
+   "coverage_max_mm": 9.414,
+   "extent_mm": 54.0,
+   "coverage_max_over_extent": 0.1743
+  },
+  {
+   "station": "CR1",
+   "faces": 639,
+   "area_mm2": 1897.7,
+   "coverage_median_mm": 3.894,
+   "coverage_max_mm": 10.827,
+   "extent_mm": 53.94,
+   "coverage_max_over_extent": 0.2007
+  },
+  {
+   "station": "CR2",
+   "faces": 585,
+   "area_mm2": 1641.3,
+   "coverage_median_mm": 3.444,
+   "coverage_max_mm": 8.973,
+   "extent_mm": 50.95,
+   "coverage_max_over_extent": 0.1761
+  },
+  {
+   "station": "CR3",
+   "faces": 673,
+   "area_mm2": 1803.2,
+   "coverage_median_mm": 3.659,
+   "coverage_max_mm": 10.066,
+   "extent_mm": 54.81,
+   "coverage_max_over_extent": 0.1837
+  },
+  {
+   "station": "CL1",
+   "faces": 656,
+   "area_mm2": 1963.9,
+   "coverage_median_mm": 3.925,
+   "coverage_max_mm": 9.765,
+   "extent_mm": 52.15,
+   "coverage_max_over_extent": 0.1873
+  },
+  {
+   "station": "CL2",
+   "faces": 630,
+   "area_mm2": 1951.5,
+   "coverage_median_mm": 3.8,
+   "coverage_max_mm": 8.833,
+   "extent_mm": 53.5,
+   "coverage_max_over_extent": 0.1651
+  },
+  {
+   "station": "CL3",
+   "faces": 739,
+   "area_mm2": 2117.0,
+   "coverage_median_mm": 3.938,
+   "coverage_max_mm": 10.71,
+   "extent_mm": 58.2,
+   "coverage_max_over_extent": 0.184
+  },
+  {
+   "station": "BR1",
+   "faces": 574,
+   "area_mm2": 1715.1,
+   "coverage_median_mm": 3.579,
+   "coverage_max_mm": 8.226,
+   "extent_mm": 51.65,
+   "coverage_max_over_extent": 0.1593
+  },
+  {
+   "station": "BR2",
+   "faces": 711,
+   "area_mm2": 1744.3,
+   "coverage_median_mm": 3.713,
+   "coverage_max_mm": 9.88,
+   "extent_mm": 51.59,
+   "coverage_max_over_extent": 0.1915
+  },
+  {
+   "station": "BL1",
+   "faces": 576,
+   "area_mm2": 1740.1,
+   "coverage_median_mm": 3.722,
+   "coverage_max_mm": 8.494,
+   "extent_mm": 49.58,
+   "coverage_max_over_extent": 0.1713
+  },
+  {
+   "station": "BL2",
+   "faces": 725,
+   "area_mm2": 2147.9,
+   "coverage_median_mm": 4.07,
+   "coverage_max_mm": 11.494,
+   "extent_mm": 58.34,
+   "coverage_max_over_extent": 0.197
+  },
+  {
+   "station": "JR1",
+   "faces": 651,
+   "area_mm2": 1748.0,
+   "coverage_median_mm": 3.414,
+   "coverage_max_mm": 11.23,
+   "extent_mm": 51.93,
+   "coverage_max_over_extent": 0.2163
+  },
+  {
+   "station": "JR2",
+   "faces": 775,
+   "area_mm2": 2014.6,
+   "coverage_median_mm": 3.777,
+   "coverage_max_mm": 9.027,
+   "extent_mm": 55.47,
+   "coverage_max_over_extent": 0.1627
+  },
+  {
+   "station": "JL1",
+   "faces": 532,
+   "area_mm2": 2077.1,
+   "coverage_median_mm": 3.845,
+   "coverage_max_mm": 10.829,
+   "extent_mm": 54.16,
+   "coverage_max_over_extent": 0.1999
+  },
+  {
+   "station": "JL2",
+   "faces": 773,
+   "area_mm2": 2546.4,
+   "coverage_median_mm": 4.548,
+   "coverage_max_mm": 13.052,
+   "extent_mm": 63.37,
+   "coverage_max_over_extent": 0.2059
+  }
+ ],
+ "coverage_max_over_extent_median": 0.1906,
+ "coverage_max_over_extent_worst": 0.2163,
+ "coverage_worst_station": "JR1",
+ "failures": [],
+ "VERDICT": "PASS"
+}

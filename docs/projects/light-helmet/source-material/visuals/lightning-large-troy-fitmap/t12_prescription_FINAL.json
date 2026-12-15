@@ -1,0 +1,230 @@
+{
+  "subject": "Troy",
+  "helmet": "Apache Lightning Large",
+  "pose": {
+    "pitch": 2.0,
+    "tx": 2.0,
+    "ty": -28.5,
+    "tz": 19.5
+  },
+  "head_mesh": "Troy_v3 hair-compressed, user-brushed - OUTSIDE the package hair policy",
+  "give_role": "NONE for stack selection. Stacks are sized as if standoff = 0 so the pod bottoms against the shell and the foam carries the load. The give's real value is interference headroom at the tight end - it is why the 1.51 mm overlap at JR1 is absorbed instead of being a hard stop.",
+  "superseded": {
+    "t10_16_shims": "give widened the band and contact-maximal took the thickest - the give wrongly ADDED shims",
+    "t11_A_6_shims": "treated the standoff as filling the gap so thinner stacks sufficed - geometrically sound but the pod then relies on its own float to reach the head, touching without gripping, which is the defect Kodiak reported"
+  },
+  "rules": {
+    "R1": "jaw with overlap -> minimum pad (cheek clamping is retention)",
+    "R3": "rear on nape hair fractionally under the HALF floor -> minimum pad"
+  },
+  "objective": "CONTACT_MAXIMAL, standoff = 0",
+  "prescription": [
+    {
+      "station": "BL1",
+      "tissue": "COMPLIANT",
+      "median_gap_mm": 6.797,
+      "min_gap_mm": 4.652,
+      "stack": "FULL",
+      "base": "FULL",
+      "shims": 0,
+      "basis": "contact-maximal, standoff treated as 0"
+    },
+    {
+      "station": "BL2",
+      "tissue": "COMPLIANT",
+      "median_gap_mm": 2.754,
+      "min_gap_mm": 0.888,
+      "stack": "HT",
+      "base": "HT",
+      "shims": 0,
+      "basis": "R3 rear on nape hair, 0.41 mm under the HALF floor"
+    },
+    {
+      "station": "BR1",
+      "tissue": "COMPLIANT",
+      "median_gap_mm": 7.411,
+      "min_gap_mm": 6.066,
+      "stack": "FULL",
+      "base": "FULL",
+      "shims": 0,
+      "basis": "contact-maximal, standoff treated as 0"
+    },
+    {
+      "station": "BR2",
+      "tissue": "COMPLIANT",
+      "median_gap_mm": 3.819,
+      "min_gap_mm": 1.368,
+      "stack": "HT",
+      "base": "HT",
+      "shims": 0,
+      "basis": "contact-maximal, standoff treated as 0"
+    },
+    {
+      "station": "C1",
+      "tissue": "RIGID",
+      "median_gap_mm": 10.154,
+      "min_gap_mm": 3.29,
+      "stack": "FULL",
+      "base": "FULL",
+      "shims": 0,
+      "basis": "contact-maximal, standoff treated as 0"
+    },
+    {
+      "station": "C2",
+      "tissue": "RIGID",
+      "median_gap_mm": 13.727,
+      "min_gap_mm": 5.058,
+      "stack": "FULL x1",
+      "base": "FULL",
+      "shims": 1,
+      "basis": "contact-maximal, standoff treated as 0"
+    },
+    {
+      "station": "C3",
+      "tissue": "RIGID",
+      "median_gap_mm": 18.527,
+      "min_gap_mm": 14.207,
+      "stack": "FULL x2",
+      "base": "FULL",
+      "shims": 2,
+      "basis": "contact-maximal, standoff treated as 0"
+    },
+    {
+      "station": "C4",
+      "tissue": "RIGID",
+      "median_gap_mm": 11.57,
+      "min_gap_mm": 8.315,
+      "stack": "FULL x1",
+      "base": "FULL",
+      "shims": 1,
+      "basis": "contact-maximal, standoff treated as 0"
+    },
+    {
+      "station": "CL1",
+      "tissue": "RIGID",
+      "median_gap_mm": 14.708,
+      "min_gap_mm": 10.767,
+      "stack": "FULL x2",
+      "base": "FULL",
+      "shims": 2,
+      "basis": "contact-maximal, standoff treated as 0"
+    },
+    {
+      "station": "CL2",
+      "tissue": "RIGID",
+      "median_gap_mm": 8.454,
+      "min_gap_mm": 6.105,
+      "stack": "FULL",
+      "base": "FULL",
+      "shims": 0,
+      "basis": "contact-maximal, standoff treated as 0"
+    },
+    {
+      "station": "CL3",
+      "tissue": "RIGID",
+      "median_gap_mm": 11.784,
+      "min_gap_mm": 8.743,
+      "stack": "FULL x1",
+      "base": "FULL",
+      "shims": 1,
+      "basis": "contact-maximal, standoff treated as 0"
+    },
+    {
+      "station": "CR1",
+      "tissue": "RIGID",
+      "median_gap_mm": 9.173,
+      "min_gap_mm": 3.149,
+      "stack": "FULL",
+      "base": "FULL",
+      "shims": 0,
+      "basis": "contact-maximal, standoff treated as 0"
+    },
+    {
+      "station": "CR2",
+      "tissue": "RIGID",
+      "median_gap_mm": 6.253,
+      "min_gap_mm": -0.646,
+      "stack": "HT",
+      "base": "HT",
+      "shims": 0,
+      "basis": "contact-maximal, standoff treated as 0"
+    },
+    {
+      "station": "CR3",
+      "tissue": "RIGID",
+      "median_gap_mm": 16.733,
+      "min_gap_mm": 14.174,
+      "stack": "FULL x2",
+      "base": "FULL",
+      "shims": 2,
+      "basis": "contact-maximal, standoff treated as 0"
+    },
+    {
+      "station": "FL",
+      "tissue": "RIGID",
+      "median_gap_mm": 10.572,
+      "min_gap_mm": 3.138,
+      "stack": "FULL",
+      "base": "FULL",
+      "shims": 0,
+      "basis": "contact-maximal, standoff treated as 0"
+    },
+    {
+      "station": "FR",
+      "tissue": "RIGID",
+      "median_gap_mm": 9.262,
+      "min_gap_mm": 1.83,
+      "stack": "FULL",
+      "base": "FULL",
+      "shims": 0,
+      "basis": "contact-maximal, standoff treated as 0"
+    },
+    {
+      "station": "JL1",
+      "tissue": "COMPLIANT",
+      "median_gap_mm": 3.163,
+      "min_gap_mm": 0.856,
+      "stack": "HT",
+      "base": "HT",
+      "shims": 0,
+      "basis": "contact-maximal, standoff treated as 0"
+    },
+    {
+      "station": "JL2",
+      "tissue": "COMPLIANT",
+      "median_gap_mm": 5.619,
+      "min_gap_mm": -0.371,
+      "stack": "HT",
+      "base": "HT",
+      "shims": 0,
+      "basis": "R1 jaw overlap -> minimum pad, clamping"
+    },
+    {
+      "station": "JR1",
+      "tissue": "COMPLIANT",
+      "median_gap_mm": 2.759,
+      "min_gap_mm": -1.51,
+      "stack": "HT",
+      "base": "HT",
+      "shims": 0,
+      "basis": "R1 jaw overlap -> minimum pad, clamping"
+    },
+    {
+      "station": "JR2",
+      "tissue": "COMPLIANT",
+      "median_gap_mm": 9.664,
+      "min_gap_mm": 5.851,
+      "stack": "FULL",
+      "base": "FULL",
+      "shims": 0,
+      "basis": "contact-maximal, standoff treated as 0"
+    }
+  ],
+  "totals": {
+    "FULL": 14,
+    "HT": 6,
+    "shims": 9
+  },
+  "qa_failures": [],
+  "STATUS": "COMPUTATIONAL CANDIDATE - NOT A FIT APPROVAL. No physical trial."
+}

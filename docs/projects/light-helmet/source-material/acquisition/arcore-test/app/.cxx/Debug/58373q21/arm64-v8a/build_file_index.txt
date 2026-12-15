@@ -1,0 +1,1 @@
+C:\Users\G14\Documents\LIGHT Internship Tests\ARCORE TEST\app\src\main\cpp\CMakeLists.txt

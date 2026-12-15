@@ -1,0 +1,35 @@
+# ninja log v5
+20	4472	8039412015654359	CMakeFiles/tsdf_native.dir/jni_bridge.cpp.o	c9ef191744deb0fc
+2	4697	8039412017624344	CMakeFiles/tsdf_native.dir/tsdf_volume.cpp.o	dc9d8357765f30a1
+36	5432	8039412025206912	CMakeFiles/tsdf_native.dir/marching_cubes.cpp.o	4b5a6237a41bdb29
+5432	5664	8039412027639885	C:/Users/G14/Documents/LIGHT Internship Tests/ARCORE TEST/app/build/intermediates/cxx/Debug/58373q21/obj/arm64-v8a/libtsdf_native.so	456b625ea5238848
+25	2724	8039497034058628	CMakeFiles/tsdf_native.dir/jni_bridge.cpp.o	c9ef191744deb0fc
+15	2737	8039497034198688	CMakeFiles/tsdf_native.dir/tsdf_volume.cpp.o	dc9d8357765f30a1
+2737	2904	8039497035919043	C:/Users/G14/Documents/LIGHT Internship Tests/ARCORE TEST/app/build/intermediates/cxx/Debug/58373q21/obj/arm64-v8a/libtsdf_native.so	456b625ea5238848
+25	1896	8050527669954335	CMakeFiles/tsdf_native.dir/tsdf_volume.cpp.o	dc9d8357765f30a1
+1897	2239	8050527673394700	C:/Users/G14/Documents/LIGHT Internship Tests/ARCORE TEST/app/build/intermediates/cxx/Debug/58373q21/obj/arm64-v8a/libtsdf_native.so	456b625ea5238848
+5	2206	8050538042788255	CMakeFiles/tsdf_native.dir/marching_cubes.cpp.o	4b5a6237a41bdb29
+2207	2350	8050538044264227	C:/Users/G14/Documents/LIGHT Internship Tests/ARCORE TEST/app/build/intermediates/cxx/Debug/58373q21/obj/arm64-v8a/libtsdf_native.so	456b625ea5238848
+41	2240	8050687132909415	CMakeFiles/tsdf_native.dir/jni_bridge.cpp.o	c9ef191744deb0fc
+29	2250	8050687133004734	CMakeFiles/tsdf_native.dir/tsdf_volume.cpp.o	dc9d8357765f30a1
+35	2571	8050687136211935	CMakeFiles/tsdf_native.dir/marching_cubes.cpp.o	4b5a6237a41bdb29
+2572	2734	8050687137866174	C:/Users/G14/Documents/LIGHT Internship Tests/ARCORE TEST/app/build/intermediates/cxx/Debug/58373q21/obj/arm64-v8a/libtsdf_native.so	456b625ea5238848
+0	9	0	clean	328cdeba202b54f7
+17	1837	8050702836362504	CMakeFiles/tsdf_native.dir/jni_bridge.cpp.o	c9ef191744deb0fc
+9	1923	8050702837260647	CMakeFiles/tsdf_native.dir/tsdf_volume.cpp.o	dc9d8357765f30a1
+28	2324	8050702841305364	CMakeFiles/tsdf_native.dir/marching_cubes.cpp.o	4b5a6237a41bdb29
+2324	2427	8050702842371473	C:/Users/G14/Documents/LIGHT Internship Tests/ARCORE TEST/app/build/intermediates/cxx/Debug/58373q21/obj/arm64-v8a/libtsdf_native.so	456b625ea5238848
+27	1967	8050713777343071	CMakeFiles/tsdf_native.dir/tsdf_volume.cpp.o	dc9d8357765f30a1
+1968	2288	8050713780634692	C:/Users/G14/Documents/LIGHT Internship Tests/ARCORE TEST/app/build/intermediates/cxx/Debug/58373q21/obj/arm64-v8a/libtsdf_native.so	456b625ea5238848
+6	1867	8050723042271596	CMakeFiles/tsdf_native.dir/tsdf_volume.cpp.o	dc9d8357765f30a1
+1868	2020	8050723043834671	C:/Users/G14/Documents/LIGHT Internship Tests/ARCORE TEST/app/build/intermediates/cxx/Debug/58373q21/obj/arm64-v8a/libtsdf_native.so	456b625ea5238848
+7	2106	8050743637817015	CMakeFiles/tsdf_native.dir/marching_cubes.cpp.o	4b5a6237a41bdb29
+2107	2247	8050743639277619	C:/Users/G14/Documents/LIGHT Internship Tests/ARCORE TEST/app/build/intermediates/cxx/Debug/58373q21/obj/arm64-v8a/libtsdf_native.so	456b625ea5238848
+5	1911	8050753290793435	CMakeFiles/tsdf_native.dir/tsdf_volume.cpp.o	dc9d8357765f30a1
+1912	2057	8050753292337346	C:/Users/G14/Documents/LIGHT Internship Tests/ARCORE TEST/app/build/intermediates/cxx/Debug/58373q21/obj/arm64-v8a/libtsdf_native.so	456b625ea5238848
+8	1373	8050759931221899	CMakeFiles/tsdf_native.dir/tsdf_volume.cpp.o	dc9d8357765f30a1
+1374	1477	8050759932288161	C:/Users/G14/Documents/LIGHT Internship Tests/ARCORE TEST/app/build/intermediates/cxx/Debug/58373q21/obj/arm64-v8a/libtsdf_native.so	456b625ea5238848
+48	1891	8050778430294144	CMakeFiles/tsdf_native.dir/jni_bridge.cpp.o	c9ef191744deb0fc
+36	1927	8050778430654400	CMakeFiles/tsdf_native.dir/tsdf_volume.cpp.o	dc9d8357765f30a1
+43	2225	8050778433641646	CMakeFiles/tsdf_native.dir/marching_cubes.cpp.o	4b5a6237a41bdb29
+2226	2404	8050778435467084	C:/Users/G14/Documents/LIGHT Internship Tests/ARCORE TEST/app/build/intermediates/cxx/Debug/58373q21/obj/arm64-v8a/libtsdf_native.so	456b625ea5238848

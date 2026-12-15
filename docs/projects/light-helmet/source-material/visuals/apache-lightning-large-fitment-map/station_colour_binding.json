@@ -1,0 +1,224 @@
+{
+  "purpose": "station -> paint colour binding for the Apache Lightning / Large Procreate pass",
+  "paint_target": "paintable/LIGHTNING_LARGE_PAINTABLE.usdz (full shell)",
+  "readback": "sample the returned texture at paintable/master_loop_uv.npy; classify each texel to the nearest colour below; unpainted base grey means 'no station'",
+  "assignment_rule": "maximise the minimum CIELAB distance across a confusion graph of mirror pairs and spatially adjacent stations",
+  "min_dE_across_confusion_graph": 108.6,
+  "min_dE_between_mirror_pairs": 108.7,
+  "closest_confusable_pair": {
+    "a": "C4",
+    "b": "CR3",
+    "relation": "adjacent on the helmet",
+    "dE": 108.6
+  },
+  "counts": {
+    "round_pads": 14,
+    "forehead_pad_positions": 2,
+    "jaw_pad_positions": 4,
+    "total_named_positions": 20
+  },
+  "stations": {
+    "FR": {
+      "colour_index": 2,
+      "hex": "#00F500",
+      "rgb": [
+        0,
+        245,
+        0
+      ],
+      "kind": "FOREHEAD"
+    },
+    "FL": {
+      "colour_index": 8,
+      "hex": "#7D3C0F",
+      "rgb": [
+        125,
+        60,
+        15
+      ],
+      "kind": "FOREHEAD"
+    },
+    "C1": {
+      "colour_index": 14,
+      "hex": "#A041E1",
+      "rgb": [
+        160,
+        65,
+        225
+      ],
+      "kind": "ROUND"
+    },
+    "C2": {
+      "colour_index": 17,
+      "hex": "#FFB478",
+      "rgb": [
+        255,
+        180,
+        120
+      ],
+      "kind": "ROUND"
+    },
+    "C3": {
+      "colour_index": 1,
+      "hex": "#0000FF",
+      "rgb": [
+        0,
+        0,
+        255
+      ],
+      "kind": "ROUND"
+    },
+    "C4": {
+      "colour_index": 12,
+      "hex": "#00B4FF",
+      "rgb": [
+        0,
+        180,
+        255
+      ],
+      "kind": "ROUND"
+    },
+    "CR1": {
+      "colour_index": 16,
+      "hex": "#00736E",
+      "rgb": [
+        0,
+        115,
+        110
+      ],
+      "kind": "ROUND"
+    },
+    "CR2": {
+      "colour_index": 4,
+      "hex": "#FF23B4",
+      "rgb": [
+        255,
+        35,
+        180
+      ],
+      "kind": "ROUND"
+    },
+    "CR3": {
+      "colour_index": 13,
+      "hex": "#AFE664",
+      "rgb": [
+        175,
+        230,
+        100
+      ],
+      "kind": "ROUND"
+    },
+    "BR1": {
+      "colour_index": 15,
+      "hex": "#FF506E",
+      "rgb": [
+        255,
+        80,
+        110
+      ],
+      "kind": "ROUND"
+    },
+    "BR2": {
+      "colour_index": 5,
+      "hex": "#FFCD00",
+      "rgb": [
+        255,
+        205,
+        0
+      ],
+      "kind": "ROUND"
+    },
+    "CL1": {
+      "colour_index": 19,
+      "hex": "#FF8200",
+      "rgb": [
+        255,
+        130,
+        0
+      ],
+      "kind": "ROUND"
+    },
+    "CL2": {
+      "colour_index": 9,
+      "hex": "#00F0BE",
+      "rgb": [
+        0,
+        240,
+        190
+      ],
+      "kind": "ROUND"
+    },
+    "CL3": {
+      "colour_index": 3,
+      "hex": "#FF0000",
+      "rgb": [
+        255,
+        0,
+        0
+      ],
+      "kind": "ROUND"
+    },
+    "BL1": {
+      "colour_index": 20,
+      "hex": "#28EBFF",
+      "rgb": [
+        40,
+        235,
+        255
+      ],
+      "kind": "ROUND"
+    },
+    "BL2": {
+      "colour_index": 11,
+      "hex": "#872D5F",
+      "rgb": [
+        135,
+        45,
+        95
+      ],
+      "kind": "ROUND"
+    },
+    "JR1": {
+      "colour_index": 6,
+      "hex": "#0046A5",
+      "rgb": [
+        0,
+        70,
+        165
+      ],
+      "kind": "JAW"
+    },
+    "JR2": {
+      "colour_index": 7,
+      "hex": "#005F00",
+      "rgb": [
+        0,
+        95,
+        0
+      ],
+      "kind": "JAW"
+    },
+    "JL1": {
+      "colour_index": 18,
+      "hex": "#8C8200",
+      "rgb": [
+        140,
+        130,
+        0
+      ],
+      "kind": "JAW"
+    },
+    "JL2": {
+      "colour_index": 10,
+      "hex": "#E6A5FF",
+      "rgb": [
+        230,
+        165,
+        255
+      ],
+      "kind": "JAW"
+    }
+  },
+  "wearer_side": "RESOLVED - page-LEFT column = WEARER RIGHT (*R names), page-RIGHT column = WEARER LEFT (*L names). Matches the Tomahawk convention.",
+  "note": "names are labels on POSITIONS; every position carries a unique colour, so any future relabel is a software change, never a repaint."
+}

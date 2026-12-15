@@ -1,0 +1,416 @@
+{
+ "subject": "Troy",
+ "helmet": "Apache Lightning XL",
+ "pose": {
+  "loc": [
+   1.0,
+   -34.0,
+   14.0
+  ],
+  "rotE_deg": [
+   2.013953420651368,
+   -1.3650069023247013,
+   -1.171053115393317
+  ]
+ },
+ "pose_provenance": "4-D joint search over pitch/tx/ty/tz, verified at full resolution (14_joint4d). red 90, amber 1310, deepest interference 0.941 mm.",
+ "head_mesh": "Troy_v3 hair-compressed, user-brushed - OUTSIDE the package hair policy",
+ "ladder": {
+  "HALF_mm": [
+   3.16,
+   8.0
+  ],
+  "FULL_mm": [
+   6.69,
+   16.0
+  ],
+  "shim_mm": 4.0,
+  "max_shims": 4,
+  "reach_mm": [
+   3.16,
+   32.0
+  ]
+ },
+ "objective": "CONTACT_MAXIMAL - the thickest legal stack whose band contains the gap, so the pad touches rather than leaving slack",
+ "give": {
+  "value_mm": [
+   5.0,
+   10.0
+  ],
+  "provenance": "measured by Kodiak on an XL - the only figure in this project measured on the size under prescription rather than inferred from another",
+  "how_it_is_used": "as INTERFERENCE HEADROOM only. A station whose head intrudes by less than the give is absorbed by the pod retreating.",
+  "how_it_is_NOT_used": "it does not thin the stack. A pod that can retreat still has to bottom out before the foam carries load, so every stack here is sized as though the standoff were zero. Treating standoff as gap-filling shrank the Large prescription and was wrong."
+ },
+ "cheek_rule": {
+  "stations": [
+   "JL1",
+   "JL2",
+   "JR1",
+   "JR2"
+  ],
+  "rule": "a jaw station whose head overlaps gets the MINIMUM pad and nothing more",
+  "why": "the jaw pads bear on cheek soft tissue over the masseter. Overlap there is the clamping force that retains the helmet, working with the chinstrap - not interference. Cheek tissue compresses by many millimetres, far more than any number in this table.",
+  "not_established": "'compliant' does not license unlimited overlap. Nothing here establishes the upper bound on comfortable cheek compression."
+ },
+ "nape_rule": {
+  "stations": [
+   "BL1",
+   "BL2",
+   "BR1",
+   "BR2"
+  ],
+  "rule": "a gap fractionally under the half-pad floor is minimum-pad contact",
+  "why": "the rear stations bear on compressible hair under the cap edge, not scalp",
+  "caveat": "that hair geometry was hand-sculpted in the v3 compression pass, so these gaps carry that uncertainty rather than being measurements of Troy"
+ },
+ "prescription": [
+  {
+   "station": "BL1",
+   "tissue": "NAPE",
+   "median_gap_mm": 7.29,
+   "min_gap_mm": 3.929,
+   "stack": "FULL",
+   "base": "FULL",
+   "shims": 0,
+   "stack_band_mm": [
+    6.69,
+    16.0
+   ],
+   "intrudes": false,
+   "intrusion_absorbed_by_give": null,
+   "basis": "nape, stacked for contact"
+  },
+  {
+   "station": "BL2",
+   "tissue": "NAPE",
+   "median_gap_mm": 4.403,
+   "min_gap_mm": 0.084,
+   "stack": "HALF",
+   "base": "HALF",
+   "shims": 0,
+   "stack_band_mm": [
+    3.16,
+    8.0
+   ],
+   "intrudes": false,
+   "intrusion_absorbed_by_give": null,
+   "basis": "nape, stacked for contact"
+  },
+  {
+   "station": "BR1",
+   "tissue": "NAPE",
+   "median_gap_mm": 7.935,
+   "min_gap_mm": 5.329,
+   "stack": "FULL",
+   "base": "FULL",
+   "shims": 0,
+   "stack_band_mm": [
+    6.69,
+    16.0
+   ],
+   "intrudes": false,
+   "intrusion_absorbed_by_give": null,
+   "basis": "nape, stacked for contact"
+  },
+  {
+   "station": "BR2",
+   "tissue": "NAPE",
+   "median_gap_mm": 4.184,
+   "min_gap_mm": 2.588,
+   "stack": "HALF",
+   "base": "HALF",
+   "shims": 0,
+   "stack_band_mm": [
+    3.16,
+    8.0
+   ],
+   "intrudes": false,
+   "intrusion_absorbed_by_give": null,
+   "basis": "nape, stacked for contact"
+  },
+  {
+   "station": "C1",
+   "tissue": "RIGID",
+   "median_gap_mm": 20.132,
+   "min_gap_mm": 11.589,
+   "stack": "FULL+3",
+   "base": "FULL",
+   "shims": 3,
+   "stack_band_mm": [
+    18.69,
+    28.0
+   ],
+   "intrudes": false,
+   "intrusion_absorbed_by_give": null,
+   "basis": "rigid region, contact-maximal"
+  },
+  {
+   "station": "C2",
+   "tissue": "RIGID",
+   "median_gap_mm": 15.329,
+   "min_gap_mm": 8.002,
+   "stack": "FULL+2",
+   "base": "FULL",
+   "shims": 2,
+   "stack_band_mm": [
+    14.69,
+    24.0
+   ],
+   "intrudes": false,
+   "intrusion_absorbed_by_give": null,
+   "basis": "rigid region, contact-maximal"
+  },
+  {
+   "station": "C3",
+   "tissue": "RIGID",
+   "median_gap_mm": 21.459,
+   "min_gap_mm": 16.969,
+   "stack": "FULL+3",
+   "base": "FULL",
+   "shims": 3,
+   "stack_band_mm": [
+    18.69,
+    28.0
+   ],
+   "intrudes": false,
+   "intrusion_absorbed_by_give": null,
+   "basis": "rigid region, contact-maximal"
+  },
+  {
+   "station": "C4",
+   "tissue": "RIGID",
+   "median_gap_mm": 16.533,
+   "min_gap_mm": 9.56,
+   "stack": "FULL+2",
+   "base": "FULL",
+   "shims": 2,
+   "stack_band_mm": [
+    14.69,
+    24.0
+   ],
+   "intrudes": false,
+   "intrusion_absorbed_by_give": null,
+   "basis": "rigid region, contact-maximal"
+  },
+  {
+   "station": "CL1",
+   "tissue": "RIGID",
+   "median_gap_mm": 18.221,
+   "min_gap_mm": 12.563,
+   "stack": "FULL+2",
+   "base": "FULL",
+   "shims": 2,
+   "stack_band_mm": [
+    14.69,
+    24.0
+   ],
+   "intrudes": false,
+   "intrusion_absorbed_by_give": null,
+   "basis": "rigid region, contact-maximal"
+  },
+  {
+   "station": "CL2",
+   "tissue": "RIGID",
+   "median_gap_mm": 7.886,
+   "min_gap_mm": 3.238,
+   "stack": "FULL",
+   "base": "FULL",
+   "shims": 0,
+   "stack_band_mm": [
+    6.69,
+    16.0
+   ],
+   "intrudes": false,
+   "intrusion_absorbed_by_give": null,
+   "basis": "rigid region, contact-maximal"
+  },
+  {
+   "station": "CL3",
+   "tissue": "RIGID",
+   "median_gap_mm": 18.994,
+   "min_gap_mm": 15.482,
+   "stack": "FULL+3",
+   "base": "FULL",
+   "shims": 3,
+   "stack_band_mm": [
+    18.69,
+    28.0
+   ],
+   "intrudes": false,
+   "intrusion_absorbed_by_give": null,
+   "basis": "rigid region, contact-maximal"
+  },
+  {
+   "station": "CR1",
+   "tissue": "RIGID",
+   "median_gap_mm": 15.003,
+   "min_gap_mm": 7.207,
+   "stack": "FULL+2",
+   "base": "FULL",
+   "shims": 2,
+   "stack_band_mm": [
+    14.69,
+    24.0
+   ],
+   "intrudes": false,
+   "intrusion_absorbed_by_give": null,
+   "basis": "rigid region, contact-maximal"
+  },
+  {
+   "station": "CR2",
+   "tissue": "RIGID",
+   "median_gap_mm": 8.556,
+   "min_gap_mm": 1.542,
+   "stack": "FULL",
+   "base": "FULL",
+   "shims": 0,
+   "stack_band_mm": [
+    6.69,
+    16.0
+   ],
+   "intrudes": false,
+   "intrusion_absorbed_by_give": null,
+   "basis": "rigid region, contact-maximal"
+  },
+  {
+   "station": "CR3",
+   "tissue": "RIGID",
+   "median_gap_mm": 17.785,
+   "min_gap_mm": 15.671,
+   "stack": "FULL+2",
+   "base": "FULL",
+   "shims": 2,
+   "stack_band_mm": [
+    14.69,
+    24.0
+   ],
+   "intrudes": false,
+   "intrusion_absorbed_by_give": null,
+   "basis": "rigid region, contact-maximal"
+  },
+  {
+   "station": "FL",
+   "tissue": "RIGID",
+   "median_gap_mm": 18.198,
+   "min_gap_mm": 12.805,
+   "stack": "FULL+2",
+   "base": "FULL",
+   "shims": 2,
+   "stack_band_mm": [
+    14.69,
+    24.0
+   ],
+   "intrudes": false,
+   "intrusion_absorbed_by_give": null,
+   "basis": "rigid region, contact-maximal"
+  },
+  {
+   "station": "FR",
+   "tissue": "RIGID",
+   "median_gap_mm": 17.325,
+   "min_gap_mm": 10.789,
+   "stack": "FULL+2",
+   "base": "FULL",
+   "shims": 2,
+   "stack_band_mm": [
+    14.69,
+    24.0
+   ],
+   "intrudes": false,
+   "intrusion_absorbed_by_give": null,
+   "basis": "rigid region, contact-maximal"
+  },
+  {
+   "station": "JL1",
+   "tissue": "CHEEK",
+   "median_gap_mm": 2.578,
+   "min_gap_mm": -0.252,
+   "stack": "HALF",
+   "base": "HALF",
+   "shims": 0,
+   "stack_band_mm": [
+    3.16,
+    8.0
+   ],
+   "intrudes": true,
+   "intrusion_absorbed_by_give": true,
+   "basis": "cheek overlap 0.25 mm -> minimum pad; this is clamping, not interference"
+  },
+  {
+   "station": "JL2",
+   "tissue": "CHEEK",
+   "median_gap_mm": 8.172,
+   "min_gap_mm": 0.427,
+   "stack": "FULL",
+   "base": "FULL",
+   "shims": 0,
+   "stack_band_mm": [
+    6.69,
+    16.0
+   ],
+   "intrudes": false,
+   "intrusion_absorbed_by_give": null,
+   "basis": "cheek, no overlap - stacked for contact"
+  },
+  {
+   "station": "JR1",
+   "tissue": "CHEEK",
+   "median_gap_mm": 4.739,
+   "min_gap_mm": -0.437,
+   "stack": "HALF",
+   "base": "HALF",
+   "shims": 0,
+   "stack_band_mm": [
+    3.16,
+    8.0
+   ],
+   "intrudes": true,
+   "intrusion_absorbed_by_give": true,
+   "basis": "cheek overlap 0.44 mm -> minimum pad; this is clamping, not interference"
+  },
+  {
+   "station": "JR2",
+   "tissue": "CHEEK",
+   "median_gap_mm": 8.77,
+   "min_gap_mm": 3.582,
+   "stack": "FULL",
+   "base": "FULL",
+   "shims": 0,
+   "stack_band_mm": [
+    6.69,
+    16.0
+   ],
+   "intrudes": false,
+   "intrusion_absorbed_by_give": null,
+   "basis": "cheek, no overlap - stacked for contact"
+  }
+ ],
+ "totals": {
+  "FULL": 16,
+  "HT": 4,
+  "shims": 23,
+  "stations": 20
+ },
+ "qa_failures": [],
+ "intrusions": [
+  {
+   "station": "JL1",
+   "intrusion_mm": 0.252,
+   "absorbed_by_conservative_give": true
+  },
+  {
+   "station": "JR1",
+   "intrusion_mm": 0.437,
+   "absorbed_by_conservative_give": true
+  }
+ ],
+ "NOT_ESTABLISHED": [
+  "the 3.16 mm half-pad floor is SUBSTITUTED data (Creative Foam 8 mm, not the specified WeeTect pad). Every HT threshold inherits that.",
+  "AL-3 standoff is recorded as 0.0 mm and that is known to be wrong; no corrected value exists for the XL. The give figure above is a separate, measured quantity.",
+  "the ear canals are NOT in the vents at this pose - rho 2.84 left, 2.70 right against 1.0 for the vent boundary. No pose in the searched space put them there.",
+  "the XL scan was taken ASSEMBLED, so these gaps are measured above installed hardware, not above bare shell. What sits between shell and painted face beyond the EPP pod is not established.",
+  "tissue classes are anatomical judgement, not measured per-subject tissue thickness.",
+  "the AL-2 L/R station footprints on this shell are not mirror images - 2.10 mm mean mirror error - so individual station values are softer than their decimals suggest."
+ ],
+ "STATUS": "COMPUTATIONAL CANDIDATE - NOT A FIT APPROVAL. No physical trial."
+}

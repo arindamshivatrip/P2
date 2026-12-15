@@ -1,0 +1,331 @@
+{
+  "n_colours": 20,
+  "purpose": "Procreate paint legend for Apache Lightning / Large pad stations and component masks",
+  "station_names_assigned": false,
+  "note": "Lightning's pad layout (14 round + forehead + jaw set) differs from Tomahawk; slot assignment is the user's to make. These colours only guarantee separability.",
+  "method": "sRGB grid -> CIELAB -> greedy farthest-point (max-min dE76) selection",
+  "constraints": {
+    "L_star": [
+      32,
+      86
+    ],
+    "min_chroma": 28,
+    "base_texture_rgb": [
+      200,
+      200,
+      200
+    ],
+    "why": "avoids near-black (shading/cavity), near-white (unpainted base) and low-chroma colours that collapse under brush blending"
+  },
+  "min_pairwise_dE76": 39.6,
+  "mean_nearest_neighbour_dE76": 44.5,
+  "min_dE_to_base_grey": 44.3,
+  "painting_guidance": [
+    "hard round brush, 100% opacity, no soft edges - anti-aliased edges are the only place readback is uncertain",
+    "one colour per region, flat fill, no shading or texture",
+    "do not use the eyedropper on a blended edge; pick from this palette every time",
+    "leave everything else unpainted so the base grey means 'no station'"
+  ],
+  "colours": [
+    {
+      "index": 1,
+      "hex": "#0000FF",
+      "rgb": [
+        0,
+        0,
+        255
+      ],
+      "lab": [
+        32.3,
+        79.2,
+        -107.9
+      ],
+      "dE_to_nearest_palette_colour": 47.9
+    },
+    {
+      "index": 2,
+      "hex": "#00F500",
+      "rgb": [
+        0,
+        245,
+        0
+      ],
+      "lab": [
+        84.6,
+        -83.6,
+        80.7
+      ],
+      "dE_to_nearest_palette_colour": 51.8
+    },
+    {
+      "index": 3,
+      "hex": "#FF0000",
+      "rgb": [
+        255,
+        0,
+        0
+      ],
+      "lab": [
+        53.2,
+        80.1,
+        67.2
+      ],
+      "dE_to_nearest_palette_colour": 41.4
+    },
+    {
+      "index": 4,
+      "hex": "#FF23B4",
+      "rgb": [
+        255,
+        35,
+        180
+      ],
+      "lab": [
+        57.8,
+        85.7,
+        -22.3
+      ],
+      "dE_to_nearest_palette_colour": 47.8
+    },
+    {
+      "index": 5,
+      "hex": "#FFCD00",
+      "rgb": [
+        255,
+        205,
+        0
+      ],
+      "lab": [
+        84.4,
+        3.2,
+        85.4
+      ],
+      "dE_to_nearest_palette_colour": 42.6
+    },
+    {
+      "index": 6,
+      "hex": "#0046A5",
+      "rgb": [
+        0,
+        70,
+        165
+      ],
+      "lab": [
+        32.0,
+        20.7,
+        -56.1
+      ],
+      "dE_to_nearest_palette_colour": 47.9
+    },
+    {
+      "index": 7,
+      "hex": "#005F00",
+      "rgb": [
+        0,
+        95,
+        0
+      ],
+      "lab": [
+        34.4,
+        -41.8,
+        40.4
+      ],
+      "dE_to_nearest_palette_colour": 42.5
+    },
+    {
+      "index": 8,
+      "hex": "#7D3C0F",
+      "rgb": [
+        125,
+        60,
+        15
+      ],
+      "lab": [
+        33.2,
+        25.3,
+        38.1
+      ],
+      "dE_to_nearest_palette_colour": 44.3
+    },
+    {
+      "index": 9,
+      "hex": "#00F0BE",
+      "rgb": [
+        0,
+        240,
+        190
+      ],
+      "lab": [
+        85.0,
+        -59.3,
+        10.8
+      ],
+      "dE_to_nearest_palette_colour": 39.7
+    },
+    {
+      "index": 10,
+      "hex": "#E6A5FF",
+      "rgb": [
+        230,
+        165,
+        255
+      ],
+      "lab": [
+        76.7,
+        39.2,
+        -35.3
+      ],
+      "dE_to_nearest_palette_colour": 48.6
+    },
+    {
+      "index": 11,
+      "hex": "#872D5F",
+      "rgb": [
+        135,
+        45,
+        95
+      ],
+      "lab": [
+        33.7,
+        43.5,
+        -9.3
+      ],
+      "dE_to_nearest_palette_colour": 47.4
+    },
+    {
+      "index": 12,
+      "hex": "#00B4FF",
+      "rgb": [
+        0,
+        180,
+        255
+      ],
+      "lab": [
+        69.4,
+        -11.8,
+        -47.5
+      ],
+      "dE_to_nearest_palette_colour": 39.6
+    },
+    {
+      "index": 13,
+      "hex": "#AFE664",
+      "rgb": [
+        175,
+        230,
+        100
+      ],
+      "lab": [
+        85.3,
+        -37.8,
+        56.7
+      ],
+      "dE_to_nearest_palette_colour": 43.3
+    },
+    {
+      "index": 14,
+      "hex": "#A041E1",
+      "rgb": [
+        160,
+        65,
+        225
+      ],
+      "lab": [
+        47.9,
+        65.0,
+        -64.8
+      ],
+      "dE_to_nearest_palette_colour": 47.9
+    },
+    {
+      "index": 15,
+      "hex": "#FF506E",
+      "rgb": [
+        255,
+        80,
+        110
+      ],
+      "lab": [
+        60.0,
+        67.6,
+        21.9
+      ],
+      "dE_to_nearest_palette_colour": 47.4
+    },
+    {
+      "index": 16,
+      "hex": "#00736E",
+      "rgb": [
+        0,
+        115,
+        110
+      ],
+      "lab": [
+        43.3,
+        -28.4,
+        -5.1
+      ],
+      "dE_to_nearest_palette_colour": 46.6
+    },
+    {
+      "index": 17,
+      "hex": "#FFB478",
+      "rgb": [
+        255,
+        180,
+        120
+      ],
+      "lab": [
+        79.2,
+        20.9,
+        41.3
+      ],
+      "dE_to_nearest_palette_colour": 40.8
+    },
+    {
+      "index": 18,
+      "hex": "#8C8200",
+      "rgb": [
+        140,
+        130,
+        0
+      ],
+      "lab": [
+        53.5,
+        -8.4,
+        58.4
+      ],
+      "dE_to_nearest_palette_colour": 42.5
+    },
+    {
+      "index": 19,
+      "hex": "#FF8200",
+      "rgb": [
+        255,
+        130,
+        0
+      ],
+      "lab": [
+        67.5,
+        41.8,
+        74.3
+      ],
+      "dE_to_nearest_palette_colour": 40.8
+    },
+    {
+      "index": 20,
+      "hex": "#28EBFF",
+      "rgb": [
+        40,
+        235,
+        255
+      ],
+      "lab": [
+        85.5,
+        -37.8,
+        -22.5
+      ],
+      "dE_to_nearest_palette_colour": 39.6
+    }
+  ]
+}

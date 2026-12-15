@@ -1,0 +1,374 @@
+{
+  "subject": "Troy",
+  "helmet": "Apache Lightning Large",
+  "pose": {
+    "pitch": 2.0,
+    "tx": 2.0,
+    "ty": -28.5,
+    "tz": 19.5
+  },
+  "pose_source": "best of the fine 4-D search (05_joint4d_search)",
+  "head_mesh": "Troy_v3 hair-compressed, user-brushed - OUTSIDE the package hair policy",
+  "rules_applied": {
+    "R1_jaw_overlap": "jaw stations with overlap get HALF, zero shims. Overlap on cheek soft tissue is the clamping force that retains the helmet, not interference.",
+    "R3_rear_hair": "rear stations BL1/BL2/BR1/BR2 bear on compressible nape hair under the cap edge. A gap fractionally under the HALF floor there is minimum-pad contact, not a QA failure. BL2 is 0.41 mm short.",
+    "R2_central_give": "central pads C1-C4 carry 5 mm of assumed pod give (conservative end of the measured 5-10 mm); the band a stack can serve widens to [P_min - T, P_max + T]"
+  },
+  "ladder": {
+    "HALF_mm": [
+      3.16,
+      8.0
+    ],
+    "FULL_mm": [
+      6.69,
+      16.0
+    ],
+    "shim_mm": 4.0,
+    "max_shims": 4,
+    "C1_correction": "gaps are tested against HALF/FULL x 0-4 shims, not the bare pad bands; Ian's run capped reach at 16 mm and every 'too loose' call was an artefact"
+  },
+  "objective": "CONTACT_MAXIMAL - thickest legal stack that fits, so the pad touches",
+  "prescription": [
+    {
+      "station": "BL1",
+      "tissue": "COMPLIANT",
+      "median_gap_mm": 6.797,
+      "min_gap_mm": 4.652,
+      "give_used_mm": 0.0,
+      "stack": "FULL",
+      "base": "FULL",
+      "shims": 0,
+      "stack_band_mm": [
+        6.69,
+        16.0
+      ],
+      "basis": "rigid region, contact-maximal"
+    },
+    {
+      "station": "BL2",
+      "tissue": "COMPLIANT",
+      "median_gap_mm": 2.754,
+      "min_gap_mm": 0.888,
+      "give_used_mm": 0.0,
+      "stack": "HALF",
+      "base": "HALF",
+      "shims": 0,
+      "stack_band_mm": [
+        3.16,
+        8.0
+      ],
+      "basis": "R3 rear on nape hair, 0.41 mm short of the HALF floor -> minimum pad"
+    },
+    {
+      "station": "BR1",
+      "tissue": "COMPLIANT",
+      "median_gap_mm": 7.411,
+      "min_gap_mm": 6.066,
+      "give_used_mm": 0.0,
+      "stack": "FULL",
+      "base": "FULL",
+      "shims": 0,
+      "stack_band_mm": [
+        6.69,
+        16.0
+      ],
+      "basis": "rigid region, contact-maximal"
+    },
+    {
+      "station": "BR2",
+      "tissue": "COMPLIANT",
+      "median_gap_mm": 3.819,
+      "min_gap_mm": 1.368,
+      "give_used_mm": 0.0,
+      "stack": "HALF",
+      "base": "HALF",
+      "shims": 0,
+      "stack_band_mm": [
+        3.16,
+        8.0
+      ],
+      "basis": "rigid region, contact-maximal"
+    },
+    {
+      "station": "C1",
+      "tissue": "RIGID",
+      "median_gap_mm": 10.154,
+      "min_gap_mm": 3.29,
+      "give_used_mm": 5.0,
+      "stack": "FULL+2",
+      "base": "FULL",
+      "shims": 2,
+      "stack_band_mm": [
+        14.69,
+        24.0
+      ],
+      "basis": "R2 central, 5 mm give"
+    },
+    {
+      "station": "C2",
+      "tissue": "RIGID",
+      "median_gap_mm": 13.727,
+      "min_gap_mm": 5.058,
+      "give_used_mm": 5.0,
+      "stack": "FULL+3",
+      "base": "FULL",
+      "shims": 3,
+      "stack_band_mm": [
+        18.69,
+        28.0
+      ],
+      "basis": "R2 central, 5 mm give"
+    },
+    {
+      "station": "C3",
+      "tissue": "RIGID",
+      "median_gap_mm": 18.527,
+      "min_gap_mm": 14.207,
+      "give_used_mm": 5.0,
+      "stack": "FULL+4",
+      "base": "FULL",
+      "shims": 4,
+      "stack_band_mm": [
+        22.69,
+        32.0
+      ],
+      "basis": "R2 central, 5 mm give"
+    },
+    {
+      "station": "C4",
+      "tissue": "RIGID",
+      "median_gap_mm": 11.57,
+      "min_gap_mm": 8.315,
+      "give_used_mm": 5.0,
+      "stack": "FULL+2",
+      "base": "FULL",
+      "shims": 2,
+      "stack_band_mm": [
+        14.69,
+        24.0
+      ],
+      "basis": "R2 central, 5 mm give"
+    },
+    {
+      "station": "CL1",
+      "tissue": "RIGID",
+      "median_gap_mm": 14.708,
+      "min_gap_mm": 10.767,
+      "give_used_mm": 0.0,
+      "stack": "FULL+2",
+      "base": "FULL",
+      "shims": 2,
+      "stack_band_mm": [
+        14.69,
+        24.0
+      ],
+      "basis": "rigid region, contact-maximal"
+    },
+    {
+      "station": "CL2",
+      "tissue": "RIGID",
+      "median_gap_mm": 8.454,
+      "min_gap_mm": 6.105,
+      "give_used_mm": 0.0,
+      "stack": "FULL",
+      "base": "FULL",
+      "shims": 0,
+      "stack_band_mm": [
+        6.69,
+        16.0
+      ],
+      "basis": "rigid region, contact-maximal"
+    },
+    {
+      "station": "CL3",
+      "tissue": "RIGID",
+      "median_gap_mm": 11.784,
+      "min_gap_mm": 8.743,
+      "give_used_mm": 0.0,
+      "stack": "FULL+1",
+      "base": "FULL",
+      "shims": 1,
+      "stack_band_mm": [
+        10.69,
+        20.0
+      ],
+      "basis": "rigid region, contact-maximal"
+    },
+    {
+      "station": "CR1",
+      "tissue": "RIGID",
+      "median_gap_mm": 9.173,
+      "min_gap_mm": 3.149,
+      "give_used_mm": 0.0,
+      "stack": "FULL",
+      "base": "FULL",
+      "shims": 0,
+      "stack_band_mm": [
+        6.69,
+        16.0
+      ],
+      "basis": "rigid region, contact-maximal"
+    },
+    {
+      "station": "CR2",
+      "tissue": "RIGID",
+      "median_gap_mm": 6.253,
+      "min_gap_mm": -0.646,
+      "give_used_mm": 0.0,
+      "stack": "HALF",
+      "base": "HALF",
+      "shims": 0,
+      "stack_band_mm": [
+        3.16,
+        8.0
+      ],
+      "basis": "rigid region, contact-maximal"
+    },
+    {
+      "station": "CR3",
+      "tissue": "RIGID",
+      "median_gap_mm": 16.733,
+      "min_gap_mm": 14.174,
+      "give_used_mm": 0.0,
+      "stack": "FULL+2",
+      "base": "FULL",
+      "shims": 2,
+      "stack_band_mm": [
+        14.69,
+        24.0
+      ],
+      "basis": "rigid region, contact-maximal"
+    },
+    {
+      "station": "FL",
+      "tissue": "RIGID",
+      "median_gap_mm": 10.572,
+      "min_gap_mm": 3.138,
+      "give_used_mm": 0.0,
+      "stack": "FULL",
+      "base": "FULL",
+      "shims": 0,
+      "stack_band_mm": [
+        6.69,
+        16.0
+      ],
+      "basis": "rigid region, contact-maximal"
+    },
+    {
+      "station": "FR",
+      "tissue": "RIGID",
+      "median_gap_mm": 9.262,
+      "min_gap_mm": 1.83,
+      "give_used_mm": 0.0,
+      "stack": "FULL",
+      "base": "FULL",
+      "shims": 0,
+      "stack_band_mm": [
+        6.69,
+        16.0
+      ],
+      "basis": "rigid region, contact-maximal"
+    },
+    {
+      "station": "JL1",
+      "tissue": "COMPLIANT",
+      "median_gap_mm": 3.163,
+      "min_gap_mm": 0.856,
+      "give_used_mm": 0.0,
+      "stack": "HALF",
+      "base": "HALF",
+      "shims": 0,
+      "stack_band_mm": [
+        3.16,
+        8.0
+      ],
+      "basis": "jaw, no overlap - stack for contact"
+    },
+    {
+      "station": "JL2",
+      "tissue": "COMPLIANT",
+      "median_gap_mm": 5.619,
+      "min_gap_mm": -0.371,
+      "give_used_mm": 0.0,
+      "stack": "HALF",
+      "base": "HALF",
+      "shims": 0,
+      "stack_band_mm": [
+        3.16,
+        8.0
+      ],
+      "basis": "R1 jaw overlap -> minimum pad, clamping"
+    },
+    {
+      "station": "JR1",
+      "tissue": "COMPLIANT",
+      "median_gap_mm": 2.759,
+      "min_gap_mm": -1.51,
+      "give_used_mm": 0.0,
+      "stack": "HALF",
+      "base": "HALF",
+      "shims": 0,
+      "stack_band_mm": [
+        3.16,
+        8.0
+      ],
+      "basis": "R1 jaw overlap -> minimum pad, clamping"
+    },
+    {
+      "station": "JR2",
+      "tissue": "COMPLIANT",
+      "median_gap_mm": 9.664,
+      "min_gap_mm": 5.851,
+      "give_used_mm": 0.0,
+      "stack": "FULL",
+      "base": "FULL",
+      "shims": 0,
+      "stack_band_mm": [
+        6.69,
+        16.0
+      ],
+      "basis": "jaw, no overlap - stack for contact"
+    }
+  ],
+  "totals": {
+    "FULL": 14,
+    "HALF": 6,
+    "shims": 16,
+    "stations": 20
+  },
+  "qa_failures": [],
+  "sensitivity_central_give_10mm": [
+    {
+      "station": "C1",
+      "at_5mm": "FULL+2",
+      "at_10mm": "FULL+3"
+    },
+    {
+      "station": "C2",
+      "at_5mm": "FULL+3",
+      "at_10mm": "FULL+4"
+    },
+    {
+      "station": "C4",
+      "at_5mm": "FULL+2",
+      "at_10mm": "FULL+3"
+    }
+  ],
+  "jaw_clamping": [
+    "JL2",
+    "JR1"
+  ],
+  "jaw_not_reaching": [
+    "JR2"
+  ],
+  "STATUS": "COMPUTATIONAL CANDIDATE - NOT A FIT APPROVAL. No physical trial.",
+  "NOT_ESTABLISHED": [
+    "pod give on the LARGE is unmeasured. 5-10 mm was measured on the XL; the Large is reported to share the behaviour to a lesser degree. The central-pad prescription rests on it.",
+    "which two pods Kodiak circled as floating is not established, so the give is applied to the whole central column C1-C4 rather than to the two he identified.",
+    "the 3.16 mm half-pad floor is SUBSTITUTED data (Creative Foam 8 mm, not the specified WeeTect pad).",
+    "AL-3 standoff is recorded as 0.0 mm and that is now known to be wrong; no corrected value exists for the Large.",
+    "tissue classes are anatomical judgement, not measured tissue thickness.",
+    "the AL-2 L/R station footprints are not mirror images (mean mirror error 4.54 mm), so individual station gaps are softer than their decimals suggest.",
+    "the rear stations bear on nape hair whose geometry was hand-sculpted in the v3 pass."
+  ]
+}
