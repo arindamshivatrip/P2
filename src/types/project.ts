@@ -161,7 +161,10 @@ export type ProjectDetailSectionType =
   | "system-map"
   | "architecture"
   | "trove-pipeline"
-  | "reframed-recognition";
+  | "reframed-recognition"
+  | "light-helmets-pipeline"
+  | "light-helmets-model"
+  | "light-helmets-landmarks";
 
 export type ProjectDetailSectionLayout = "default" | "media-left" | "media-right" | "wide";
 

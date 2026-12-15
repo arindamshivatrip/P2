@@ -1,0 +1,8 @@
+.tooltip {
+  display: none;
+}
+
+.toolbar :focus-visible > .tooltip,
+.toolbar:not(:has(button:focus-visible)) button:hover > .tooltip {
+  display: block;
+}

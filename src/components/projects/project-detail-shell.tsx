@@ -15,6 +15,9 @@ import { ProjectCoverLoop } from "@/components/projects/project-cover-loop";
 import { ArchitectureDiagram } from "@/components/projects/architecture-diagram";
 import { TrovePipeline } from "@/components/projects/trove-pipeline";
 import { ReframedRecognition, ReframedWandCheck } from "@/components/projects/reframed-diagrams";
+import { LightHelmetsPipeline } from "@/components/projects/light-helmets-pipeline";
+import { LightHelmetsModel } from "@/components/projects/light-helmets-model";
+import { LightHelmetsLandmarks } from "@/components/projects/light-helmets-landmarks";
 import { SystemMap } from "@/components/projects/system-map";
 import { getProjectCoverSrc } from "@/data/projects";
 import { getFallbackCoverImage } from "@/components/work/tile-media";
@@ -394,13 +397,23 @@ function renderSectionBody(lines: string[], inlineMedia?: ProjectDetailSectionIn
 }
 
 function ProjectDetailSectionBlock({ section }: { section: ProjectDetailSection }) {
-  if (section.type === "research-map" || section.type === "system-map" || section.type === "architecture" || section.type === "trove-pipeline" || section.type === "reframed-recognition") {
+  if (
+    section.type === "research-map" ||
+    section.type === "system-map" ||
+    section.type === "architecture" ||
+    section.type === "trove-pipeline" ||
+    section.type === "reframed-recognition" ||
+    section.type === "light-helmets-pipeline" ||
+    section.type === "light-helmets-model" ||
+    section.type === "light-helmets-landmarks"
+  ) {
     return (
       <section id={section.id} className="scroll-mt-24 border-t border-border/40 pt-8">
         <h2 className="font-display text-display-xs tracking-tight">
           {section.title}
         </h2>
         {section.type === "trove-pipeline" ? <TrovePipeline /> : null}
+        {section.type === "light-helmets-pipeline" ? <LightHelmetsPipeline /> : null}
         {section.type === "reframed-recognition" ? <ReframedRecognition /> : null}
         {section.body.length ? (
           <div className="mt-4 max-w-3xl">{renderSectionBody(section.body, section.inlineMedia)}</div>
@@ -409,6 +422,8 @@ function ProjectDetailSectionBlock({ section }: { section: ProjectDetailSection 
         {section.type === "system-map" && section.systemMap ? <SystemMap map={section.systemMap} /> : null}
         {section.type === "architecture" ? <ArchitectureDiagram /> : null}
         {section.type === "reframed-recognition" ? <ReframedWandCheck /> : null}
+        {section.type === "light-helmets-model" ? <LightHelmetsModel /> : null}
+        {section.type === "light-helmets-landmarks" ? <LightHelmetsLandmarks /> : null}
         {section.caption ? <MediaCaption as="p">{section.caption}</MediaCaption> : null}
       </section>
     );

@@ -1,5 +1,6 @@
 ﻿import { agentTo3dui } from "@/data/agent-to-3dui";
 import { daybook } from "@/data/daybook";
+import { lightHelmets } from "@/data/light-helmets";
 import { pianoPal } from "@/data/piano-pal";
 import { reframed } from "@/data/reframed";
 import { socialSprints } from "@/data/social-sprints";
@@ -358,71 +359,7 @@ export const projects: Project[] = [
     }
   },
 
-  {
-    id: "light-helmets-scan-to-fitment",
-    slug: "light-helmets-scan-to-fitment",
-    title: "Helmet Scan-to-Fitment Pipeline",
-    oneLiner:
-      "A deterministic pipeline that turns 3D head and helmet scans into a per-station padding prescription.",
-    summary:
-      "As the sole developer during my internship at LIGHT Helmets, I built a seven-stage pipeline that takes a 3D head scan and a helmet-interior scan and produces a per-station pad-and-shim prescription, end to end for two helmet families and five shell sizes. I designed it to be auditable: measurements are byte-reproducible, and validation gates refuse to emit output when a check fails.",
-    section: "work",
-    visibility: "public",
-    entryType: "professional",
-    role: "3D Scanning & Fitment Software Intern",
-    contributionTag: "Sole Developer",
-    meta: {
-      org: "LIGHT Helmets",
-      teamType: "solo",
-      year: "2026",
-      sortDate: "2026-08-01",
-      dateRange: "May 2026 – Aug 2026",
-      location: "Carlsbad, CA (Remote)"
-    },
-    metaStrip: {
-      roleValue: "3D Scanning & Fitment Software Intern",
-      timelineValue: "May 2026 – Aug 2026",
-      teamValue: "LIGHT Helmets · sole developer",
-      focusValue: ["3D mesh processing", "Pose search", "Measurement design", "Validation"]
-    },
-    categories: ["Engineering", "Data", "Mobile"],
-    tech: ["Python", "NumPy", "Open3D", "trimesh", "Blender", "Kotlin", "ARCore"],
-    tags: ["3D Scanning", "Mesh Processing", "Fitment"],
-    featured: true,
-    priority: 4,
-    cardSize: "md",
-    status: "Case Study",
-    caseStudyDepth: "light",
-    visible: true,
-    themeKey: "Data",
-    logoTile: {
-      motion: "scan",
-      src: "/images/logos/light-helmets.svg",
-      alt: "LIGHT Helmets",
-      wordmark: "LIGHT",
-      background: "radial-gradient(circle at 50% 50%, #ffffff 0%, #f1f2f3 65%, #e4e7ea 100%)"
-    },
-    highlights: [
-      "Built all seven stages: scan cleanup and mesh repair, a canonical coordinate frame derived from geometry, texture-based station labeling, a 4-D seated-pose search, per-station gap measurement, and automated output on the company’s fitment form.",
-      "Replaced a coordinate-descent pose solver that stalled at its first iteration with a derivative-free grid search over 52,052 seating poses, cutting head-shell interference from 141 penetrating points to 0.",
-      "Designed a deterministic, byte-reproducible measurement instrument and validation gates that block unverified output across a 4,500-file project tree.",
-      "Built an Android head-scanning app in Kotlin using ARCore’s Depth API to capture head geometry for the pipeline."
-    ],
-    metrics: [
-      { label: "Penetrating points", value: "141 → 0" },
-      { label: "Seating poses searched", value: "52,052" },
-      { label: "Pipeline stages", value: "7" }
-    ],
-    detailPage: {
-      showHeroImage: true,
-      showMetaStrip: true,
-      showMetrics: true,
-      showGallery: false,
-      showPdfEmbed: false,
-      showVideo: false,
-      showOutcomeStrip: true
-    }
-  },
+  lightHelmets,
 
   {
     id: "trailtogether-group-hiking-app",
