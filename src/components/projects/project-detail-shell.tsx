@@ -583,7 +583,7 @@ export function ProjectDetailShell({
                 </div>
               ) : null}
 
-              <div className={project.heroAward ? "mt-6 grid gap-x-5 gap-y-3 sm:grid-cols-[minmax(0,1fr)_9.5rem] sm:items-start" : "mt-6"}>
+              <div className="mt-6">
                 {project.youtube ? (
                   <YouTubeEmbed id={project.youtube.id} title={project.youtube.title} poster={cover} />
                 ) : hasVideoAsset && project.video?.src && project.video.natural ? (
@@ -617,27 +617,19 @@ export function ProjectDetailShell({
                     ) : null}
                   </div>
                 )}
-                {project.heroAward ? (
-                  <dl className="grid grid-cols-2 gap-4 border-t border-border/45 pt-3 font-body text-sm sm:grid-cols-1">
-                    <div>
-                      <dt className="text-label uppercase text-text-muted">Role</dt>
-                      <dd className="mt-1.5 text-foreground/88">{meta.role}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-label uppercase text-text-muted">Award</dt>
-                      <dd className="mt-1.5 text-foreground/88">{project.heroAward}</dd>
-                    </div>
-                  </dl>
-                ) : null}
               </div>
 
               <dl className="mt-4 grid max-w-3xl gap-x-8 gap-y-4 border-t border-border/45 pt-3 font-body text-sm text-text-secondary sm:grid-cols-2">
-                {project.heroAward ? null : (
+                <div>
+                  <dt className="text-label uppercase text-text-muted">Role</dt>
+                  <dd className="mt-1.5 text-foreground/88">{meta.role}</dd>
+                </div>
+                {project.heroAward ? (
                   <div>
-                    <dt className="text-label uppercase text-text-muted">Role</dt>
-                    <dd className="mt-1.5 text-foreground/88">{meta.role}</dd>
+                    <dt className="text-label uppercase text-text-muted">Award</dt>
+                    <dd className="mt-1.5 text-foreground/88">{project.heroAward}</dd>
                   </div>
-                )}
+                ) : null}
                 <div>
                   <dt className="text-label uppercase text-text-muted">Team</dt>
                   <dd className="mt-1.5 text-foreground/88">{meta.team}</dd>
@@ -646,17 +638,21 @@ export function ProjectDetailShell({
                   <dt className="text-label uppercase text-text-muted">Timeline</dt>
                   <dd className="mt-1.5 text-foreground/88">{meta.timeline}</dd>
                 </div>
-                <div>
+                <div className={project.heroAward ? "sm:col-span-2" : undefined}>
                   <dt className="text-label uppercase text-text-muted">Skills</dt>
-                  <dd className="mt-1.5">
-                    <ul className="space-y-1">
-                      {meta.skills.map((skill) => (
-                        <li key={skill} className="text-foreground/88">
-                          {skill}
-                        </li>
-                      ))}
-                    </ul>
-                  </dd>
+                  {project.heroAward ? (
+                    <dd className="mt-1.5 text-foreground/88">{meta.skills.join(", ")}</dd>
+                  ) : (
+                    <dd className="mt-1.5">
+                      <ul className="space-y-1">
+                        {meta.skills.map((skill) => (
+                          <li key={skill} className="text-foreground/88">
+                            {skill}
+                          </li>
+                        ))}
+                      </ul>
+                    </dd>
+                  )}
                 </div>
               </dl>
 

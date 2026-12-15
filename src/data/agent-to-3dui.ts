@@ -86,7 +86,7 @@ export const agentTo3dui: Project = {
     },
     {
       id: "problem-and-motivation",
-      title: "What were we trying to solve?",
+      title: "The problem",
       type: "text",
       body: [
         "The hackathon asked us to build agentic apps. Google had just shown A2UI at the summit, which lets an agent describe an interface that the app renders with its own components. I wondered what would happen if that interface could take shape in the room around you.",
@@ -95,7 +95,7 @@ export const agentTo3dui: Project = {
     },
     {
       id: "the-two-hour-hackathon",
-      title: "What could we build in two hours?",
+      title: "The process",
       type: "text",
       body: [
         "We had a two-hour build window and about a minute to show it to the judges. We started with a request we could explain in one breath, asking for a teleprompter that reads a Google Doc and a focus timer next to it. We added a spreadsheet chart to see what changed when the result took up space on the floor."
@@ -106,12 +106,9 @@ export const agentTo3dui: Project = {
       title: "Design decisions",
       type: "text",
       body: [
-        "### An open palm to bring the agent into view",
-        "I had an image of David holding up an orb in Prometheus in mind. An open palm felt like a natural way to bring an object into view and give the agent a place in the room. We used the same hand to finish the interaction. You open it to start talking and close it to send.",
-        "### Feedback built into the interaction",
-        "The orb moves with your voice while the words appear as you speak. When you close your hand and send the request, a ring appears while Gemini works. The gesture, the orb, and the transcript each tell you something about what just happened. The captions also let you check what the app heard before you send, which brought me back to Jazmin Cano’s talk the day before about how accessibility features end up helping more people.",
-        "### A glass orb you can see through",
-        "We wanted the orb to feel like something you were holding in your palm, with the room still visible through it. We used iridescence around the edges and bright highlights to give the glass a shape, and let the light and movement change with your voice so the same object could tell you it was listening."
+        "I kept thinking about the android David in Prometheus holding up an orb in front of the Engineer. I liked the idea that something you could hold in your palm might contain the answers you’d come looking for. An open palm felt like a natural way to bring the agent into view. You decide when to open your hand and start speaking, and when to close it to finish and send the request.",
+        "Once the orb was in your hand, we wanted it to feel like something you were holding while keeping the room visible through it. Iridescent edges and bright highlights give the glass its shape. The light and movement change with your voice, so you can see that the agent is listening. When you close your hand to send the request, a ring appears while Gemini works.",
+        "The captions let you check what the app heard before you send. That brought me back to Jazmin Cano’s talk the day before about how accessibility features end up helping more people. Here, being able to read back what you said also gives you a chance to catch a mistake before the agent acts on it."
       ]
     },
     {
@@ -119,12 +116,10 @@ export const agentTo3dui: Project = {
       title: "How does it work?",
       type: "text",
       body: [
-        "### From an open palm to a voice request",
-        "We use the hand joints from ARCore for Jetpack XR to tell when a palm is open and facing the wearer, then track the transition to a closed fist. Separate thresholds and short hold times keep the orb from flickering while your hand is halfway between gestures. Once the palm opens, Android speech recognition feeds partial results into the captions, and closing the fist sends the final transcript. A custom OpenGL ES renderer draws the glass and reacts to speech while you talk.",
-        "### How a request becomes tools in the room",
-        "We send Gemini the transcript and descriptions of the three tools we built. Gemini returns a structured response that the app validates before creating and placing the tools. The A2UI Compose library renders the agent’s text inside the panels, and the app handles the teleprompter, timer, and charts as native Android XR components. A chart can sit in a panel or stand on the floor, where you can pinch a bar to see the score, opponent, and rank.",
-        "### How the tools get documents and spreadsheets",
-        "We built a read-only Google Drive connection for Docs and Sheets, with sign-in and file loading handled by the app. That lets the teleprompter read a document and the chart use a spreadsheet without sending either file to Gemini for tool selection. For the demo, we used built-in sample basketball data so we could show the full flow without signing in."
+        "Say you want a teleprompter for a Google Doc and a focus timer next to it. Turn an open palm toward yourself to bring up the orb, then ask for both. ARCore tracks your hand, and Android speech recognition updates the captions as you speak. You can close your fist to finish and send the request.",
+        "Gemini gets the transcript and a list of the tools we built. It sends back a plan that says which panels to open and how to configure them, including options like the timer duration. The app checks that the requested panels are supported and the timer is within range, then creates the tools in the room. A2UI Compose renders the agent’s text inside the panels. The app handles the tools themselves.",
+        "Once the teleprompter is open, you can pick a Doc in the panel. A chart works the same way: choose a range from a Sheet once the panel opens. The app loads those files through read-only Google Drive access and keeps their contents out of the request to Gemini. For the hackathon walkthrough, a built-in demo mode supplied a sample script and fictional basketball scores without a sign-in. With the chart on the floor, you could pinch a bar to see the score, opponent, and rank.",
+        "I’d like to see what happens when the agent can set up a whole workspace from one request. Say I’m rehearsing a talk. I could ask for my notes at eye level, a timer off to the side, and the sales chart by the whiteboard where I’ll explain it. If the chart gets in the way, I could move it by hand or ask the agent to put it somewhere else. That’s what interests me about building this out: I could describe what I’m about to do, get a room set up for it, and still decide where everything belongs."
       ]
     },
     {
