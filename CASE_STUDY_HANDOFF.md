@@ -100,7 +100,7 @@ Done: **Two Ways of Seeing**, **Daybook**, **Trove**, **Piano Pal** (Dec 11), **
 | Page | Format now | Known issues |
 |---|---|---|
 | **Aura Desk** (`projects.ts`) | Old | Off the homepage since Dec 11. Overview repeats the first "What I did" bullet word for word |
-| **Light Helmets** (`projects.ts`) | Old | Off the homepage since Dec 11 |
+| **LIGHT Helmets** (`light-helmets.ts`) | Sections, in progress | Ari's copy pass reached "Extending the pipeline to other shells" on Dec 15. Next are acquisition, real-people testing, and the closing. |
 | **Agent-to-3DUI** (`agent-to-3dui.ts`) | Sections | Four question headings and Reflection remain. The hero already uses real headset footage. |
 | L'Oréal ML Planning Suite | Old, confidential | Replace "worked on / helped / contributed" with what Ari owned. Define "+24% efficiency" or remove it |
 | Smartphone Use and Mental Wellbeing | Old | |
@@ -157,6 +157,18 @@ Specific to this page, not general rules:
 - New hero loop `reframed-hero.mp4` (real headset footage, about 1.2 MB) replaced the captioned `hero-loop`. The home card and /work hover use a stylized cover, `reframed-cover.mp4`: Ari's Great Wave animation on a gallery wall with a museum label, Fuji cut out and lifted off the print. Ari picked this direction (A) from three stills; each project's cover has its own style, so don't copy another project's look. The hero uses `natural: true`. Mobile first load is about 1.2 MB of video plus posters; inline clips load on scroll.
 - Dec 14 also: the homepage desktop panel went from 4:3 to 16:10, and the /work hover panel now sizes itself to the media, so nothing is letterboxed. Agent-to-3DUI, Daybook and Trove keep their original thumbnails: Ari asked only for the crop to be fixed, so don't swap a project's thumbnail content without asking.
 - Old unused media was removed with `git rm` (hero-loop, thumbnail-loop, cypress-comes-to-life, spatial-anchoring-walkaround, vangogh-overlay-activation, room-five-artworks, room-lab-test).
+
+## LIGHT Helmets notes (Dec 15, in progress)
+
+The canonical page is `/work/light-helmets-scan-to-fitment`. Its copy and media order live in `src/data/light-helmets.ts`. Ari’s copy pass reached **Extending the pipeline to other shells**. Resume with **Acquisition prototypes**, **Testing on real people**, then **Where it stands**. Preview on `localhost:3001`.
+
+- **Recognizing the pads.** The before and after views use the same liner orientation. The finished map is a flat schematic with solid rounded pads, Ari’s original colors and labels, and wearer-relative orientation. Keep the original fitment form, filled maps, proprietary paint key, and source model files out of the public site and publishing commit.
+- **Coordinate frames and anatomical landmarks.** The Blender illustrations show the helmet, headform, and first placement. The labels on the figures carry the explanation. The redundant dot legend was removed.
+- **Finding the best head position.** Ari learned what to look for by reviewing photos, trying a helmet, and asking his supervisors. Two opaque cutaways and a small looping tilt clip form a single gallery. The 25° nose-up and 15° nose-down limits are the first XL search bounds, illustrated with the Medium Tomahawk and original SK2 facemask. The four-axis animation shows illustrative positions sampled, with no pass or fail marks. The 141-to-zero claim describes one measured rigid-liner comparison. The separate Verification subsection and standalone headform and shell viewer were removed at Ari’s request.
+- **Measuring the gap.** Describe several rays from each pad base, the closest hit as the tightest clearance, and pressure-test data as the basis for accounting for pad compression. Use full pad, half pad, and shims. The Blender pair shows one illustrative 20 mm gap before and after adding a pad and shims. Keep pressure-test readings out of the page.
+- **Making the fitment map.** C11 is a pad base near the top front of the helmet. The diagram compares three and four individual shims in the same 23.4 mm gap. The modeled pad compression was 4.6 mm and 8.6 mm, respectively. The caption is `C11 uses four shims.` The closing explains why the team also got a simpler map with fewer shims to install.
+- **Extending the pipeline to other shells.** The first Medium Tomahawk used the original assembly with separate parts and was checked on a physical helmet and headform. The XL was a handheld scan of the assembled shell, liner, and facemask in one mesh. Ari painted its pad bases and set landmarks for that shell, then repeated the setup for the Apache Lightning Large and XL layouts. The fixed scans did not model shell flex. Describe the maps as a starting point for physical fitting.
+- **Source evidence.** The local `docs/projects/light-helmet/` archive contains the scan logs, reports, and source models. `XL_PIPELINE_LOG.md` covers the fused scan and landmark work, and `XL_PAD_AWARE_FINAL_REPORT.md` covers C11 and the map alternatives. The full configurator GLB is a local source file. Publish only the selected figure exports.
 
 ## Deferred: Aura Desk
 

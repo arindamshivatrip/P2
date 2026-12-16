@@ -30,11 +30,11 @@ const RULES: FollowupRule[] = [
   },
   {
     keywords: ["helmet", "scan-to-fitment", "fitment"],
-    questions: ["How did the head scanning work?", "How did you read Procreate station paint back onto the scan?", "How did you turn station C11's gap into a candidate pad stack?"]
+    questions: ["How did the head scanning work?", "How did you read Procreate station paint back onto the scan?", "Why did the C11 pad base need four shims?"]
   },
   {
     keywords: ["ray cutaway", "ray registry", "station ray", "occiput", "headform landmarks"],
-    questions: ["What do the rays in the helmet cutaway show?"]
+    questions: ["How does a ray measure the gap at a pad base?"]
   },
   {
     keywords: ["seating", "pose search", "grid search"],

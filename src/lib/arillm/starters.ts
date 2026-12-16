@@ -49,8 +49,8 @@ const PROJECT_STARTERS: Record<string, string[]> = {
   ],
   "light-helmets-scan-to-fitment": [
     "How did the head scanning work?",
-    "Where does the head mesh join the helmet fitment pipeline?",
-    "How did you turn station C11's gap into a candidate pad stack?"
+    "How did you find where the head should sit in the helmet?",
+    "How did you decide which pads and shims to put on the fitment map?"
   ],
   "reframed-passthrough-ar": [
     "How does Reframed recognize the paintings?",

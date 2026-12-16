@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { MediaCaption } from "@/components/typography/media-caption";
 
 // Rendered from the Medium Tomahawk file with the helmet (H_*) and headform (P_*) markers.
 // Positions are in the 640 x 595 image space; the third panel places the headform by lining
@@ -93,9 +92,6 @@ export function LightHelmetsLandmarks() {
           </div>
         ))}
       </div>
-      <MediaCaption as="figcaption" className="mt-4">
-        Hollow dots are the helmet&apos;s markers and filled dots are the headform&apos;s. Lining up the ears and the up direction gives the first place for the head to sit.
-      </MediaCaption>
     </figure>
   );
 }

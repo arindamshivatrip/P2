@@ -1,9 +1,34 @@
-import type { Project } from "@/types/project";
+import type { Project, ProjectDetailSectionMedia } from "@/types/project";
 
 const role = "3D Scanning & Fitment Software Intern";
 const dateRange = "May 2026 – Aug 2026";
 const tools = ["Python", "NumPy", "Open3D", "trimesh", "Blender", "Procreate", "Kotlin", "ARCore", "OpenCV", "COLMAP", "Ultimaker Cura"];
 const mediaPath = "/images/projects/light-helmets";
+
+const seatingCutaways = [
+  {
+    kind: "image",
+    src: `${mediaPath}/seating-fit-sk2-geometry.webp`,
+    alt: "Medium Tomahawk cutaway showing the shell, reference headform, and SK2 facemask",
+    width: 760,
+    height: 673
+  },
+  {
+    kind: "image",
+    src: `${mediaPath}/seating-fit-sk2-padding.webp`,
+    alt: "The same Medium Tomahawk cutaway showing the modeled pads between the shell and headform",
+    width: 760,
+    height: 673
+  },
+  {
+    kind: "video",
+    src: `${mediaPath}/seating-fit-tilt-loop.mp4`,
+    poster: `${mediaPath}/seating-fit-tilt-loop.webp`,
+    alt: "Headform tilting from 25 degrees nose-up to 15 degrees nose-down and back, with the helmet and facemask held fixed",
+    width: 760,
+    height: 632
+  }
+] satisfies ProjectDetailSectionMedia[];
 
 export const lightHelmets: Project = {
   id: "light-helmets-scan-to-fitment",
@@ -68,7 +93,7 @@ export const lightHelmets: Project = {
       title: "Overview",
       type: "text",
       body: [
-        "During the summer of 2026, from May to August, I interned remotely with LIGHT Helmets. LIGHT makes lightweight, modular football helmets, and each one is fitted to the player's head by moving removable foam pads and thin spacers called shims around inside the liner.",
+        "During the summer of 2026, from May to August, I interned remotely with LIGHT Helmets. LIGHT makes lightweight, modular football helmets, and each one is fitted to the player's head by moving removable pads and thin spacers called shims around inside the liner.",
         "My job was to automate the step between scanning someone's head and fitting their helmet, which is currently done by hand with a lot of trial and error. I started by trying to build a head scanner that ran on an Android phone, so getting a head scan would be as simple as walking around someone with a phone, and then moved on to the fitting itself. I was the only developer on it, so I built the whole pipeline, from the raw scans through to a fitment map that says which pad and how many shims go at each spot inside the helmet."
       ]
     },
@@ -127,101 +152,59 @@ export const lightHelmets: Project = {
       title: "Finding the best head position",
       type: "text",
       body: [
-        "One early position looked fine until I saw that the head was intersecting the rigid liner.",
-        "The first solver moved one variable at a time and stalled on its first iteration. I switched to a four-axis grid search that tested tilt and position together. The useful trick was that I could keep the head model fixed and move the measurement points into the head's coordinate frame. That gave me the same measurements and let me reuse the head geometry for every position I tested. In one comparison, the search tested 52,052 positions and reduced the number of points inside the rigid liner from 141 to zero.",
-        "### Searching quickly and checking closely",
-        "For the later Tomahawk XL headform study, I needed a wider range of positions and rotations around the headform's ear midpoint. I defined that range in a config file and used a seeded Sobol sequence (a way of spreading samples evenly across a space) to place 1,536 candidates across it. A cheaper collision check in Open3D screened the whole set before I spent time on the expensive measurements.",
-        "I grouped the promising poses by where they landed and refined five separate groups at smaller and smaller steps, which stopped the search from polishing five near-identical copies of the same seat. For the finalists, I measured clearance across every vertex, tried 12 small nudges in position and angle, and used Blender to check for exact intersections between mesh triangles. The run saved the sampled poses and refinement history as CSVs alongside the chosen transforms.",
-        "### Testing against a pose the search had never seen",
-        "I kept one manually placed headform completely out of the search, so it played no part in generating, ranking or refining candidates. The automatic run wrote and hashed its result JSON first, and a separate comparison script checked that the frozen result existed before it would load the manual pose. I used the manual placement's exact transform so the comparison kept its original position.",
-        "I looked at the ears, the eyes and the left-right balance separately. For the ears, I tested whether a ray from each ear canal made it out through the opening, and I compared gaps at paired stations to catch the head leaning to one side. For the eyes, I swapped a single gaze ray for a cone around each gaze direction, and the manual pose that had looked perfectly reasonable under the earlier checks scored 0% unobstructed samples in the straight-ahead cone, which changed how I ranked it.",
-        "The holdout also showed me where the search was thin. Its exact transform sat in a narrow region further forward than anything feasible the broad search had found, while the automatic poses with the most rigid clearance could leave the head floating away from the liner. Both went into the next round, where I sampled the forward region more densely and started judging poses against the pads that could actually fill their gaps.",
-        "I reviewed every pose in Blender with the same helmet-local cameras and kept the renders next to the numbers. The manual pose stayed in the record even after the visibility test and the search criteria changed."
+        "The landmarks gave me a good starting position. I'd never played football or even worn a football helmet, so I had to figure out what a good fit looked like. I looked through fit photos, tried a helmet on myself, and asked my supervisors what they looked for.",
+        "I used what I learned to set the evaluation criteria for fitment. The ear canals should line up with the helmet openings, the wearer should be able to see through the facemask, and the pads and shims should be able to fill the gaps between the head and the liner. The head could only tilt so far and still meet those conditions.",
+        "### Searching for a position",
+        "I started with coordinate descent, which adjusts one variable at a time. It stalled on the first iteration. I switched to a four-axis grid search, holding the helmet fixed and evaluating combinations of side shift, forward and back position, height, and tilt. I could run the same measurements for every pose by moving the measurement points into the head's coordinate frame. In one comparison, I tested 52,052 positions and reduced the number of sampled points intersecting the rigid liner from 141 to zero.",
+        "For the later Tomahawk XL study, I let the head tip up to 25 degrees nose-up or 15 degrees nose-down in the first broad pass. I limited side tilt and turn to four degrees in either direction. I spread 1,536 trial positions through that space, narrowed the list with a quick collision check and refined five promising groups. Then I nudged the finalists and checked for collisions again."
+      ],
+      inlineIllustrations: [
+        { afterParagraph: 4, kind: "light-helmets-seating-search" }
       ],
       inlineMedia: [
         {
-          afterParagraph: 10,
-          media: {
-            kind: "image",
-            src: `${mediaPath}/seating-manual-front.webp`,
-            alt: "Front view of the manually chosen reference-headform pose in the Tomahawk XL shell",
-            width: 1000,
-            height: 850
-          },
-          secondaryMedia: {
-            kind: "image",
-            src: `${mediaPath}/seating-automatic-front.webp`,
-            alt: "Front view of the automatically computed reference-headform pose in the same Tomahawk XL shell",
-            width: 1000,
-            height: 850
-          },
-          caption: "Tomahawk XL headform review. Manual pose first, automatic pose second."
+          afterParagraph: 2,
+          media: seatingCutaways[0],
+          gallery: seatingCutaways,
+          galleryLayout: "grid",
+          caption: "Medium Tomahawk with the SK2 facemask. The second cutaway shows the pads. The third illustrates the first XL search range, from 25° nose-up to 15° nose-down, with a level sightline."
         }
       ]
     },
     {
       id: "measuring",
-      title: "Building and verifying the ray registry",
+      title: "Measuring the gap",
       type: "text",
       body: [
-        "I built the ray registry before any head was involved. Each sample stores a station ID, the face it came from, a starting point on the helmet and an inward direction. On the Apache Lightning XL, each ray starts just off the center of its face and points along the face normal. The registry belongs to the shell, so the same rays get reused for every head pose I test against it.",
-        "Once a head is seated, the distance along a ray to the first bit of head it hits becomes the gap. I went with rays over a nearest-point query because the nearest point can slide sideways onto a different part of the head and end up answering a different question. I saved every individual hit and summarized the station gaps separately, so when an outlier showed up I could look at it without losing the reading behind it.",
-        "### Checking the measuring instrument",
-        "The Apache Lightning XL ended up with 500 rays across 20 stations. Within each pad's footprint I sorted the faces spatially and spaced its 25 samples by surface area, so a finely triangulated paint edge couldn't hog the sample. The ray origins, directions, face IDs and station indices all lived in NumPy arrays, with the station order stored right next to them.",
-        "On the first run, the registry refused to write at all, because one jaw ray was pointing out of the helmet. I traced it to reversed winding and narrowed it down to 21 suspect faces across three stations. A two-pass filter estimated the local normal again after dropping the worst outliers, and I kept the rest of each station and ran the original inward-direction check on the rebuilt set.",
-        "Rays all pointing inward still doesn't mean they cover the pad, since they could all be bunched in one corner. So a separate Python verifier rebuilt the origins and directions from the saved mesh and arrays and checked coverage across each footprint. I also rendered the rays in a Blender cutaway to see where they were headed. The rods in that render show the directions stored in the registry, and the actual gap is the first-hit distance once a head is seated.",
-        "Before reading any difference between the left and right gaps as asymmetry, I checked the painted footprints themselves. On Apache Lightning, the mirror error of the paint dropped from about 4.5 mm on the Large to 2.1 mm on the XL, and I used that as the bar a left-right difference had to clear before I took it seriously."
+        "Once I had the optimal head position, I needed to choose a full pad or a half pad and decide how many shims to use at each pad base. I cast several rays from each base toward the head. The shortest hit showed where the pad had the least room.",
+        "I used pressure-test data to account for how much the pad would compress when choosing the stack."
       ],
-      inlineMedia: [
-        {
-          afterParagraph: 6,
-          media: {
-            kind: "image",
-            src: `${mediaPath}/ray-field-front.webp`,
-            alt: "Front cutaway of the Apache Lightning XL showing inward rays from the liner's pad stations",
-            width: 1500,
-            height: 1500
-          },
-          caption: "Front view of the Apache Lightning XL ray registry."
-        }
-      ]
-    },
-    {
-      id: "reference-headform",
-      title: "The headform and helmet shell",
-      type: "light-helmets-model",
-      body: [
-        "I used a reference headform as a controlled input, since its fixed shape gave me a stable surface for watching how changes in pose moved the measurement points. To make a physical copy, I split it into two pieces and prepared them for printing in Ultimaker Cura.",
-        "The Apache Lightning Large shell is the geometry I prepared for labeling the stations."
+      inlineIllustrations: [
+        { afterParagraph: 2, kind: "light-helmets-gap-measurement" }
       ]
     },
     {
       id: "candidate-map",
-      title: "From gaps to a candidate map",
+      title: "Making the fitment map",
       type: "text",
       body: [
-        "### Putting the padding into the search",
-        "An earlier XL fitting trial came back loose. The compression rule capped how much the foam could squash, but it still let through stacks with too little foam to make reliable contact. Some early Tomahawk XL calculations had the opposite problem and asked for five or more shims at a station, past the confirmed limit of four.",
-        "So I put the available hardware into the objective. For every station, the evaluator tried half and full pads with zero to four shims. It threw out a stack if the rigid shims would hit the head or if the uncompressed pad wouldn't reach it, and compared the modeled compression of whatever was left against the material reference measurements. A pose only moved forward if every evaluated station had at least one stack within the hardware limit.",
-        "I also needed to know the gaps were comparable from one run to the next. On the Tomahawk XL, I rebuilt the origins and directions of all 375 approved rays from their saved footprint faces, checked each one against the accepted set, and replayed the station medians for a known pose, which came back within 0.005 mm. That validation is saved as CSV and JSON, so any later run can check the measurement setup again.",
-        "I rescored the earlier candidates and then added 2,048 seeded poses, some around the most informative ones and some in the forward region the search had underexplored. Of those, 248 passed the combined rigid, anatomical and pad-support checks. I refined six groups, reran the full checks and saved one pose before loading the manual holdout back in. Across the 12 small perturbations, every evaluated station had to keep a stack that stayed valid at the base gap and at both extremes of the observed gap.",
-        "### Following station C11",
-        "C11 is a station at the front of the crown on the Tomahawk XL. In the selected automatic pose with the NOCSAE Medium reference headform (a standard headform used in helmet testing), its recorded gap was 23.4 mm. I checked that gap against the saved station rays and carried the station name all the way through to the output form.",
-        "The primary test map calls for a full 16 mm pad and four 4 mm shims at C11, a nominal stack of 32 mm. In a 23.4 mm gap that works out to 8.6 mm of modeled foam compression, inside the reference range for this run. Four shims was also the hardware limit, so that one row tells a reviewer the stack works and that there's no room left to add anything.",
-        "### Generating alternative maps",
-        "Once the pose was fixed, I used a beam search to combine station choices into complete maps. It builds a map one station at a time and only keeps the most promising partial maps at each step, and I had it hold on to partial maps with different tradeoffs between reference compression, shim count, robustness and left-right balance. The run produced 189 distinct maps, and I carried four into the report: a primary map, one focused on compression, a simpler hardware arrangement, and one with symmetric left and right stacks.",
-        "In the primary map, all 15 evaluated circular stations stayed supported across the modeled perturbations, 13 reached the reference compression range, and it used 42 shims in total. The simpler map got by with 18 shims, with 13 stations staying supported and none reaching that compression range. I reported both because that's a tradeoff, and in my opinion it's the reviewer's call to make before deciding what to test, so the pipeline shouldn't make it for them.",
-        "The pipeline saves the station feasibility and the alternative maps as CSV and JSON, and renders the four selected maps as PNGs and PDFs on the fitment form. A reviewer can start from the printed map and work back to the pad choice, the gap, the rays and the pose behind any row. The jaw configuration was still uncalibrated, and the map was marked for physical headform validation."
+        "The fitment map tells the fitter what to put at each pad base. On the Tomahawk XL, I ruled out stacks that left the pad short of the head, pushed a shim into the head, or needed more than four shims.",
+        "C11 is the label for a pad base near the top front of the helmet. The gap there was 23.4 mm. I compared two stacks for that gap, both with a full pad.",
+        "I put the pad and shim choices on one map so the team could set up the helmet for a physical fitting. The main map kept more pads in the target compression range. I also included a simpler option with fewer shims to install."
+      ],
+      inlineIllustrations: [
+        { afterParagraph: 2, kind: "light-helmets-shim-comparison" }
       ]
     },
     {
       id: "other-shells",
-      title: "Bringing it to the other shells",
+      title: "Extending the pipeline to other shells",
       type: "text",
       body: [
-        "I built the first full version on the Medium Tomahawk. It was the simplest of all the shells, with the fewest moving parts, so it was the right one to get everything working on first. The team checked that version against a physical helmet and headform, and it became the reference for everything after it.",
-        "From there I moved to the Tomahawk XL, and then to the Apache Lightning Large and XL. The XL scan came in as one fused file with no separate parts, so I rebuilt the input around a frame I set myself. Apache Lightning had its own liner and pad layout, so it needed a new paint target and new labels. Because every run kept its own geometry and settings, I could reuse the method without carrying over the wrong pad layout.",
-        "Honestly, accounting for the give of the shells ended up being the hardest part of the entire process, and it's the thing I had the toughest time with."
+        "I started with the Medium Tomahawk. It had the fewest moving parts and an integrated liner. I had the original 3D assembly, so I could select the shell, liner, and pads separately and see where each pad mounted. The team checked the first fitment maps on a physical helmet and headform, and I used that work as the reference for the other shells.",
+        "The Tomahawk XL came from a handheld scan of an assembled helmet. The scan captured the shell, liner, and facemask together as one mesh. The liner still showed the pad impressions. I painted each pad base to recover the layout and set new landmarks to align the head with the XL shell.",
+        "The Apache Lightning Large and XL had a different liner and pad layout. I gave each size its own painted pad bases, labels, and landmarks, then ran the same measurement and fitment steps on those new inputs.",
+        "The hardest part was accounting for shell flex. The pipeline measured gaps on a fixed scan. When someone puts on the helmet, the shell can flex and change the space the pads have to fill. That was one reason I treated the maps as a starting point for a physical fitting."
       ]
     },
     {

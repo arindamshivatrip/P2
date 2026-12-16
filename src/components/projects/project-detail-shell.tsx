@@ -16,13 +16,19 @@ import { ArchitectureDiagram } from "@/components/projects/architecture-diagram"
 import { TrovePipeline } from "@/components/projects/trove-pipeline";
 import { ReframedRecognition, ReframedWandCheck } from "@/components/projects/reframed-diagrams";
 import { LightHelmetsPipeline } from "@/components/projects/light-helmets-pipeline";
-import { LightHelmetsModel } from "@/components/projects/light-helmets-model";
 import { LightHelmetsLandmarks } from "@/components/projects/light-helmets-landmarks";
+import { LightHelmetsSeatingSearch } from "@/components/projects/light-helmets-seating-search";
+import { LightHelmetsGapMeasurement, LightHelmetsShimComparison } from "@/components/projects/light-helmets-gap-measurement";
 import { LightHelmetsStations } from "@/components/projects/light-helmets-stations";
 import { SystemMap } from "@/components/projects/system-map";
 import { getProjectCoverSrc } from "@/data/projects";
 import { getFallbackCoverImage } from "@/components/work/tile-media";
-import type { Project, ProjectDetailSection, ProjectDetailSectionInlineMedia } from "@/types/project";
+import type {
+  Project,
+  ProjectDetailSection,
+  ProjectDetailSectionInlineIllustration,
+  ProjectDetailSectionInlineMedia
+} from "@/types/project";
 
 type ProjectDetailShellProps = {
   project: Project;
@@ -158,9 +164,10 @@ function renderInlineMediaBlock(block: ProjectDetailSectionInlineMedia, key: str
   ) : null;
 
   if (block.gallery?.length) {
+    const grid = block.galleryLayout === "grid";
     return (
       <div key={key} className={mediaTopSpacing}>
-        <div className="flex items-start gap-3 overflow-x-auto pb-1">
+        <div className={grid ? "grid gap-3 md:grid-cols-3" : "flex items-start gap-3 overflow-x-auto pb-1"}>
           {block.gallery.map((item) =>
             item.kind === "video" ? (
               <MotionClip
@@ -171,7 +178,7 @@ function renderInlineMediaBlock(block: ProjectDetailSectionInlineMedia, key: str
                 width={item.width}
                 height={item.height}
                 label={item.alt}
-                className="min-w-[9.5rem] flex-1"
+                className={grid ? "aspect-[760/632] [&_video]:h-full [&_video]:object-cover" : "min-w-[9.5rem] flex-1"}
               />
             ) : (
               <Image
@@ -180,8 +187,10 @@ function renderInlineMediaBlock(block: ProjectDetailSectionInlineMedia, key: str
                 alt={item.alt ?? "Section media"}
                 width={item.width ?? 390}
                 height={item.height ?? 844}
-                className="h-auto min-w-[9.5rem] flex-1 rounded-[0.85rem] border border-border/50"
-                sizes="(max-width: 767px) 40vw, 240px"
+                className={`rounded-[0.85rem] border border-border/50 ${grid
+                  ? "aspect-[760/632] w-full object-cover"
+                  : "h-auto min-w-[9.5rem] flex-1"}`}
+                sizes={grid ? "(max-width: 767px) 100vw, 33vw" : "(max-width: 767px) 40vw, 240px"}
               />
             )
           )}
@@ -353,7 +362,13 @@ function renderLineWithLeadingEmphasis(line: string) {
   );
 }
 
-function renderSectionBody(lines: string[], inlineMedia?: ProjectDetailSectionInlineMedia[]) {
+const inlineIllustrationComponents = {
+  "light-helmets-seating-search": LightHelmetsSeatingSearch,
+  "light-helmets-gap-measurement": LightHelmetsGapMeasurement,
+  "light-helmets-shim-comparison": LightHelmetsShimComparison
+} satisfies Record<ProjectDetailSectionInlineIllustration["kind"], () => ReactNode>;
+
+function renderSectionBody({ body: lines, inlineMedia, inlineIllustrations }: ProjectDetailSection) {
   const blocksByParagraph = new Map<number, ProjectDetailSectionInlineMedia[]>();
   const tightNextParagraphIndexes = new Set<number>();
   inlineMedia?.forEach((block) => {
@@ -385,6 +400,14 @@ function renderSectionBody(lines: string[], inlineMedia?: ProjectDetailSectionIn
               {renderLineWithLeadingEmphasis(line)}
             </BodyText>
           )}
+          {inlineIllustrations?.filter(({ afterParagraph }) => afterParagraph === index + 1).map(({ kind }) => {
+            const Illustration = inlineIllustrationComponents[kind];
+            return (
+              <div key={kind} className="mt-4">
+                <Illustration />
+              </div>
+            );
+          })}
           {(blocksByParagraph.get(index + 1) ?? []).map((block, blockIndex) =>
             renderInlineMediaBlock(block, `${index + 1}-${blockIndex}`)
           )}
@@ -405,7 +428,6 @@ function ProjectDetailSectionBlock({ section }: { section: ProjectDetailSection 
     section.type === "trove-pipeline" ||
     section.type === "reframed-recognition" ||
     section.type === "light-helmets-pipeline" ||
-    section.type === "light-helmets-model" ||
     section.type === "light-helmets-landmarks" ||
     section.type === "light-helmets-stations"
   ) {
@@ -418,13 +440,12 @@ function ProjectDetailSectionBlock({ section }: { section: ProjectDetailSection 
         {section.type === "light-helmets-pipeline" ? <LightHelmetsPipeline /> : null}
         {section.type === "reframed-recognition" ? <ReframedRecognition /> : null}
         {section.body.length ? (
-          <div className="mt-4 max-w-3xl">{renderSectionBody(section.body, section.inlineMedia)}</div>
+          <div className="mt-4 max-w-3xl">{renderSectionBody(section)}</div>
         ) : null}
         {section.type === "research-map" && section.researchMap ? <ResearchMap themes={section.researchMap} /> : null}
         {section.type === "system-map" && section.systemMap ? <SystemMap map={section.systemMap} /> : null}
         {section.type === "architecture" ? <ArchitectureDiagram /> : null}
         {section.type === "reframed-recognition" ? <ReframedWandCheck /> : null}
-        {section.type === "light-helmets-model" ? <LightHelmetsModel /> : null}
         {section.type === "light-helmets-landmarks" ? <LightHelmetsLandmarks /> : null}
         {section.type === "light-helmets-stations" ? <LightHelmetsStations /> : null}
         {section.caption ? <MediaCaption as="p">{section.caption}</MediaCaption> : null}
@@ -438,7 +459,7 @@ function ProjectDetailSectionBlock({ section }: { section: ProjectDetailSection 
         <h2 className="font-display text-display-xs tracking-tight">
           {section.title}
         </h2>
-        <div className="mt-4 max-w-3xl">{renderSectionBody(section.body, section.inlineMedia)}</div>
+        <div className="mt-4 max-w-3xl">{renderSectionBody(section)}</div>
       </section>
     );
   }
@@ -449,7 +470,7 @@ function ProjectDetailSectionBlock({ section }: { section: ProjectDetailSection 
         <h2 className="font-display text-display-xs tracking-tight">
           {section.title}
         </h2>
-        <div className="mt-4 max-w-3xl">{renderSectionBody(section.body, section.inlineMedia)}</div>
+        <div className="mt-4 max-w-3xl">{renderSectionBody(section)}</div>
         {section.bullets?.length ? (
           <ul className="mt-4 space-y-2 font-body text-base leading-relaxed text-text-secondary">
             {section.bullets.map((bullet) => (
@@ -473,8 +494,8 @@ function ProjectDetailSectionBlock({ section }: { section: ProjectDetailSection 
           {section.title}
         </h2>
         <div className="mt-5 grid gap-5 md:grid-cols-2 md:gap-6">
-          {mediaFirst ? renderMediaBlock(section) : <div className="max-w-3xl">{renderSectionBody(section.body, section.inlineMedia)}</div>}
-          {mediaFirst ? <div className="max-w-3xl">{renderSectionBody(section.body, section.inlineMedia)}</div> : renderMediaBlock(section)}
+          {mediaFirst ? renderMediaBlock(section) : <div className="max-w-3xl">{renderSectionBody(section)}</div>}
+          {mediaFirst ? <div className="max-w-3xl">{renderSectionBody(section)}</div> : renderMediaBlock(section)}
         </div>
         {section.caption ? (
           <MediaCaption as="p">{section.caption}</MediaCaption>
@@ -525,7 +546,7 @@ function ProjectDetailSectionBlock({ section }: { section: ProjectDetailSection 
       <h2 className="font-display text-display-xs tracking-tight">
         {section.title}
       </h2>
-      <div className="mt-4 max-w-3xl">{renderSectionBody(section.body, section.inlineMedia)}</div>
+      <div className="mt-4 max-w-3xl">{renderSectionBody(section)}</div>
     </section>
   );
 }

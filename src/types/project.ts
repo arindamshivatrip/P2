@@ -163,7 +163,6 @@ export type ProjectDetailSectionType =
   | "trove-pipeline"
   | "reframed-recognition"
   | "light-helmets-pipeline"
-  | "light-helmets-model"
   | "light-helmets-landmarks"
   | "light-helmets-stations";
 
@@ -186,10 +185,16 @@ export interface ProjectDetailSectionInlineMedia {
   afterParagraph: number;
   media: ProjectDetailSectionMedia;
   secondaryMedia?: ProjectDetailSectionMedia;
-  /** Three or more screens side by side, each at its own aspect ratio. Replaces media when set. */
+  /** A group of images or videos. Replaces media when set. */
   gallery?: ProjectDetailSectionMedia[];
+  galleryLayout?: "grid";
   caption?: string;
   spacing?: "default" | "tight";
+}
+
+export interface ProjectDetailSectionInlineIllustration {
+  afterParagraph: number;
+  kind: "light-helmets-seating-search" | "light-helmets-gap-measurement" | "light-helmets-shim-comparison";
 }
 
 export interface ResearchMapEntry {
@@ -238,6 +243,7 @@ export interface ProjectDetailSection {
   caption?: string;
   layout?: ProjectDetailSectionLayout;
   inlineMedia?: ProjectDetailSectionInlineMedia[];
+  inlineIllustrations?: ProjectDetailSectionInlineIllustration[];
   researchMap?: ResearchMapTheme[];
   systemMap?: SystemMap;
 }
