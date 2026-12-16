@@ -113,9 +113,14 @@ export const lightHelmets: Project = {
       type: "text",
       body: [
         "The team was already using Scaniverse on an iPad to scan heads. I'd used Scaniverse before with the XR Club, so it was a familiar starting point. The first thing I tried was building my own scanner for Android. I wanted to see if you could get a usable 3D scan just by walking around someone with a phone.",
-        "I built the prototype using ARCore Depth. Reference markers gave the scan a scale, and the app showed which parts of the head still needed another pass. It combined the depth captures into a 3D mesh I could inspect.",
-        "I also tried building a 3D scan from recorded video using COLMAP. In one test, it took about 35 minutes to reconstruct a scan from 58 frames. That let me see what I could recover after a scan, while the Android prototype gave feedback during capture."
-      ]
+        "### Building the Android scanner",
+        "I built the app in Kotlin using ARCore Depth. OpenCV used a known-size marker to locate the head and anchor the scan in physical space. ARCore tracked the phone as I moved, so the app could line up depth frames and show which directions still needed another pass, including above the crown.",
+        "Each frame only saw the head from one angle. I combined the depth readings in a 128 × 128 × 128 grid with samples 5 mm apart. Each grid point kept a short-range estimate of how far it was in front of or behind the surface. As more frames came in, their readings updated that estimate. The surface is where the values cross zero. This representation is called a truncated signed distance field (TSDF). See [Curless and Levoy's original volumetric fusion paper](https://www.cs.jhu.edu/~misha/Fall13b/Papers/Curless96.pdf).",
+        "I used Marching Cubes in C++ to find those zero crossings along the edges of each grid cell and connect them into triangles. The app exported the result as an OBJ mesh so I could open it and inspect the geometry. See [Lorensen and Cline's original Marching Cubes paper](https://graphics.stanford.edu/courses/cs348a-21-winter/Papers/Marching_Cubes.pdf).",
+        "### Reconstructing a head from video",
+        "I also tried recording video and doing the reconstruction afterward with COLMAP. It matches features across frames to estimate where the camera was and triangulate an initial set of 3D points. Its multi-view stereo stage then uses the aligned views to estimate more of the surface. One experiment reconstructed a scan from 58 frames in about 35 minutes. See the original [Structure-from-Motion paper](https://openaccess.thecvf.com/content_cvpr_2016/papers/Schonberger_Structure-From-Motion_Revisited_CVPR_2016_paper.pdf) and [multi-view stereo paper](https://www.microsoft.com/en-us/research/publication/pixelwise-view-selection-for-unstructured-multi-view-stereo-2/)."
+      ],
+      inlineIllustrations: [{ kind: "light-helmets-scanning", afterParagraph: 5 }]
     },
     {
       id: "pipeline",

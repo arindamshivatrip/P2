@@ -194,7 +194,7 @@ export interface ProjectDetailSectionInlineMedia {
 
 export interface ProjectDetailSectionInlineIllustration {
   afterParagraph: number;
-  kind: "light-helmets-seating-search" | "light-helmets-gap-measurement" | "light-helmets-shim-comparison";
+  kind: "light-helmets-seating-search" | "light-helmets-gap-measurement" | "light-helmets-shim-comparison" | "light-helmets-scanning";
 }
 
 export interface ResearchMapEntry {

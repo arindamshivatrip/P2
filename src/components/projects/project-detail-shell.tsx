@@ -18,6 +18,7 @@ import { ReframedRecognition, ReframedWandCheck } from "@/components/projects/re
 import { LightHelmetsPipeline } from "@/components/projects/light-helmets-pipeline";
 import { LightHelmetsLandmarks } from "@/components/projects/light-helmets-landmarks";
 import { LightHelmetsSeatingSearch } from "@/components/projects/light-helmets-seating-search";
+import { LightHelmetsScanning } from "@/components/projects/light-helmets-scanning";
 import { LightHelmetsGapMeasurement, LightHelmetsShimComparison } from "@/components/projects/light-helmets-gap-measurement";
 import { LightHelmetsStations } from "@/components/projects/light-helmets-stations";
 import { SystemMap } from "@/components/projects/system-map";
@@ -342,10 +343,32 @@ function renderInlineMediaBlock(block: ProjectDetailSectionInlineMedia, key: str
   );
 }
 
+function renderInlineLinks(line: string) {
+  const parts: ReactNode[] = [];
+  let cursor = 0;
+
+  for (const match of line.matchAll(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g)) {
+    const [source, label, href] = match;
+    parts.push(line.slice(cursor, match.index));
+    parts.push(
+      <a
+        key={match.index}
+        href={href}
+        className="text-foreground underline decoration-accent underline-offset-[3px] hover:text-accent-strong"
+      >
+        {label}
+      </a>
+    );
+    cursor = match.index + source.length;
+  }
+
+  return cursor ? [...parts, line.slice(cursor)] : line;
+}
+
 function renderLineWithLeadingEmphasis(line: string) {
   const match = line.match(/^\*\*(.+?)\*\*(?:\s*)(.*)$/);
   if (!match) {
-    return line;
+    return renderInlineLinks(line);
   }
 
   const [, label, rest] = match;
@@ -355,7 +378,7 @@ function renderLineWithLeadingEmphasis(line: string) {
       {rest ? (
         <>
           {" "}
-          <span>{rest}</span>
+          <span>{renderInlineLinks(rest)}</span>
         </>
       ) : null}
     </>
@@ -365,7 +388,8 @@ function renderLineWithLeadingEmphasis(line: string) {
 const inlineIllustrationComponents = {
   "light-helmets-seating-search": LightHelmetsSeatingSearch,
   "light-helmets-gap-measurement": LightHelmetsGapMeasurement,
-  "light-helmets-shim-comparison": LightHelmetsShimComparison
+  "light-helmets-shim-comparison": LightHelmetsShimComparison,
+  "light-helmets-scanning": LightHelmetsScanning
 } satisfies Record<ProjectDetailSectionInlineIllustration["kind"], () => ReactNode>;
 
 function renderSectionBody({ body: lines, inlineMedia, inlineIllustrations }: ProjectDetailSection) {

@@ -21,7 +21,7 @@ test("a Piano Pal calibration reply suggests Piano Pal rather than helmet questi
   );
   assert.ok(followups.includes("What can Piano Pal recognize in Free Play?"));
   assert.ok(followups.every((question) => !/helmet|Aura Desk|unreleased hardware|decide when/i.test(question)));
-  assert.ok(getFollowups("I built a scan-to-fitment pipeline.", []).includes("How did the head scanning work?"));
+  assert.ok(getFollowups("I built a scan-to-fitment pipeline.", []).includes("What did you try with the Android head scanner?"));
 });
 
 test("Agent-to-3DUI, Daybook and Trove each suggest a project-specific follow-up", () => {
