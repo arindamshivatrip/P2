@@ -286,6 +286,7 @@ export interface Project {
 
   thumbnail?: string;
   coverImage?: string;
+  coverAnimation?: "light-helmets-pad-reveal";
   gallery?: ProjectImage[];
   pdf?: ProjectPdf;
   video?: ProjectVideo;

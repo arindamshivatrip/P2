@@ -11,6 +11,7 @@ import {
 import { springs, transitions } from "@/lib/motion";
 import type { WorkIndexItem } from "@/components/work/work-index";
 import { LogoTile } from "@/components/ui/logo-tile";
+import { LightHelmetsReveal } from "@/components/projects/light-helmets-reveal";
 
 type WorkRowPreviewProps = {
   item: WorkIndexItem | null;
@@ -22,6 +23,7 @@ const PANEL_WIDTH = 384;
 // 4:3 until the media reports its own size; then the panel takes the media's
 // shape (16:9 and 16:10 clips fill it with no bars), within these limits.
 const PANEL_HEIGHT = 288;
+const REVEAL_PANEL_HEIGHT = Math.round(PANEL_WIDTH / 1.53);
 const MIN_PANEL_HEIGHT = 200;
 const MAX_PANEL_HEIGHT = 288;
 const POINTER_OFFSET = 32;
@@ -35,7 +37,9 @@ function clamp(value: number, min: number, max: number) {
 // of information it shows is already visible in the row itself.
 export function WorkRowPreview({ item, pointerX, pointerY }: WorkRowPreviewProps) {
   const [measured, setMeasured] = useState<{ id: string; height: number } | null>(null);
-  const panelHeight = item && measured?.id === item.id ? measured.height : PANEL_HEIGHT;
+  const panelHeight = item?.coverAnimation === "light-helmets-pad-reveal"
+    ? REVEAL_PANEL_HEIGHT
+    : item && measured?.id === item.id ? measured.height : PANEL_HEIGHT;
   const heightRef = useRef(panelHeight);
   heightRef.current = panelHeight;
 
@@ -80,7 +84,9 @@ export function WorkRowPreview({ item, pointerX, pointerY }: WorkRowPreviewProps
           exit={{ opacity: 0, scale: 0.97 }}
           transition={{ ...transitions.quick, duration: 0.18 }}
         >
-          {item.video ? (
+          {item.coverAnimation === "light-helmets-pad-reveal" ? (
+            <LightHelmetsReveal mode="thumbnail" />
+          ) : item.video ? (
             <video
               className="absolute inset-0 h-full w-full bg-surface object-contain"
               src={item.video}

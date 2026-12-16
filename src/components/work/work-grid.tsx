@@ -46,6 +46,7 @@ export async function WorkGrid({ section }: WorkGridProps) {
         featured: project.featured,
         fallbackGradient: getFallbackCoverImage(project, "standard"),
         cover,
+        coverAnimation: project.coverAnimation,
         video: availability.previewVideo
           ? project.previewVideo?.src
           : availability.video

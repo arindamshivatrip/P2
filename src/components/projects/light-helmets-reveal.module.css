@@ -1,0 +1,94 @@
+.frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f6f5ee;
+}
+
+.model {
+  position: absolute;
+  inset: 0;
+}
+
+.cutaway {
+  object-fit: cover;
+  object-position: 50% 68%;
+  filter: sepia(.11);
+}
+
+.bare {
+  opacity: 0;
+}
+
+.thumbnail {
+  perspective: 580px;
+  background:
+    radial-gradient(ellipse at 68% 27%, #f3f9f5 8%, transparent 63%),
+    linear-gradient(136deg, #b1c5d0, #d4e5e3 55%, #90b5b5);
+}
+
+.thumbnail::before {
+  content: "";
+  position: absolute;
+  inset: -70% -50% -38%;
+  background:
+    repeating-linear-gradient(90deg, #316b771e 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(0deg, #316b771e 0 1px, transparent 1px 24px);
+  transform: rotateX(68deg) rotateZ(-18deg) translateY(30%);
+  mask-image: radial-gradient(ellipse, #000 5%, transparent 67%);
+}
+
+.thumbnail .model {
+  inset: -2%;
+  mix-blend-mode: multiply;
+  transform: translateX(-3%) rotate(-3deg);
+}
+
+.thumbnail .cutaway {
+  filter: contrast(1.08) saturate(.87);
+  object-position: 50% 66%;
+}
+
+.sweep {
+  position: absolute;
+  inset: 12% auto 12% 0;
+  width: 17%;
+  border-right: 1px solid #e6ffff;
+  background: linear-gradient(90deg, transparent, #3df5f12b);
+  filter: drop-shadow(0 0 5px #72f5df);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .revealing .bare {
+    animation: pad-reveal 2150ms ease-in-out;
+  }
+
+  .revealing.thumbnail .model {
+    animation: helmet-tilt 2150ms cubic-bezier(.18, .68, .2, 1);
+  }
+
+  .revealing .sweep {
+    animation: scan-sweep 1550ms ease-in-out 240ms;
+  }
+}
+
+@keyframes pad-reveal {
+  0%, 34% { opacity: 1; }
+  75%, 100% { opacity: 0; }
+}
+
+@keyframes helmet-tilt {
+  0% { transform: translateX(-8%) rotate(-8deg) rotateY(-16deg) scale(.9); }
+  72% { transform: translateX(-1%) rotate(-1deg) rotateY(5deg) scale(1.03); }
+  100% { transform: translateX(-3%) rotate(-3deg); }
+}
+
+@keyframes scan-sweep {
+  0% { opacity: 0; transform: translateX(80%) skewY(-8deg); }
+  26% { opacity: .9; }
+  68% { opacity: .85; }
+  100% { opacity: 0; transform: translateX(455%) skewY(-8deg); }
+}

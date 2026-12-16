@@ -19,6 +19,7 @@ import { LightHelmetsPipeline } from "@/components/projects/light-helmets-pipeli
 import { LightHelmetsLandmarks } from "@/components/projects/light-helmets-landmarks";
 import { LightHelmetsSeatingSearch } from "@/components/projects/light-helmets-seating-search";
 import { LightHelmetsScanning } from "@/components/projects/light-helmets-scanning";
+import { LightHelmetsReveal } from "@/components/projects/light-helmets-reveal";
 import { LightHelmetsGapMeasurement, LightHelmetsShimComparison } from "@/components/projects/light-helmets-gap-measurement";
 import { LightHelmetsStations } from "@/components/projects/light-helmets-stations";
 import { SystemMap } from "@/components/projects/system-map";
@@ -647,7 +648,11 @@ export function ProjectDetailShell({
               ) : null}
 
               <div className="mt-6">
-                {project.youtube ? (
+                {project.coverAnimation === "light-helmets-pad-reveal" ? (
+                  <figure className="relative aspect-[1.53] overflow-hidden rounded-[0.95rem]">
+                    <LightHelmetsReveal mode="hero" priority />
+                  </figure>
+                ) : project.youtube ? (
                   <YouTubeEmbed id={project.youtube.id} title={project.youtube.title} poster={cover} />
                 ) : hasVideoAsset && project.video?.src && project.video.natural ? (
                   <figure>

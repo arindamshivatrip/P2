@@ -7,6 +7,7 @@ import type { ProjectLink } from "./link-projects";
 const aliases: Record<string, string[]> = {
   "light-helmets-scan-to-fitment": [
     "LIGHT Helmets",
+    "Helmet Scan-to-Fitment Pipeline",
     "scan-to-fitment pipeline",
     "helmet scan-to-fitment pipeline",
     "helmet scanning project",

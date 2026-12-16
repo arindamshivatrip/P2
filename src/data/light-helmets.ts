@@ -33,7 +33,7 @@ const seatingCutaways = [
 export const lightHelmets: Project = {
   id: "light-helmets-scan-to-fitment",
   slug: "light-helmets-scan-to-fitment",
-  title: "Helmet Scan-to-Fitment Pipeline",
+  title: "Fitting Football Helmets with 3D Scans",
   subtitle: "I built a system at LIGHT Helmets that turns 3D scans into a padding layout an engineer can trace back to the original measurements.",
   oneLiner: "A 3D measurement pipeline that turns head and helmet scans into a candidate padding layout.",
   summary:
@@ -68,8 +68,8 @@ export const lightHelmets: Project = {
   caseStudyDepth: "full",
   visible: true,
   themeKey: "Data",
-  coverImage: `${mediaPath}/ray-field.webp`,
-  heroCaption: "Apache Lightning XL cutaway with inward measurement rays grouped by pad station.",
+  coverImage: `${mediaPath}/seating-fit-sk2-padding.webp`,
+  coverAnimation: "light-helmets-pad-reveal",
   logoTile: {
     motion: "scan",
     src: "/images/logos/light-helmets.svg",
@@ -112,15 +112,16 @@ export const lightHelmets: Project = {
       title: "Trying different ways to scan a head",
       type: "text",
       body: [
-        "The team was already using Scaniverse on an iPad to scan heads. I'd used Scaniverse before with the XR Club, so it was a familiar starting point. The first thing I tried was building my own scanner for Android. I wanted to see if you could get a usable 3D scan just by walking around someone with a phone.",
+        "The first step in building an end-to-end fitting workflow was bringing head scanning in-house. The team already used Scaniverse and wanted an app of their own that could get a usable 3D scan with just a smartphone. I didn't have access to a Mac or an iPhone, so I started with my Android phone.",
         "### Building the Android scanner",
-        "I built the app in Kotlin using ARCore Depth. OpenCV used a known-size marker to locate the head and anchor the scan in physical space. ARCore tracked the phone as I moved, so the app could line up depth frames and show which directions still needed another pass, including above the crown.",
-        "Each frame only saw the head from one angle. I combined the depth readings in a 128 × 128 × 128 grid with samples 5 mm apart. Each grid point kept a short-range estimate of how far it was in front of or behind the surface. As more frames came in, their readings updated that estimate. The surface is where the values cross zero. This representation is called a truncated signed distance field (TSDF). See [Curless and Levoy's original volumetric fusion paper](https://www.cs.jhu.edu/~misha/Fall13b/Papers/Curless96.pdf).",
-        "I used Marching Cubes in C++ to find those zero crossings along the edges of each grid cell and connect them into triangles. The app exported the result as an OBJ mesh so I could open it and inspect the geometry. See [Lorensen and Cline's original Marching Cubes paper](https://graphics.stanford.edu/courses/cs348a-21-winter/Papers/Marching_Cubes.pdf).",
+        "I built the scanner in Kotlin using ARCore Depth. I used OpenCV and a marker of known size to locate the head and anchor the scan in physical space. As I walked around the head, ARCore tracked where the phone was. The app used that information to line up the depth frames and show which angles I still needed to capture, including above the crown.",
+        "As I moved the phone, I combined the depth readings from different angles in a 128 × 128 × 128 grid with samples 5 mm apart. Each grid point kept an estimate of how far it was in front of or behind the surface, and each new reading helped refine that estimate. The surface is where the values cross zero. This is called a truncated signed distance field (TSDF).",
+        "I used Marching Cubes in C++ to find those zero crossings along the edges of each grid cell and connect them into triangles. The app exported the result as an OBJ mesh so I could open it and inspect the geometry.",
         "### Reconstructing a head from video",
-        "I also tried recording video and doing the reconstruction afterward with COLMAP. It matches features across frames to estimate where the camera was and triangulate an initial set of 3D points. Its multi-view stereo stage then uses the aligned views to estimate more of the surface. One experiment reconstructed a scan from 58 frames in about 35 minutes. See the original [Structure-from-Motion paper](https://openaccess.thecvf.com/content_cvpr_2016/papers/Schonberger_Structure-From-Motion_Revisited_CVPR_2016_paper.pdf) and [multi-view stereo paper](https://www.microsoft.com/en-us/research/publication/pixelwise-view-selection-for-unstructured-multi-view-stereo-2/)."
+        "I also wanted to see what I could get from regular phone video without LiDAR, so I pulled 58 frames from a recording and ran them through COLMAP. It matched keypoints, the distinctive spots it could recognize across frames. It used RANSAC to test which matches agreed about how the camera moved. From the matches that held up, it estimated the camera positions and triangulated an initial set of 3D points. It then used the overlapping views to fill in more of the surface.",
+        "I got a 3D model in about 35 minutes. With video alone, COLMAP had to infer the surface from the details it could match across frames. I needed a scan I could measure at each pad location, and I couldn't use that reconstruction to measure the gaps reliably. For the fitting tests, the team scanned the interns with a handheld Creality Ferret Pro."
       ],
-      inlineIllustrations: [{ kind: "light-helmets-scanning", afterParagraph: 5 }]
+      inlineIllustrations: [{ kind: "light-helmets-scanning", afterParagraph: 3 }]
     },
     {
       id: "pipeline",
@@ -194,6 +195,19 @@ export const lightHelmets: Project = {
         "Once I had the optimal head position, I needed to choose a full pad or a half pad and decide how many shims to use at each pad base. I cast several rays from each base toward the head. The shortest hit showed where the pad had the least room.",
         "I used pressure-test data to account for how much the pad would compress when choosing the stack."
       ],
+      inlineMedia: [
+        {
+          afterParagraph: 1,
+          media: {
+            kind: "image",
+            src: `${mediaPath}/ray-field.webp`,
+            alt: "Apache Lightning XL cutaway showing inward measurement rays in different colors by pad station",
+            width: 1500,
+            height: 1500
+          },
+          caption: "Measurement rays grouped by pad station on the Apache Lightning XL."
+        }
+      ],
       inlineIllustrations: [
         { afterParagraph: 2, kind: "light-helmets-gap-measurement" }
       ]
@@ -227,8 +241,9 @@ export const lightHelmets: Project = {
       title: "Testing the fitment maps in person",
       type: "text",
       body: [
-        "The other interns in California had their heads scanned with a handheld Creality Ferret Pro. I ran those scans through the pipeline and sent the team a fitment map for each person.",
-        "The team used my maps to install the pads and shims, then checked how the helmets fit the interns in person."
+        "The team first tried several of my padding layouts on a physical headform. The main layout fit as drawn. Some alternatives needed shims added around the jaw or removed near the front.",
+        "The team in California used a handheld Creality Ferret Pro to scan the other interns' heads and sent me the files. I cleaned up the scans, ran them through the pipeline I'd built, and sent back maps showing which pads and shims to install. In one trial, the team fitted an XL helmet on someone who usually wore a Large. My map called for only a few shims, and the feedback I got was that the helmet felt loose.",
+        "I went back through the scoring to see how the layout had passed. I'd set a maximum for how much the pads should compress, so the pipeline could still recommend a stack that barely pressed against the head. I added a minimum to flag stacks with too little compression for a snug fit."
       ]
     },
     {
@@ -236,8 +251,20 @@ export const lightHelmets: Project = {
       title: "Where it stands",
       type: "text",
       body: [
-        "By the end of the internship I had a repeatable workflow for generating and reviewing pad-and-shim candidates, with geometry checks and headform comparisons that let me open up any output and inspect the measurements behind it, and maps the team had verified on real people. Each map is still the starting point for an in-person fitting, and the company makes the final call before it becomes a recommendation for an actual wearer.",
-        "I wish I could have worked in person with the team. And I wish I'd known when to give up on an approach instead of banging my head against it when it clearly wasn't working."
+        "By the end of the internship I had a repeatable workflow for generating pad-and-shim layouts and inspecting the measurements behind each one. The trials were promising, and the workflow was still at the prototype stage. Each map gave the fitter a starting point for checking the helmet on the wearer.",
+        "LIGHT asked me to keep refining the pipeline the following semester. We planned to build it into a mobile tool that could take a head scan and suggest a helmet size and fitment map for an equipment manager to check. My Curricular Practical Training (CPT) approval got held up, so I couldn't continue in the fall. My work ended with the summer prototype and fitting trials.",
+        "I wish I could have worked in person with the team. It was a great experience. I came in knowing almost nothing about football and got to build something the team could try on real helmets with real wearers."
+      ]
+    },
+    {
+      id: "references",
+      title: "References",
+      type: "text",
+      body: [
+        "[A Volumetric Method for Building Complex Models from Range Images](https://www.cs.jhu.edu/~misha/Fall13b/Papers/Curless96.pdf)",
+        "[Marching Cubes: A High Resolution 3D Surface Construction Algorithm](https://graphics.stanford.edu/courses/cs348a-21-winter/Papers/Marching_Cubes.pdf)",
+        "[Structure-from-Motion Revisited](https://openaccess.thecvf.com/content_cvpr_2016/papers/Schonberger_Structure-From-Motion_Revisited_CVPR_2016_paper.pdf)",
+        "[Pixelwise View Selection for Unstructured Multi-View Stereo](https://www.microsoft.com/en-us/research/publication/pixelwise-view-selection-for-unstructured-multi-view-stereo-2/)"
       ]
     }
   ]

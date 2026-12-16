@@ -10,7 +10,7 @@ import { WorkRowPreview } from "@/components/work/work-row-preview";
 import { transitions } from "@/lib/motion";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
-import type { ProjectLogoTile } from "@/types/project";
+import type { Project, ProjectLogoTile } from "@/types/project";
 
 export type WorkIndexItem = {
   id: string;
@@ -24,6 +24,7 @@ export type WorkIndexItem = {
   featured: boolean;
   fallbackGradient: string;
   cover?: string;
+  coverAnimation?: Project["coverAnimation"];
   video?: string;
   logo?: ProjectLogoTile;
   role: string;

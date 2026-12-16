@@ -1,5 +1,3 @@
-import { MediaCaption } from "@/components/typography/media-caption";
-
 const recordedDirections = [
   [46, 128],
   [84, 98],
@@ -79,7 +77,7 @@ function CaptureViews() {
       ))}
       <path d="M162 36h21l15-12h17" fill="none" className="stroke-text-muted" />
       <circle cx="156" cy="37" r="6" className="fill-background stroke-accent-strong" strokeWidth="1.65" />
-      <text x="220" y="28" className="fill-foreground" fontSize="12">View still needed</text>
+      <text x="220" y="28" className="fill-foreground" fontSize="12">Missed angle</text>
 
       <path d="M168 88h40l15-16h12" fill="none" className="stroke-text-muted" />
       <text x="239" y="76" className="fill-text-secondary" fontSize="12">Marker</text>
@@ -92,95 +90,16 @@ function CaptureViews() {
       <path d="M68 153l17 44h13" fill="none" className="stroke-text-muted" />
       <text x="102" y="201" className="fill-text-secondary" fontSize="12">Phone path</text>
       <circle cx="223" cy="197" r="3.3" className="fill-text-secondary" />
-      <text x="232" y="201" className="fill-text-secondary" fontSize="12">Recorded view</text>
-    </svg>
-  );
-}
-
-function ReconstructSurface() {
-  return (
-    <svg
-      viewBox="0 0 324 216"
-      className="h-auto w-full"
-      role="img"
-      aria-labelledby="lh-scan-mesh-title lh-scan-mesh-desc"
-    >
-      <title id="lh-scan-mesh-title">From signed distances to a mesh</title>
-      <desc id="lh-scan-mesh-desc">
-        A curved zero contour runs through a slice of the 5 millimeter voxel grid. A highlighted square is enlarged
-        as a 3D cell. Three edges meet at a negative corner and have positive values at their other ends. Marching
-        Cubes joins the estimated zero crossings along those edges into one triangle of the mesh.
-      </desc>
-
-      <text x="84" y="28" textAnchor="middle" className="fill-foreground" fontSize="12">Voxel grid slice</text>
-      <text x="258" y="28" textAnchor="middle" className="fill-foreground" fontSize="12">One cell in 3D</text>
-
-      <path
-        d="M30 57H138V165H30z M48 57v108m18-108v108m18-108v108m18-108v108m18-108v108
-          M30 75h108m-108 18h108m-108 18h108m-108 18h108m-108 18h108"
-        fill="none"
-        className="stroke-border"
-      />
-      <path
-        d="M37 165C41 141 63 135 82 121c17-13 27-37 31-64"
-        fill="none"
-        className="stroke-accent-strong"
-        strokeWidth="1.8"
-      />
-      <rect x="84" y="111" width="18" height="18" className="fill-accent/15 stroke-text-secondary" strokeWidth="1.25" />
-      <path
-        d="M102 111 218 81m-116 48 116 33"
-        fill="none"
-        className="stroke-text-muted"
-        strokeDasharray="3 4"
-      />
-      <path d="M30 173v7m0-3.5h18m0-3.5v7" className="stroke-text-muted" fill="none" />
-      <text x="39" y="194" textAnchor="middle" className="fill-text-secondary" fontSize="12">5 mm</text>
-      <path d="M79 190h13" className="stroke-accent-strong" fill="none" strokeWidth="1.8" />
-      <text x="97" y="194" className="fill-text-secondary" fontSize="12">Zero contour</text>
-
-      {/* The highlighted triangle intersects the three edges of the negative corner. */}
-      <path
-        d="M218 102h61v60h-61z M218 102l25-22h61v60l-25 22m0-60 25-22"
-        className="fill-none stroke-text-muted"
-        strokeWidth="1.25"
-        strokeLinejoin="round"
-      />
-      <path d="M218 162l25-22h61m-61 0V80" className="fill-none stroke-border" strokeDasharray="3 4" />
-      <path d="M250 102 279 130 291 91z" className="fill-accent/25 stroke-accent-strong" strokeWidth="1.5" />
-      <g className="fill-background stroke-accent-strong" strokeWidth="1.2">
-        <circle cx="250" cy="102" r="2.5" />
-        <circle cx="279" cy="130" r="2.5" />
-        <circle cx="291" cy="91" r="2.5" />
-      </g>
-      <g className="fill-text-secondary" fontSize="13" textAnchor="middle">
-        <text x="213" y="100">+</text>
-        <text x="308" y="76">+</text>
-        <text x="285" y="175">+</text>
-        <text x="278" y="96">−</text>
-      </g>
-      <path d="M273 118 258 180" className="fill-none stroke-text-muted" />
-      <text x="257" y="194" textAnchor="middle" className="fill-text-secondary" fontSize="12">Mesh triangle</text>
+      <text x="232" y="201" className="fill-text-secondary" fontSize="12">Captured angle</text>
     </svg>
   );
 }
 
 export function LightHelmetsScanning() {
   return (
-    <figure>
-      <div className="grid gap-3 md:grid-cols-2 lg:max-[1099px]:!grid-cols-1">
-        <div className="min-w-0 rounded-xl border border-border/60 bg-surface/40 px-3 py-3 sm:px-4">
-          <p className="font-display text-base text-foreground">Which angle should I scan next?</p>
-          <CaptureViews />
-        </div>
-        <div className="min-w-0 rounded-xl border border-border/60 bg-surface/40 px-3 py-3 sm:px-4">
-          <p className="font-display text-base text-foreground">How does depth become a mesh?</p>
-          <ReconstructSurface />
-        </div>
-      </div>
-      <MediaCaption>
-        The coverage guide tracks viewing directions. The mesh comes from the depth measurements.
-      </MediaCaption>
+    <figure className="w-full max-w-lg rounded-xl border border-border/60 bg-surface/40 px-3 py-3 sm:px-4">
+      <figcaption className="font-display text-base text-foreground">Scan coverage</figcaption>
+      <CaptureViews />
     </figure>
   );
 }
