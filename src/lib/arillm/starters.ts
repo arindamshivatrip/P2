@@ -48,7 +48,7 @@ const PROJECT_STARTERS: Record<string, string[]> = {
     "Why make the chart stand on the floor?"
   ],
   "light-helmets-scan-to-fitment": [
-    "How did the head scanning work?",
+    "What did you try with the Android head scanner?",
     "How did you find where the head should sit in the helmet?",
     "How did you decide which pads and shims to put on the fitment map?"
   ],

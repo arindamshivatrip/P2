@@ -102,9 +102,19 @@ export const lightHelmets: Project = {
       title: "Background",
       type: "text",
       body: [
-        "I was really excited when I came across the 3D scanning role at LIGHT Helmets, because it read like it had been written for someone coming from XR. It asked for Unity and Blender, among other things, and the team scanned heads with Scaniverse, Niantic Spatial's scanning app, which I already had experience with from the Niantic Spatial project I'd done with the XR Club. That ended up being a big part of why they thought I'd be a good fit, along with my background in XR and spatial computing. I went through two rounds of interviews, and by the end I really vibed with the team and their mission, which says a lot considering I had absolutely no background in football.",
+        "I was really excited when I came across the 3D scanning role at LIGHT Helmets, because it read like it had been written for someone coming from XR. It asked for Unity and Blender, among other things, and I'd already worked with 3D scanning in the XR Club. That ended up being a big part of why they thought I'd be a good fit, along with my background in XR and spatial computing. I went through two rounds of interviews, and by the end I really vibed with the team and their mission, which says a lot considering I had absolutely no background in football.",
         "Right now, fitting a LIGHT helmet starts with measuring the circumference of the player's head, either in person or remotely. For school teams and individual players, that number goes into LIGHT's website to pick a shell size, and then the player gets a set of shims and attaches them themselves until the fit feels right. Bigger, more professional teams have people doing fitment in the locker room, swapping pads and shims by trial and error until it works. LIGHT wanted to automate that, so a player could send in a scan of their head and get back a helmet that fits perfectly. Honestly, if you read through LIGHT's reviews, a lot of the negative ones come down to fit.",
         "Working on a project that dealt with physical helmets and physical heads while I was remote was a bit of a challenge. The team, the helmets and the headforms were in Carlsbad and I was in College Park, so I used things like 3D printing to make it work, including printing my own copy of the reference headform."
+      ]
+    },
+    {
+      id: "android",
+      title: "Trying different ways to scan a head",
+      type: "text",
+      body: [
+        "The team was already using Scaniverse on an iPad to scan heads. I'd used Scaniverse before with the XR Club, so it was a familiar starting point. The first thing I tried was building my own scanner for Android. I wanted to see if you could get a usable 3D scan just by walking around someone with a phone.",
+        "I built the prototype using ARCore Depth. Reference markers gave the scan a scale, and the app showed which parts of the head still needed another pass. It combined the depth captures into a 3D mesh I could inspect.",
+        "I also tried building a 3D scan from recorded video using COLMAP. In one test, it took about 35 minutes to reconstruct a scan from 58 frames. That let me see what I could recover after a scan, while the Android prototype gave feedback during capture."
       ]
     },
     {
@@ -208,24 +218,12 @@ export const lightHelmets: Project = {
       ]
     },
     {
-      id: "android",
-      title: "Acquisition prototypes",
-      type: "text",
-      body: [
-        "### Android scanner",
-        "I built the app in Kotlin on top of ARCore Depth. OpenCV picked up reference markers and used pose-from-points to give each scan a head-centred origin and a real scale. The coverage display split the view around the head into zones and nudged the person scanning back toward the areas that still needed another pass.",
-        "The app fused the depth frames into a 128 × 128 × 128 voxel volume as a truncated signed distance field, which stores how far each little cube of space is from the nearest surface. Native C++ then ran Marching Cubes to pull a mesh out of it at 5 mm voxel resolution, and the app exported an OBJ, so a phone scan could go through the same geometry review as any imported one.",
-        "### Photogrammetry",
-        "I also tried offline reconstruction with COLMAP, where one experiment turned 58 frames into a reconstruction in about 35 minutes. The two answered different questions for me: ARCore was about capture and coverage while you're standing next to the person, and COLMAP was about what you could recover later from frames you'd already recorded."
-      ]
-    },
-    {
       id: "real-people",
-      title: "Testing on real people",
+      title: "Testing the fitment maps in person",
       type: "text",
       body: [
-        "Beyond the headforms, the pipeline also ran on real people. The other interns, who were in California, had their heads scanned with a Creality Ferret Pro handheld scanner, and I took those scans and ran them through the whole pipeline, from cleanup and framing to seating, gap measurement and fitment maps.",
-        "The team in California then fitted their helmets in person from my fitment maps to verify them. Working from the other side of the country, this was where my maps met the physical side of the work, with pads and shims going into helmets on people's heads."
+        "The other interns in California had their heads scanned with a handheld Creality Ferret Pro. I ran those scans through the pipeline and sent the team a fitment map for each person.",
+        "The team used my maps to install the pads and shims, then checked how the helmets fit the interns in person."
       ]
     },
     {
