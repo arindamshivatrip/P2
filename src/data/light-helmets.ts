@@ -34,7 +34,7 @@ export const lightHelmets: Project = {
   id: "light-helmets-scan-to-fitment",
   slug: "light-helmets-scan-to-fitment",
   title: "Fitting Football Helmets with 3D Scans",
-  subtitle: "I built a system at LIGHT Helmets that turns 3D scans into a padding layout an engineer can trace back to the original measurements.",
+  subtitle: "I built an end-to-end fitment pipeline that turns player head scans into padding layouts the team can use to fit each helmet to the player.",
   oneLiner: "A 3D measurement pipeline that turns head and helmet scans into a candidate padding layout.",
   summary:
     "As the sole developer during my internship at LIGHT Helmets, I built a seven-stage pipeline for two helmet families and five shell sizes. It aligns head and helmet scans, measures the gaps at named pad locations, and generates a candidate pad-and-shim map with a record of the geometry checks.",
@@ -103,7 +103,9 @@ export const lightHelmets: Project = {
       type: "text",
       body: [
         "I was really excited when I came across the 3D scanning role at LIGHT Helmets, because it read like it had been written for someone coming from XR. It asked for Unity and Blender, among other things, and I'd already worked with 3D scanning in the XR Club. That ended up being a big part of why they thought I'd be a good fit, along with my background in XR and spatial computing. I went through two rounds of interviews, and by the end I really vibed with the team and their mission, which says a lot considering I had absolutely no background in football.",
-        "Right now, fitting a LIGHT helmet starts with measuring the circumference of the player's head, either in person or remotely. For school teams and individual players, that number goes into LIGHT's website to pick a shell size, and then the player gets a set of shims and attaches them themselves until the fit feels right. Bigger, more professional teams have people doing fitment in the locker room, swapping pads and shims by trial and error until it works. LIGHT wanted to automate that, so a player could send in a scan of their head and get back a helmet that fits perfectly. Honestly, if you read through LIGHT's reviews, a lot of the negative ones come down to fit.",
+        "Elite athletes could get a full 3D head scan as part of their fitting, and their equipment staff could adjust the pads and shims in the locker room. Parents ordering a youth helmet online started with a tape measure. They used their kid's head circumference to pick a shell size and adjusted the shims after trying the helmet on.",
+        "LIGHT's helmets already had a reputation for build quality and safety. Getting the right fit also depended on the shape of the player's head. Two players can measure the same around the head and still need padding in different places. One Apache Lightning reviewer described following the sizing guide and still having trouble getting a good fit after adding pads and shims.",
+        "LIGHT wanted ordering online to be as simple as scanning your kid's head with your phone and getting the right size. That's where I came in. I started by trying to get a usable scan from a phone, then built the part that figures out which pads and shims to start with inside the helmet.",
         "Working on a project that dealt with physical helmets and physical heads while I was remote was a bit of a challenge. The team, the helmets and the headforms were in Carlsbad and I was in College Park, so I used things like 3D printing to make it work, including printing my own copy of the reference headform."
       ]
     },
@@ -261,6 +263,10 @@ export const lightHelmets: Project = {
       title: "References",
       type: "text",
       body: [
+        "[LIGHT Helmets catalog and 3D scanning process](https://catalogs.asbsports.com/vendors/pdfs/Light_Helmets-2026.pdf#page=19)",
+        "[LIGHT Helmets fitment and sizing guide](https://lighthelmets.com/pages/get-fitted)",
+        "[Apache Lightning customer review about fit](https://lighthelmets.com/products/apache-lightning#:~:text=Bigger%20than%20youd%20think)",
+        "[Virginia Tech Helmet Lab youth football helmet ratings](https://helmet.beam.vt.edu/youth-football-helmet-ratings.html)",
         "[A Volumetric Method for Building Complex Models from Range Images](https://www.cs.jhu.edu/~misha/Fall13b/Papers/Curless96.pdf)",
         "[Marching Cubes: A High Resolution 3D Surface Construction Algorithm](https://graphics.stanford.edu/courses/cs348a-21-winter/Papers/Marching_Cubes.pdf)",
         "[Structure-from-Motion Revisited](https://openaccess.thecvf.com/content_cvpr_2016/papers/Schonberger_Structure-From-Motion_Revisited_CVPR_2016_paper.pdf)",
